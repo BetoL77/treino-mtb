@@ -23,7 +23,7 @@ Semana tipo: Seg A · Ter bike · Qua B · Qui bike · Sex C · Sáb bike longo 
 
 É uma página única (`index.html`), sem instalação. Pra rodar no computador, basta abrir o arquivo no navegador.
 
-Versão online: https://SEU-USUARIO.github.io/treino-mtb/
+Versão online: https://github.com/BetoL77/treino-mtb
 
 > Fora do Claude, o app roda em **modo offline**: os treinos ficam salvos só no navegador do aparelho.
 
