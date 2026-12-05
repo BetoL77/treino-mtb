@@ -1,0 +1,52 @@
+# Changelog
+
+Todas as mudanças importantes do app ficam registradas aqui.
+O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o [SemVer](https://semver.org/lang/pt-BR/).
+
+## [Não lançado]
+
+### Adicionado
+- Código publicado no GitHub e no GitHub Pages.
+
+## [2.4.0] – 2026-11-21
+
+### Corrigido
+- iPhone: com o painel do exercício aberto, a página de baixo não rola mais. O teclado fecha junto com o painel e a página volta ao ponto onde estava.
+
+### Adicionado
+- "Concluir treino" com exercícios pendentes pede confirmação e lista o que falta.
+
+### Alterado
+- Regra do ciclo: zera ao concluir o C ou ao completar A, B e C em qualquer ordem. O "próximo" pula os treinos já feitos no ciclo.
+
+## [2.3.0] – 2026-11-20
+
+### Adicionado
+- Home com os 3 cards de treino e a seção "Resultados".
+- Página própria para cada treino, com botão "Voltar" e rota por hash (`#A`, `#B`, `#C`).
+- Card "em andamento" e confirmação antes de descartar um treino em andamento.
+
+### Removido
+- Navbar do rodapé.
+
+## [2.2.0] – 2026-11-20
+
+### Alterado
+- Treino C mais enxuto: 5 exercícios removidos e tempos dos blocos ajustados.
+
+## [2.1.0] – 2026-11-19
+
+### Alterado
+- Check da lista maior, com área de toque ampliada.
+- Check e séries sincronizados. Marcar a última série conclui o exercício.
+
+## [2.0.0] – 2026-11-16
+
+### Adicionado
+- Rascunho salvo na nuvem (corrige os checks que sumiam ao ir pro YouTube).
+- Painel por exercício, timer de descanso e bi-set/tri-set guiados.
+- Rotação A → B → C pelo último treino feito.
+
+## [1.0.0] – 2026-11
+
+- Primeira versão do web app (abandonada).
