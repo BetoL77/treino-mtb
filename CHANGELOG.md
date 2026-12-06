@@ -1,4 +1,11 @@
 # Changelog
+## [2.8.0] - 2026-12-06
+
+### Alterado
+- Exercícios opcionais (blocos com "(opcional)" no título, hoje só a corrida leve do A e do B) não aparecem mais como pendentes no "Concluir treino" (#3).
+- Barra de progresso e total de exercícios contam só os obrigatórios (A = 13, B = 14); os opcionais aparecem à parte, ex.: "13 de 13 exercícios feitos · opcional: 0/1".
+- Histórico: o contador de cada sessão mostra só os exercícios obrigatórios (inclusive nas sessões já salvas com a corrida no total).
+
 ## [2.7.0] - 2026-12-06
 ### Adicionado
 - Treino B: substituicao do peddeck pelo legpress.

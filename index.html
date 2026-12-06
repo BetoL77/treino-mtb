@@ -340,7 +340,8 @@ const PLAN = {
   ]}
 };
 const EXNAME = {}; const LOADEX = [];
-for (const k in PLAN) for (const [, list] of PLAN[k].blocks) for (const e of list){ EXNAME[e[0]] = e[1]; if (e[5] && !LOADEX.includes(e[0])) LOADEX.push(e[0]); }
+const OPT = new Set(); // exercícios de blocos "(opcional)": não contam como pendentes nem no total
+for (const k in PLAN) for (const [title, list] of PLAN[k].blocks) for (const e of list){ EXNAME[e[0]] = e[1]; if (e[5] && !LOADEX.includes(e[0])) LOADEX.push(e[0]); if (/opcional/i.test(title)) OPT.add(e[0]); }
 const PHASES = [
   {to:2,   rx:"2–3 × 10–12", reps:"10–12 reps", rest:60, txt:"Readaptação · leve, sobrando ~4 reps · 60 s"},
   {to:4,   rx:"3 × 8–10",    reps:"8–10 reps",  rest:75, txt:"Moderado · sobrando 2–3 reps · 60–90 s"},
@@ -636,6 +637,7 @@ function renderTreino(){
   updateProgress();
 }
 function exIds(w){ return PLAN[w].blocks.flatMap(b => b[1].map(e => e[0])); }
+const reqIds = w => exIds(w).filter(i => !OPT.has(i)); // só os obrigatórios
 // exercício conta como feito se teve o check final OU todas as séries marcadas
 function doneIds(){
   const wk = curWk(), out = [];
@@ -646,11 +648,12 @@ function doneIds(){
   return out;
 }
 function updateProgress(){
-  const ids = exIds(cur.w), n = doneIds().length;
+  const ids = reqIds(cur.w), done = doneIds(), n = done.filter(i => !OPT.has(i)).length;
+  const optAll = exIds(cur.w).filter(i => OPT.has(i)), optDone = done.filter(i => OPT.has(i)).length;
   $("prog").style.width = (100*n/ids.length) + "%";
-  $("progTxt").textContent = `${n} de ${ids.length} exercícios feitos`;
+  $("progTxt").textContent = `${n} de ${ids.length} exercícios feitos` + (optAll.length ? ` · opcional: ${optDone}/${optAll.length}` : "");
   const anySet = Object.values(cur.sets).some(a => a.some(Boolean));
-  $("finish").disabled = n === 0 && !anySet;
+  $("finish").disabled = done.length === 0 && !anySet;
 }
 
 $("exList").addEventListener("click", ev => {
@@ -760,9 +763,9 @@ window.addEventListener("pagehide", flushDraft);
 
 async function finish(force){
   if (!cur.w) return;
-  const ids = exIds(cur.w), done = doneIds();
-  if (force !== true && done.length < ids.length){
-    const miss = ids.filter(i => !done.includes(i)).map(i => EXNAME[i]);
+  const ids = reqIds(cur.w), done = doneIds(), pend = ids.filter(i => !done.includes(i));
+  if (force !== true && pend.length){
+    const miss = pend.map(i => EXNAME[i]);
     confirmBox(`Concluir com ${miss.length} pendente${miss.length > 1 ? "s" : ""}?`, `Ainda falta: ${miss.join(", ")}. Se concluir agora, o treino é salvo assim e a página zera.`, "Concluir", () => finish(true));
     return;
   }
@@ -897,7 +900,7 @@ function renderHist(){
   if (!list.length){ el.innerHTML = `<li class="empty">Nenhum treino salvo ainda. Bora começar! 🚵</li>`; return; }
   el.innerHTML = list.map(s => {
     const loads = Object.entries(s.loads||{}).map(([k,v]) => `${esc(EXNAME[k]||k)}: <b>${v} kg</b>${s.sets && s.sets[k] ? ` · ${s.sets[k]} séries` : ""}`).join("<br>");
-    return `<li data-id="${s.id}"><div class="top"><div><b>${PLAN[s.w].name}</b> · <span class="meta">${fmt(s.date)}</span></div><span class="pill">${s.done.length}/${s.total}</span></div>
+    return `<li data-id="${s.id}"><div class="top"><div><b>${PLAN[s.w].name}</b> · <span class="meta">${fmt(s.date)}</span></div><span class="pill">${s.done.filter(i => !OPT.has(i)).length}/${(() => { const r = reqIds(s.w).length; return s.total === exIds(s.w).length && r < s.total ? r : s.total; })()}</span></div>
       <div class="det">${loads?loads+"<br>":""}${s.note?`<i>${esc(s.note)}</i><br>`:""}<button class="del" data-del="${s.id}">Excluir este treino</button></div></li>`;
   }).join("");
   el.querySelectorAll(".top").forEach(t => t.onclick = () => t.parentElement.classList.toggle("open"));
