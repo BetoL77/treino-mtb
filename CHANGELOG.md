@@ -1,4 +1,13 @@
 # Changelog
+## [3.0.0] - 2026-12-06
+
+### Adicionado
+- Tela de login (e-mail e senha) com Supabase Auth; botão "Sair" no fim da home (#13).
+- Histórico e rascunho do treino salvos no Supabase (tabelas `sessions` e `drafts`), sincronizados entre aparelhos.
+- Reserva no aparelho: sem internet, o app abre com a última cópia e o treino concluído fica guardado e é enviado quando a conexão voltar.
+
+### Removido
+- Armazenamento do Claude (`claude.use("db")`): o app agora roda fora do Claude, no GitHub Pages.
 ## [2.8.0] - 2026-12-06
 
 ### Alterado
