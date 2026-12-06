@@ -25,6 +25,7 @@ function paintThemeBtn(){
   if (m) m.setAttribute("content", dark ? "#141416" : "#f6f5f3");
 }
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
   --bg:#f6f5f3; --card:#fff; --ink:#1d1d1f; --ink2:#5b5b60; --muted:#8d8d93; --line:#e6e4e0;
@@ -159,10 +160,35 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
 .restbar .lbl{flex:1;font-size:13px}
 .restbar .mini{background:transparent;color:var(--card);border-color:var(--muted)}
 .restbar .rb{position:absolute;left:0;bottom:0;height:3px;background:var(--accent)}
+/* Login */
+.login{max-width:380px;margin:12vh auto 0}
+.login h1{font-size:26px;margin:0 0 4px}
+.login p{margin:0 0 6px;color:var(--ink2);font-size:14px}
+.login label{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:12px 0 4px}
+.login input{width:100%;font:inherit;font-size:16px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.login .err{color:var(--accent);font-size:13px;font-weight:600;min-height:18px;margin:10px 0 4px}
+.logout{background:none;border:0;color:var(--muted);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:8px 0;margin-top:18px;display:block}
+body.auth #v-home,body.auth #v-treino{display:none}
+body:not(.auth) #v-login{display:none}
+body.boot .wrap{visibility:hidden}
 </style>
 </head>
-<body>
+<body class="boot">
 <div class="wrap">
+
+  <!-- LOGIN -->
+  <section id="v-login">
+    <form class="card login" id="loginForm" autocomplete="on">
+      <h1>Treino MTB</h1>
+      <p>Entre para ver e salvar seus treinos.</p>
+      <label for="lgEmail">E-mail</label>
+      <input id="lgEmail" type="email" autocomplete="username" inputmode="email" autocapitalize="none" required>
+      <label for="lgPass">Senha</label>
+      <input id="lgPass" type="password" autocomplete="current-password" required>
+      <div class="err" id="lgErr" role="alert"></div>
+      <button class="btn" id="lgBtn" type="submit">Entrar</button>
+    </form>
+  </section>
 
   <!-- HOME -->
   <section id="v-home">
@@ -219,6 +245,7 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
       <h2>Histórico</h2>
       <ul class="hist" id="hist"></ul>
     </div>
+    <button class="logout" id="logout" type="button">Sair <span id="whoami"></span></button>
   </section>
 
   <!-- PÁGINA DO TREINO -->
@@ -938,61 +965,129 @@ function initialRoute(){
   else showView("home");
 }
 
-/* ---------------- Persistência ---------------- */
-function localStore(){
-  sessions = lsGet(LS) || [];
-  return {
-    async add(s){ s.id = "s" + s.ts; sessions.push(s); lsSet(LS, sessions); },
-    async remove(id){ sessions = sessions.filter(x => x.id !== id); lsSet(LS, sessions); },
-    async saveDraft(){}, async clearDraft(){}
-  };
-}
+/* ---------------- Persistência: Supabase (login + nuvem) com reserva no aparelho ---------------- */
+const SB_URL = "https://owicsvmrozlmpzpkkupb.supabase.co";
+const SB_KEY = "sb_publishable_88qSK5o8T7CqOa3Yau3jEQ_Efbm_Xxm"; // chave pública: só funciona com RLS
+const CACHE = "mtb-sb-cache";    // cópia das sessões (para abrir sem internet)
+const PEND = "mtb-sb-pending";   // treinos concluídos sem conexão, esperando envio
+let sb = null, uid = null, booted = false, syncing = false;
+
 function notice(msg){ const n = $("notice"); n.textContent = msg; n.classList.toggle("hidden", !msg); }
+const pending = () => lsGet(PEND) || [];
+const setSessions = list => { sessions = list; lsSet(CACHE, list); };
+const toRow = s => ({id:s.id, date:s.date, w:s.w, done:s.done || [], total:s.total, loads:s.loads || {}, sets:s.sets || {}, note:s.note || "", ts:s.ts});
+const fromRow = r => ({id:r.id, kind:"session", date:r.date, w:r.w, done:r.done || [], total:r.total, loads:r.loads || {}, sets:r.sets || {}, note:r.note || "", ts:Number(r.ts)});
+const pendNotice = () => { const n = pending().length; notice(n ? `${n} treino${n > 1 ? "s" : ""} salvo${n > 1 ? "s" : ""} só neste aparelho · envio quando a conexão voltar.` : ""); };
 
-store = localStore();
-applyDraft(lsGet(LS+"-draft"));
-renderAll(); initialRoute(); tick();
-notice("Conectando ao seu histórico…");
-
-(async () => {
-  let db = null, uid = null;
-  try {
-    if (window.claude && claude.use){
-      db = await claude.use("db");
-      const user = await claude.use("user");
-      uid = user ? await user.id() : null;
+store = {
+  async add(s){
+    s.id = "s" + s.ts;
+    setSessions([...sessions, s]);
+    try {
+      if (!sb || !uid) throw new Error("offline");
+      const {error} = await sb.from("sessions").upsert(toRow(s), {onConflict:"id", ignoreDuplicates:true});
+      if (error) throw error;
+    } catch(e){ lsSet(PEND, [...pending(), s]); pendNotice(); } // não perde o treino: guarda e envia depois
+  },
+  async remove(id){
+    if (pending().some(x => x.id === id)) lsSet(PEND, pending().filter(x => x.id !== id));
+    else {
+      if (!sb || !uid) throw new Error("offline");
+      const {error} = await sb.from("sessions").delete().eq("id", id);
+      if (error) throw error;
     }
-  } catch(e){}
-  if (!db || !uid){ notice("Modo offline: os treinos ficam salvos só neste aparelho."); return; }
-  const col = db.collection("data/users/" + uid);
-  let first = true, sig = "";
-  const timer = setTimeout(() => notice("Não consegui carregar o histórico ainda. Verifique a conexão."), 10000);
-  col.onSnapshot(snap => {
-    const docs = snap.docs.map(d => ({id: d.id, ...d.data()}));
-    sessions = docs.filter(s => s.kind === "session");
-    if (!snap.metadata.fromCache){ clearTimeout(timer); notice(""); }
+    setSessions(sessions.filter(x => x.id !== id));
+  },
+  async saveDraft(d){
+    if (!sb || !uid) return;
+    const {error} = await sb.from("drafts").upsert({user_id:uid, data:d, updated_at:new Date().toISOString()});
+    if (error) throw error;
+  },
+  async clearDraft(){ if (sb && uid) await sb.from("drafts").delete().eq("user_id", uid); }
+};
+
+async function pushPending(){
+  const p = pending(); if (!p.length) return;
+  const {error} = await sb.from("sessions").upsert(p.map(toRow), {onConflict:"id", ignoreDuplicates:true});
+  if (!error) lsSet(PEND, []);
+}
+// busca tudo na nuvem; no primeiro carregamento, usa o rascunho da nuvem se for mais novo que o do aparelho
+async function sync(first){
+  if (!sb || !uid || syncing) return;
+  syncing = true;
+  try {
+    await pushPending().catch(() => {});
+    const [rs, rd] = await Promise.all([
+      sb.from("sessions").select("*").order("date").order("ts"),
+      sb.from("drafts").select("data").maybeSingle()
+    ]);
+    if (rs.error) throw rs.error;
+    const ids = new Set(rs.data.map(r => r.id));
+    setSessions([...rs.data.map(fromRow), ...pending().filter(x => !ids.has(x.id))]);
+    const remote = rd && !rd.error && rd.data ? rd.data.data : null;
     let changed = false;
     if (first){
-      first = false;
-      // rascunho salvo na nuvem mais novo que o local? (ex.: o Safari apagou o localStorage)
-      const remote = docs.find(d => d.kind === "draft");
       if (remote && (remote.ts || 0) > draftTs && applyDraft(remote)){ changed = true; lsSet(LS+"-draft", draftObj()); }
+      else if (draftTs > ((remote && remote.ts) || 0)) store.saveDraft(draftObj()).catch(() => {}); // rascunho local mais novo sobe
     }
-    const nsig = sessions.map(s => s.id).sort().join(",");
-    if (nsig !== sig || changed){
-      sig = nsig; renderAll();
-      if (changed && view === "home" && hasProgress()) openTreino(cur.w);
-      if (sheetId) renderSheet(); tick();
-    }
-  }, err => { clearTimeout(timer); notice("Não foi possível acessar o histórico salvo agora."); });
-  store = {
-    async add(s){ const id = "s" + s.ts; await col.doc(id).set(s); },
-    async remove(id){ await col.doc(id).delete(); },
-    async saveDraft(d){ await col.doc("draft").set(d); },
-    async clearDraft(){ await col.doc("draft").delete(); }
-  };
-  // se havia rascunho local mais novo, sobe pra nuvem
-  if (draftTs) store.saveDraft(draftObj()).catch(() => {});
+    pendNotice();
+    renderAll();
+    if (changed && view === "home" && hasProgress()) openTreino(cur.w);
+    if (sheetId) renderSheet();
+    tick();
+  } catch(e){
+    notice("Sem conexão com a nuvem: mostrando os treinos salvos neste aparelho.");
+  } finally { syncing = false; }
+}
+
+function showLogin(on){ document.body.classList.remove("boot"); document.body.classList.toggle("auth", on); if (on) setTimeout(() => $("lgEmail").focus(), 50); }
+function boot(){ if (booted) return; booted = true; renderAll(); initialRoute(); tick(); }
+function enter(user){
+  uid = user.id;
+  $("whoami").textContent = user.email ? `(${user.email})` : "";
+  showLogin(false); boot();
+  if (!sessions.length) notice("Carregando seu histórico…");
+  sync(true);
+}
+
+$("loginForm").onsubmit = async ev => {
+  ev.preventDefault();
+  const err = $("lgErr"), btn = $("lgBtn");
+  if (!sb){ err.textContent = "Sem internet agora. Tente de novo quando conectar."; return; }
+  err.textContent = ""; btn.disabled = true; btn.textContent = "Entrando…";
+  const {data, error} = await sb.auth.signInWithPassword({email: $("lgEmail").value.trim(), password: $("lgPass").value});
+  btn.disabled = false; btn.textContent = "Entrar";
+  if (error){ err.textContent = /invalid/i.test(error.message) ? "E-mail ou senha incorretos." : "Não consegui entrar: " + error.message; return; }
+  $("lgPass").value = "";
+  enter(data.user);
+};
+$("logout").onclick = () => {
+  const n = pending().length;
+  if (n){ confirmBox("Ainda não dá para sair", `${n} treino${n > 1 ? "s ainda não foram enviados" : " ainda não foi enviado"} para a nuvem. Conecte-se à internet e abra o app de novo antes de sair.`, "Ok", () => {}); return; }
+  confirmBox("Sair da conta?", "Seus treinos continuam salvos na nuvem. A cópia deste aparelho é apagada.", "Sair", async () => {
+    try { await sb.auth.signOut(); } catch(e){}
+    [CACHE, PEND, LS+"-draft"].forEach(k => { try { localStorage.removeItem(k); } catch(e){} });
+    location.href = location.href.split("#")[0];
+  });
+};
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") sync(false); });
+window.addEventListener("online", () => sync(false));
+
+(async function start(){
+  sessions = lsGet(CACHE) || [];
+  applyDraft(lsGet(LS+"-draft"));
+  const offlineBoot = () => { showLogin(false); boot(); notice("Sem internet: mostrando os treinos salvos neste aparelho."); };
+  if (!window.supabase){ // a biblioteca não carregou (sem internet)
+    if (sessions.length || draftTs) offlineBoot(); else { showLogin(true); $("lgErr").textContent = "Sem internet agora."; }
+    return;
+  }
+  sb = supabase.createClient(SB_URL, SB_KEY);
+  let session = null;
+  try { ({data:{session}} = await sb.auth.getSession()); } catch(e){}
+  if (session) enter(session.user);
+  else if (!navigator.onLine && sessions.length) offlineBoot();
+  else showLogin(true);
+  sb.auth.onAuthStateChange((ev, ses) => { if (ev === "SIGNED_IN" && ses && !uid) enter(ses.user); });
 })();
 </script>
 </body>
