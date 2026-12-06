@@ -1,4 +1,8 @@
 # Changelog
+## [2.6.0] - 2026-12-06
+### Adicionado
+- Treino B: peck deck unilateral (voador), entre a remada curvada e o hip thrust.
+- Treinos A e B: bloco "Cardio (opcional)" com corrida leve na esteira (20 min).
 
 Todas as mudanças importantes do app ficam registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o [SemVer](https://semver.org/lang/pt-BR/).
