@@ -1,4 +1,9 @@
 # Changelog
+## [2.7.0] - 2026-12-06
+### Adicionado
+- Treino B: substituicao do peddeck pelo legpress.
+
+
 ## [2.6.0] - 2026-12-06
 ### Adicionado
 - Treino B: peck deck unilateral (voador), entre a remada curvada e o hip thrust.
