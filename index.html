@@ -210,6 +210,51 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
 .tabbar svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .tabbar button.on{color:var(--hl)}
 body.intreino .tabbar,body.auth .tabbar,body.boot .tabbar{display:none}
+
+/* Página do treino (R5 #20) — --w = cor do treino aberto */
+:root{--w:var(--hl)}
+#v-treino .topbar{position:sticky;top:0;z-index:4;display:flex;justify-content:space-between;align-items:center;background:var(--bg);margin:-16px -14px 0;padding:10px 14px 8px}
+#v-treino .back{color:var(--ink);font-size:17px;font-weight:500;padding:6px 8px 6px 0;margin-left:-6px;gap:2px}
+#v-treino .back svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.datechip{position:relative;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;background:var(--card);padding:8px 12px;border-radius:999px;cursor:pointer}
+.datechip svg{width:14px;height:14px;fill:none;stroke:var(--ink2);stroke-width:2;stroke-linecap:round}
+.datechip input{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;border:0;cursor:pointer}
+.hero{background:var(--card);border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:16px;margin-top:8px}
+.hbar{height:8px;background:var(--card2);border-radius:4px;overflow:hidden}
+.hbar i{display:block;height:100%;background:var(--w);border-radius:4px;transition:width .2s}
+.hrow{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2);margin-top:-8px}
+.hrow b{color:var(--ink);font-weight:600}
+.blk{margin-top:22px}
+.blk-h{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px;margin-bottom:8px;font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--ink2)}
+.blk-h small{font-size:12px;font-weight:600;letter-spacing:0;color:var(--muted)}
+.blk-c{background:var(--card);border-radius:24px;padding:2px 16px}
+#exList .ex{gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+#exList .ex:first-child{border-top:0}
+#exList .chk{flex:0 0 32px;width:32px;height:32px;border-radius:50%;border:2px solid #48484A;background:transparent;align-self:center}
+#exList .chk.on{background:var(--w);border-color:var(--w)}
+#exList .chk svg{width:16px;height:16px;fill:none;stroke:#000;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+#exList .ex-n{font-size:16px;font-weight:500;line-height:1.25;display:block}
+#exList .ex.done .ex-n{color:var(--ink2);text-decoration:none}
+#exList .ex-p{font-size:13px;margin-top:3px}
+#exList .ex-p b{color:var(--ink);font-weight:500}
+#exList .ex-o{font-size:12px;color:var(--muted);margin-top:3px}
+#exList .dots{gap:4px;margin-top:6px}
+#exList .dots i{width:22px;height:4px;border-radius:2px;background:#3A3A3C}
+#exList .dots i.on{background:var(--w)}
+#exList .dots span{font-size:12px;color:var(--ink2);margin-left:6px}
+#exList .ex > svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--muted);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.optb{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--ink2);background:var(--card2);padding:3px 7px;border-radius:999px;margin-left:8px;vertical-align:2px}
+.notecard{display:block;width:100%;min-height:92px;background:var(--card);border:0;border-radius:24px;padding:16px 18px;font:inherit;font-size:15px;color:var(--ink);resize:vertical}
+.notecard::placeholder{color:var(--muted)}
+.wbtn{height:56px;border-radius:28px;background:var(--w);color:#000;font-size:17px;margin-top:28px}
+.linkbtn{display:block;width:100%;height:48px;margin-top:6px;background:none;border:0;color:var(--ink2);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.restbar{height:64px;border-radius:32px;padding:0 10px 0 20px;gap:12px;background:rgba(44,44,46,.96)}
+.restbar > svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--w);stroke-width:2;stroke-linecap:round}
+.rb-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.rb-t span{font-size:12px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.restbar .rb-t b{font-size:22px;font-weight:300;color:var(--ink);line-height:1.1}
+.restbar .mini{background:#3A3A3C;border:0;border-radius:999px;padding:10px 16px;font-size:14px;color:var(--ink)}
+.restbar .rb{height:3px;background:var(--w)}
 body:not(.intreino) .restbar{bottom:calc(66px + env(safe-area-inset-bottom))}
 body.auth #v-home,body.auth #v-treino{display:none}
 body:not(.auth) #v-login{display:none}
@@ -324,31 +369,25 @@ body.boot .wrap{visibility:hidden}
     </div>
   </section>
 
-  <!-- PÁGINA DO TREINO -->
+  <!-- PÁGINA DO TREINO (R5 #20) -->
   <section id="v-treino" class="hidden">
-    <div class="topbar"><button class="back" id="back" aria-label="Voltar para o início"><span>‹</span>Voltar</button></div>
-    <div class="card" style="margin-top:4px">
-      <div class="row" style="justify-content:space-between">
-        <h2 style="margin:0;font-size:20px" id="tName"></h2>
-        <span class="pill" id="phasePill"></span>
-      </div>
-      <div class="meta" id="tShort" style="margin-top:2px"></div>
-      <div class="row" style="margin-top:10px;justify-content:space-between">
-        <span class="meta" id="phaseTxt"></span>
-        <input type="date" id="date" aria-label="Data do treino">
-      </div>
-      <div class="progress"><i id="prog" style="width:0"></i></div>
-      <div class="meta" id="progTxt" style="margin-top:6px"></div>
+    <div class="topbar">
+      <button class="back" id="back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span id="backLbl">Treinos</span></button>
+      <label class="datechip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="dateLbl"></span><input type="date" id="date" aria-label="Data do treino"></label>
     </div>
-    <div class="card" id="exList"></div>
-    <div class="card">
-      <h2>Observações (opcional)</h2>
-      <textarea id="note" placeholder="Como se sentiu, dores, ajustes de carga…"></textarea>
-      <div style="height:10px"></div>
-      <button class="btn" id="finish">Concluir treino</button>
-      <div style="height:8px"></div>
-      <button class="btn sec" id="clear">Limpar marcações</button>
+    <div class="hero">
+      <div class="td-top"><span id="tName"></span><span class="td-pill" id="phasePill"></span></div>
+      <div class="td-mid"><span class="td-l" id="tLetter"></span><div class="td-t"><b id="tShort"></b><span id="phaseTxt"></span></div></div>
+      <div class="hbar"><i id="prog" style="width:0"></i></div>
+      <div class="hrow"><span id="progTxt"></span><span id="optTxt"></span></div>
     </div>
+    <div id="exList"></div>
+    <div class="blk">
+      <div class="blk-h"><label for="note">OBSERVAÇÕES</label></div>
+      <textarea id="note" class="notecard" placeholder="Como se sentiu, dores, ajustes de carga…"></textarea>
+    </div>
+    <button class="btn wbtn" id="finish" type="button">Concluir treino</button>
+    <button class="linkbtn" id="clear" type="button">Limpar marcações</button>
   </section>
 </div>
 
@@ -360,7 +399,9 @@ body.boot .wrap{visibility:hidden}
 </div></nav>
 
 <div class="restbar" id="restBar" role="timer" aria-live="off">
-  <span>⏱</span><span class="lbl">Descanso</span><b id="rbT">0:00</b><button class="mini" id="rbSkip">Pular</button><i class="rb" id="rbB"></i>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg>
+  <div class="rb-t"><span id="rbL">Descanso</span><b id="rbT">0:00</b></div>
+  <button class="mini" id="rbSkip" type="button">Pular</button><i class="rb" id="rbB"></i>
 </div>
 <div class="sheet-bg" id="sheetBg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Séries do exercício"></div>
@@ -608,6 +649,8 @@ function tick(){
   // barra flutuante (quando o sheet está fechado)
   bar.classList.toggle("on", !sheetId);
   $("rbT").textContent = txt; $("rbB").style.width = (frac*100) + "%";
+  const nf = cur.next && findEx(cur.w, cur.next.id);
+  $("rbL").textContent = nf ? `Próximo: ${nf.e[1]} · ${setInfo(cur.w, nf.title, nf.e, curWk()).label.toLowerCase()} ${cur.next.k+1}` : "Descanso";
   // painel dentro do sheet
   const el = $("shRest");
   if (el){
@@ -770,33 +813,50 @@ function renderTreinos(){
   }).join("");
 }
 
-/* ---------------- Página do treino ---------------- */
+/* ---------------- Página do treino (R5 #20) ---------------- */
+const CHECK_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+const CHEV_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`;
+const TAB_NAME = {resumo:"Resumo", treinos:"Treinos", historico:"Histórico", ajustes:"Ajustes"};
+// "Mobilidade (10 min)" → {label:"MOBILIDADE", time:"10 min"} · "Cardio (opcional)" → {label:"CARDIO"}
+function blockHead(title){
+  const m = title.match(/\(([^)]*)\)/);
+  return {label: title.replace(/\s*\([^)]*\)/, "").toUpperCase(), time: m && /min/.test(m[1]) ? m[1] : ""};
+}
 function renderTreino(){
   if (!cur.w || !PLAN[cur.w]) return;
   const wk = curWk(), ph = phaseOf(wk);
+  document.body.style.setProperty("--w", WCOLOR[cur.w]);
+  $("backLbl").textContent = TAB_NAME[tab] || "Voltar";
+  $("back").setAttribute("aria-label", `Voltar para ${TAB_NAME[tab] || "o início"}`);
+  $("dateLbl").textContent = fmt(dateVal());
   $("tName").textContent = PLAN[cur.w].name;
+  $("tLetter").textContent = cur.w;
+  $("tLetter").style.color = WCOLOR[cur.w];
   $("tShort").textContent = PLAN[cur.w].short;
-  $("phasePill").textContent = `Semana ${wk}`;
-  $("phaseTxt").textContent = cur.w === "C" ? "Sem carga · respiração lenta" : ph.txt;
+  $("phasePill").textContent = `SEMANA ${wk}`;
+  $("phaseTxt").textContent = cur.w === "C" ? "Sem carga · respiração lenta" : ph.txt.split(" · ").slice(0, 2).join(" · ");
   let html = "";
   for (const [title, list] of PLAN[cur.w].blocks){
-    html += `<div class="block"><div class="block-h">${esc(title)}</div>`;
+    const {label, time} = blockHead(title);
+    const right = time || (isGroup(title) ? `descanso ${Math.max(...list.map(e => setInfo(cur.w, title, e, wk).rest))} s` : "");
+    html += `<div class="blk"><div class="blk-h"><span>${esc(label)}</span>${right ? `<small>${right}</small>` : ""}</div><div class="blk-c">`;
     for (const e of list){
       const [id,name,rx,obs,q,hasKg,fromWeek] = e;
       const info = setInfo(cur.w, title, e, wk), nd = setsDone(id, info.n), on = !!cur.done[id] || nd >= info.n;
       const locked = fromWeek && wk < fromWeek;
       const kg = cur.loads[id], ll = hasKg ? lastLoad(id) : null;
-      const kgTxt = hasKg ? (kg ? ` · <b>${esc(kg)} kg</b>` : ll != null ? ` · última ${ll} kg` : "") : "";
+      let kgTxt = hasKg ? (kg ? ` · <b>${esc(kg)} kg</b>` : ll != null ? ` · última ${ll} kg` : "") : "";
+      if (id === "run"){ const lr = lastLoad("run"); kgTxt = kg ? ` · <b>${esc(kg)} km</b>` : lr != null ? ` · última ${fmtKm(+lr)} km` : ""; }
       const dots = info.n > 1 ? `<div class="dots">${Array.from({length:info.n}, (_,i) => `<i class="${setsOf(id)[i]?"on":""}"></i>`).join("")}<span>${nd}/${info.n} ${info.label.toLowerCase()}s</span></div>` : "";
       html += `<div class="ex ${on?"done":""}" data-ex="${id}" style="${locked?"opacity:.5":""}">
-        <button class="chk ${on?"on":""}" data-id="${id}" aria-label="Concluir ${esc(name)}">${on?"✓":""}</button>
-        <div class="ex-b"><div class="ex-n"><span style="flex:1">${esc(name)}</span>${q ? playBtn(q, name) : ""}</div>
+        <button class="chk ${on?"on":""}" data-id="${id}" type="button" aria-pressed="${on}" aria-label="Concluir ${esc(name)}">${on ? CHECK_SVG : ""}</button>
+        <div class="ex-b"><div class="ex-n">${esc(name)}${OPT.has(id) ? `<span class="optb">OPCIONAL</span>` : ""}</div>
           <div class="ex-p">${esc(rx === P ? ph.rx : rx)}${kgTxt}</div>${dots}
           ${obs||locked?`<div class="ex-o">${locked?"Libera na semana "+fromWeek+". ":""}${esc(obs)}</div>`:""}</div>
-        <span class="chev" aria-hidden="true">›</span>
+        ${CHEV_SVG}
       </div>`;
     }
-    html += `</div>`;
+    html += `</div></div>`;
   }
   $("exList").innerHTML = html;
   updateProgress();
@@ -816,7 +876,8 @@ function updateProgress(){
   const ids = reqIds(cur.w), done = doneIds(), n = done.filter(i => !OPT.has(i)).length;
   const optAll = exIds(cur.w).filter(i => OPT.has(i)), optDone = done.filter(i => OPT.has(i)).length;
   $("prog").style.width = (100*n/ids.length) + "%";
-  $("progTxt").textContent = `${n} de ${ids.length} exercícios feitos` + (optAll.length ? ` · opcional: ${optDone}/${optAll.length}` : "");
+  $("progTxt").innerHTML = `<b>${n}</b> de ${ids.length} exercícios`;
+  $("optTxt").textContent = optAll.length ? `opcional ${optDone}/${optAll.length}` : "";
   const anySet = Object.values(cur.sets).some(a => a.some(Boolean));
   $("finish").disabled = done.length === 0 && !anySet;
 }
@@ -1121,7 +1182,12 @@ function askDelete(id){
 function toast(msg, err){ const t = $("toast"); t.textContent = msg; t.style.background = err ? "var(--danger)" : "var(--ok)"; t.style.color = err ? "#fff" : "var(--on-hl)"; t.style.opacity = 1; clearTimeout(t._h); t._h = setTimeout(() => t.style.opacity = 0, 2400); }
 function renderAll(){ renderHome(); renderTreino(); renderEvo(); renderHist(); }
 $("finish").onclick = () => finish(false);
-$("clear").onclick = () => { cur = {...blank(), w:cur.w}; saveDraft(); renderTreino(); tick(); };
+$("clear").onclick = () => {
+  if (!hasProgress()) return;
+  confirmBox("Limpar marcações?", `Apaga os checks, as séries e as cargas do ${PLAN[cur.w].name}. As observações continuam.`, "Limpar", () => {
+    cur = {...blank(), w:cur.w}; saveDraft(); renderTreino(); tick();
+  });
+};
 $("note").oninput = saveDraft;
 $("date").value = iso(new Date());
 $("date").onchange = () => { saveDraft(); renderTreino(); };

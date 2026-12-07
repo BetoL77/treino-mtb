@@ -11,8 +11,11 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Aba Ajustes simples com o e-mail da conta e o botão "Sair" (que saiu do fim da home) (#17).
 - Tela Resumo (#18): card "Treino do dia" (letra na cor do treino, ciclo A/B/C e seta, sem botão "Começar"), semana em quadradinhos coloridos por treino, cards Corrida (km no mês), Sequência (semanas seguidas com 3 treinos) e Treinos no mês; botão "B" abre os Ajustes.
 - Tela Treinos (#19): um card por treino com a letra na cor dele, exercícios principais e tempo estimado; estados "próximo", "em andamento" (x/y, com barrinha), "✓ feito" e aviso de ciclo zerado; card "Semana tipo" (A seg · B qua · C sex).
+- Página do treino no visual novo (#20): card do topo com a letra, a fase e a barra de progresso na cor do treino; exercícios em cards por bloco, com o tempo ou o descanso do bloco; check redondo e tracinhos das séries na cor do treino; selo OPCIONAL e "última X km" na corrida; chip com a data; botão "Concluir treino" na cor do treino; barra do descanso mostra o próximo exercício.
 
 ### Alterado
+- "Limpar marcações" agora pede confirmação antes de apagar (#20).
+- O botão ▶ do vídeo saiu da lista de exercícios; continua só no painel do exercício (#20).
 - Visual dark do redesign v4.0 (#16): fundo preto, cards cinza `#1C1C1E`, destaque verde-limão `#B4FF39`; cores dos treinos A/B/C definidas para as próximas telas.
 - Fonte Google Sans Flex (reserva: Inter), com números em peso leve (300) e títulos menos pesados.
 - Checks redondos e títulos de bloco em cinza na página do treino.
