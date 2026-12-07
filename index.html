@@ -77,21 +77,22 @@ header p{margin:0;color:var(--ink2);font-size:13px}
 .wk-n{font-size:26px;font-weight:300;font-variant-numeric:tabular-nums}
 .wk-n small{font-size:16px;color:var(--ink2)}
 
-/* Home: cards dos treinos */
-.wlist{display:flex;flex-direction:column;gap:8px}
-.wcard{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:1.5px solid transparent;border-radius:16px;background:var(--card2);color:var(--ink);font:inherit;text-align:left;cursor:pointer;transition:opacity .2s}
+/* Treinos: um card por treino (R4 #19) */
+.wlist{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.wcard{position:relative;display:flex;flex-direction:column;gap:12px;width:100%;padding:20px;border:0;border-radius:28px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:opacity .2s}
 .wcard:active{transform:scale(.99)}
-.wcard .wl{flex:0 0 46px;height:46px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:22px;display:flex;align-items:center;justify-content:center}
-.wcard .wt{flex:1;min-width:0}
-.wcard .wt b{display:block;font-size:15.5px;font-weight:600}
-.wcard .wt span{display:block;font-size:12.5px;color:var(--ink2);margin-top:1px}
-.wcard .chev{font-size:26px}
-.wcard.did{opacity:.45}
-.wcard.did .wl{background:var(--ok-soft);color:var(--ok)}
-.wcard.prog{border-color:var(--accent)}
-.sug{font-size:10px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.04em;min-height:12px}
-.sug.ok{color:var(--ok)}
-.weekdone{margin-top:10px;font-size:13px;font-weight:600;color:var(--ok);background:var(--ok-soft);border-radius:10px;padding:8px 10px;text-align:center}
+.wc-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.wc-tag{font-size:12px;font-weight:600;letter-spacing:.06em;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.1);text-transform:uppercase}
+.wc-meta{font-size:14px;font-weight:600;color:var(--ink2)}
+.wc-mid{display:flex;align-items:center;gap:16px}
+.wc-l{font-size:80px;line-height:.85;font-weight:300;letter-spacing:-.04em;min-width:58px}
+.wc-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.wc-t b{font-size:19px;font-weight:500;line-height:1.2}
+.wc-t span{font-size:14px;font-weight:500;line-height:1.35;color:var(--ink2)}
+.wc-mid svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--ink2);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.wc-bar{position:absolute;left:0;bottom:0;height:4px}
+.wcard.did{opacity:.5}
+.weekdone{margin-top:14px;font-size:14px;font-weight:600;color:var(--hl);background:var(--accent-soft);border-radius:16px;padding:12px 14px;text-align:center}
 /* Página do treino */
 .topbar{position:sticky;top:0;z-index:4;background:var(--bg);margin:-16px -14px 0;padding:8px 14px 6px;border-bottom:1px solid transparent}
 .back{background:none;border:0;color:var(--accent);font-weight:600;font-size:16px;padding:8px 10px 8px 0;cursor:pointer;display:inline-flex;align-items:center;gap:2px;font-family:inherit}
@@ -270,20 +271,18 @@ body.boot .wrap{visibility:hidden}
       </div>
     </div>
 
-    <!-- ABA: TREINOS -->
+    <!-- ABA: TREINOS (R4 #19) -->
     <div class="tab" id="tab-treinos">
       <header class="pg-h">
         <h1>Treinos</h1>
-        <p>Força + mobilidade · 3× por semana</p>
+        <p id="homePhase"></p>
       </header>
-      <div class="card">
-        <div class="row" style="justify-content:space-between;margin-bottom:10px">
-          <h2 style="margin:0">Ciclo atual</h2>
-          <span class="pill" id="homePill"></span>
-        </div>
-        <div class="wlist" id="wlist"></div>
-        <div class="weekdone hidden" id="cycleDone">Ciclo completo: 3 de 3 treinos 🎉</div>
-        <div class="meta" id="homePhase" style="margin-top:10px"></div>
+      <div class="weekdone hidden" id="cycleDone">Ciclo completo: 3 de 3 treinos 🎉</div>
+      <div class="wlist" id="wlist"></div>
+      <div class="card wk">
+        <div class="wk-h"><h2>Semana tipo</h2></div>
+        <div class="week" id="weekPlan"></div>
+        <p class="meta" style="margin:12px 0 0;line-height:1.4">Bike nos dias livres · C na sexta deixa o corpo solto pro pedal longo.</p>
       </div>
     </div>
 
@@ -378,7 +377,7 @@ body.boot .wrap{visibility:hidden}
 const P = "prog"; // marca exercícios cuja prescrição segue a progressão
 // [id, nome, prescrição, observação, busca YouTube, tem carga (1), libera na semana N]
 const PLAN = {
-  A:{name:"Treino A", short:"Força · pernas + empurrar", blocks:[
+  A:{name:"Treino A", short:"Força · pernas + empurrar", focus:"Front squat, supino na ponte, passada reversa, Copenhagen", min:60, blocks:[
     ["Mobilidade (10 min)",[
       ["mob1","Alongamento dinâmico unilateral joelho estendido","1 × 10","","alongamento dinâmico posterior perna estendida"],
       ["mob2","Extensão de tronco no solo c/ braços","1 × 10","","extensão de tronco no solo cobra mobilidade"],
@@ -401,7 +400,7 @@ const PLAN = {
     ["Alongamento (5–7 min)",[
       ["alo","Alongamento pós-treino MMII e MMSS","12 respirações/posição","",""]]]
   ]},
-  B:{name:"Treino B", short:"Força · posterior + puxar", blocks:[
+  B:{name:"Treino B", short:"Força · posterior + puxar", focus:"RDL unilateral, remada curvada, leg press, hip thrust, KB swing", min:60, blocks:[
     ["Mobilidade (10 min)",[
       ["mob1","Alongamento dinâmico unilateral joelho estendido","1 × 10","","alongamento dinâmico posterior perna estendida"],
       ["mob2","Extensão de tronco no solo c/ braços","1 × 10","","extensão de tronco no solo cobra mobilidade"],
@@ -426,7 +425,7 @@ const PLAN = {
     ["Alongamento (5–7 min)",[
       ["alo","Alongamento pós-treino MMII e MMSS","12 respirações/posição","",""]]]
   ]},
-  C:{name:"Treino C", short:"Mobilidade · core · alongamento", blocks:[
+  C:{name:"Treino C", short:"Mobilidade · core · alongamento", focus:"Coluna, circuito de core, pombo e alongamento", min:45, blocks:[
     ["Soltar (5 min)",[
       ["c2","Gato-camelo","10","","gato camelo mobilidade coluna"],
       ["c3","Cachorro olhando pra baixo \"pedalando\"","10","","cachorro olhando para baixo pedalando"]]],
@@ -731,25 +730,44 @@ function renderGreeting(){
 function renderHome(){
   renderGreeting();
   renderResumo();
+  renderTreinos();
+}
+
+/* ---------------- Treinos (R4 #19) ---------------- */
+const PLAN_DAY = {A:0, B:2, C:4}; // semana tipo: A segunda, B quarta, C sexta
+const DIA_EXT_UP = ["SEGUNDA","TERÇA","QUARTA","QUINTA","SEXTA","SÁBADO","DOMINGO"];
+function renderTreinos(){
   const {m, closed, full} = cycle(), sug = suggestNext(), today = new Date(), mon = monday(today);
   const wk = programWeek(iso(today)), ph = phaseOf(wk);
-  $("homePill").textContent = `Semana ${wk}`;
-  $("homePhase").textContent = `Força: ${ph.txt}`;
-  const dayLbl = d => { const x = parse(d); return x >= mon ? DIA[(x.getDay()+6)%7].toLowerCase() : `${x.getDate()} ${MES[x.getMonth()]}`; };
+  $("homePhase").textContent = `Semana ${wk} · ${ph.txt}`;
+  const dayLbl = d => { const x = parse(d); return x >= mon ? DIA[(x.getDay()+6)%7].toUpperCase() : `${x.getDate()} ${MES[x.getMonth()].toUpperCase()}`; };
   $("wlist").innerHTML = ["A","B","C"].map(k => {
-    const d = m[k], inProg = cur.w === k && hasProgress();
-    const tag = inProg ? `<div class="sug">em andamento</div>`
-      : d ? `<div class="sug ok">✓ feito ${dayLbl(d)}</div>`
-      : k === sug ? `<div class="sug">próximo</div>` : `<div class="sug"></div>`;
-    return `<button class="wcard ${d && !inProg ? "did" : ""} ${inProg ? "prog" : ""}" data-w="${k}">
-      <span class="wl">${d && !inProg ? "✓" : k}</span>
-      <span class="wt">${tag}<b>${PLAN[k].name}</b><span>${PLAN[k].short}</span></span>
-      <span class="chev" aria-hidden="true">›</span></button>`;
+    const d = m[k], inProg = cur.w === k && hasProgress(), req = reqIds(k).length;
+    // estados: em andamento · feito no ciclo · próximo · não iniciado
+    let tag, tagStyle = "", meta = `${req} exerc. · ~${PLAN[k].min} min`, bar = "";
+    if (inProg){
+      const n = doneIds().filter(i => !OPT.has(i)).length;
+      tag = "EM ANDAMENTO"; tagStyle = `background:${WCOLOR[k]};color:#000`; meta = `${n}/${req} feitos`;
+      bar = `<i class="wc-bar" style="width:${Math.round(100*n/req)}%;background:${WCOLOR[k]}"></i>`;
+    } else if (d){ tag = `✓ FEITO ${dayLbl(d)}`; tagStyle = `color:${WCOLOR[k]}`; }
+    else if (k === sug){ tag = "PRÓXIMO"; tagStyle = "color:#fff"; }
+    else tag = DIA_EXT_UP[PLAN_DAY[k]];
+    return `<button class="wcard ${d && !inProg ? "did" : ""}" data-w="${k}" type="button" aria-label="Abrir ${PLAN[k].name}">
+      <div class="wc-top"><span class="wc-tag" style="${tagStyle}">${tag}</span><span class="wc-meta">${meta}</span></div>
+      <div class="wc-mid"><span class="wc-l" style="color:${WCOLOR[k]}">${k}</span>
+        <div class="wc-t"><b>${esc(PLAN[k].short)}</b><span>${esc(PLAN[k].focus)}</span></div>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div>${bar}</button>`;
   }).join("");
   $("wlist").querySelectorAll(".wcard").forEach(b => b.onclick = () => { unlockAudio(); openTreino(b.dataset.w); });
+  // ciclo zerado nesta semana: aviso em cima dos cards
   const showDone = closed && !Object.keys(m).length && parse(closed) >= mon;
-  $("cycleDone").textContent = full ? "Ciclo completo: 3 de 3 treinos 🎉" : "Ciclo fechado no Treino C · recomeça no A";
+  $("cycleDone").textContent = full ? "Ciclo completo: 3 de 3 treinos 🎉 · recomeça no A" : "Ciclo fechado no Treino C · recomeça no A";
   $("cycleDone").classList.toggle("hidden", !showDone);
+  // semana tipo
+  $("weekPlan").innerHTML = DIA1.map((l, i) => {
+    const k = Object.keys(PLAN_DAY).find(x => PLAN_DAY[x] === i);
+    return `<div class="day"><div class="w" style="${k ? `background:${WCOLOR[k]}` : ""}">${k || ""}</div><span>${l}</span></div>`;
+  }).join("");
 }
 
 /* ---------------- Página do treino ---------------- */

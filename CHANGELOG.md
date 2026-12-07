@@ -10,6 +10,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Barra de abas fixa embaixo (Resumo · Treinos · Histórico · Ajustes) e saudação "Bom dia / Boa tarde / Boa noite, Beto" no Resumo (#17).
 - Aba Ajustes simples com o e-mail da conta e o botão "Sair" (que saiu do fim da home) (#17).
 - Tela Resumo (#18): card "Treino do dia" (letra na cor do treino, ciclo A/B/C e seta, sem botão "Começar"), semana em quadradinhos coloridos por treino, cards Corrida (km no mês), Sequência (semanas seguidas com 3 treinos) e Treinos no mês; botão "B" abre os Ajustes.
+- Tela Treinos (#19): um card por treino com a letra na cor dele, exercícios principais e tempo estimado; estados "próximo", "em andamento" (x/y, com barrinha), "✓ feito" e aviso de ciclo zerado; card "Semana tipo" (A seg · B qua · C sex).
 
 ### Alterado
 - Visual dark do redesign v4.0 (#16): fundo preto, cards cinza `#1C1C1E`, destaque verde-limão `#B4FF39`; cores dos treinos A/B/C definidas para as próximas telas.
