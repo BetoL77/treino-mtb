@@ -41,14 +41,41 @@ header p{margin:0;color:var(--ink2);font-size:13px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 
 /* Card de dados: título à esquerda, ícone cinza à direita, número grande + legenda */
-.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.dcard{background:var(--card);border-radius:16px;padding:12px 12px 14px;display:flex;flex-direction:column;min-width:0}
-.dc-h{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink)}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.dcard{background:var(--card);border-radius:24px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:150px;min-width:0}
+.dcard.wide{grid-column:1/-1;min-height:0}
+.dc-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--ink)}
 .dc-h span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dc-h svg{flex:0 0 16px;width:16px;height:16px;stroke:var(--ink2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.dc-v{font-size:34px;line-height:1;margin-top:14px;color:var(--ink);font-weight:300;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.dc-v small{font-size:16px;color:var(--ink2);font-weight:400;margin-left:2px;letter-spacing:0}
-.dc-l{font-size:12px;color:var(--ink2);margin-top:4px}
+.dc-h svg{flex:0 0 24px;width:24px;height:24px;stroke:var(--ink2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dc-v{font-size:46px;line-height:1;color:var(--ink);font-weight:300;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.dc-v small{font-size:20px;color:var(--ink2);font-weight:400;margin-left:2px;letter-spacing:0}
+.dc-l{font-size:13px;color:var(--ink2);margin-top:6px}
+
+/* Resumo (R3 #18) */
+.hello{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:12px 2px 20px}
+.hello-date{margin:0 0 8px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.hello h1{margin:0;font-size:34px;line-height:1.1;font-weight:400;letter-spacing:-.02em}
+.hello-sub{margin:4px 0 0;font-size:20px;color:var(--ink)}
+.avatar{flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:0;background:var(--card2);color:var(--hl);font:inherit;font-size:17px;font-weight:600;cursor:pointer}
+.tdcard{display:flex;flex-direction:column;gap:14px;width:100%;background:var(--card);color:var(--ink);border:0;border-radius:28px;padding:22px;font:inherit;text-align:left;cursor:pointer}
+.tdcard:active{transform:scale(.99)}
+.td-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px;font-weight:600}
+.td-pill{font-size:12px;font-weight:600;background:rgba(255,255,255,.1);padding:6px 10px;border-radius:999px;letter-spacing:.02em}
+.td-mid{display:flex;align-items:flex-end;gap:16px}
+.td-l{font-size:112px;line-height:.85;font-weight:300;letter-spacing:-.04em}
+.td-t{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding-bottom:4px;text-align:right;max-width:62%}
+.td-t b{font-size:20px;font-weight:500;line-height:1.15}
+.td-t span{font-size:14px;font-weight:500;color:var(--ink2)}
+.td-bot{display:flex;justify-content:space-between;align-items:center;padding-top:4px}
+.cyc{display:flex;gap:6px}
+.cyc i{width:32px;height:32px;border-radius:50%;box-sizing:border-box;border:2px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:600;color:var(--ink)}
+.cyc i.done{border:0;color:#000}
+.td-bot svg{width:22px;height:22px;fill:none;stroke:var(--ink2);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.wk{border-radius:24px;padding:18px}
+.wk-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.wk-h h2{margin:0;font-size:17px}
+.wk-n{font-size:26px;font-weight:300;font-variant-numeric:tabular-nums}
+.wk-n small{font-size:16px;color:var(--ink2)}
 
 /* Home: cards dos treinos */
 .wlist{display:flex;flex-direction:column;gap:8px}
@@ -103,12 +130,11 @@ header p{margin:0;color:var(--ink2);font-size:13px}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(180,255,57,.45)}50%{box-shadow:0 0 0 8px rgba(180,255,57,0)}}
 input[type=date],textarea,select{font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 textarea{width:100%;min-height:54px;resize:vertical;font-size:14px}
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
-.day{border-radius:10px;padding:6px 0 8px;font-size:11px;color:var(--ink2)}
-.day .d{font-weight:600;font-size:13px;color:var(--ink2)}
-.day .w{margin:5px auto 0;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:12px;border:1.5px dashed var(--line);color:transparent}
-.day .w.has{background:var(--accent);border:0;color:var(--on-hl)}
-.day.today{background:var(--card2)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.day{display:flex;flex-direction:column;align-items:center;gap:6px}
+.day .w{width:100%;height:56px;border-radius:14px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#000}
+.day span{font-size:12px;font-weight:600;color:var(--ink2)}
+.day.today span{color:var(--ink)}
 .chart{position:relative}
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
 .tip{position:absolute;pointer-events:none;background:var(--card2);color:var(--ink);font-size:12px;padding:5px 8px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .1s}
@@ -210,31 +236,36 @@ body.boot .wrap{visibility:hidden}
   <section id="v-home">
     <div id="notice" class="notice hidden"></div>
 
-    <!-- ABA: RESUMO -->
+    <!-- ABA: RESUMO (R3 #18) -->
     <div class="tab on" id="tab-resumo">
-      <header class="pg-h">
-        <p class="greet-sub" id="greetSub"></p>
-        <h1 id="greet">Olá, Beto</h1>
+      <header class="hello">
+        <div>
+          <p class="hello-date" id="greetSub"></p>
+          <h1 id="greet">Olá, Beto</h1>
+          <p class="hello-sub">Bora treinar?</p>
+        </div>
+        <button class="avatar" id="avatar" type="button" aria-label="Abrir ajustes">B</button>
       </header>
-      <div class="card">
-        <h2>Esta semana</h2>
+
+      <button class="tdcard" id="today" type="button"></button>
+
+      <div class="card wk">
+        <div class="wk-h"><h2>Esta semana</h2><span class="wk-n" id="tWeek"></span></div>
         <div class="week" id="week"></div>
       </div>
+
       <div class="dgrid">
         <div class="dcard">
-          <div class="dc-h"><span>Semana</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
-          <div class="dc-v" id="tWeek">0/3</div>
-          <div class="dc-l">treinos nesta semana</div>
+          <div class="dc-h"><span>Corrida</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16h17a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 16V8l4 1 2 3 5 1 5 1.5a2 2 0 0 1 1 1.5"/><path d="M9 12l1.5-1.5M11.5 12.5L13 11"/></svg></div>
+          <div><div class="dc-v" id="tRun">0</div><div class="dc-l" id="tRunL">em dezembro</div></div>
         </div>
         <div class="dcard">
-          <div class="dc-h"><span>Mês</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg></div>
-          <div class="dc-v" id="tMonth">0</div>
-          <div class="dc-l" id="tMonthL">treinos no mês</div>
+          <div class="dc-h"><span>Sequência</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div>
+          <div><div class="dc-v" id="tStreak">0</div><div class="dc-l">semanas seguidas com 3 treinos</div></div>
         </div>
-        <div class="dcard">
-          <div class="dc-h"><span>Sequência</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5 1 1.5 2 2 2 2s-.5-4 1-7z"/></svg></div>
-          <div class="dc-v" id="tStreak">0</div>
-          <div class="dc-l">semanas seguidas com meta</div>
+        <div class="dcard wide">
+          <div class="dc-h"><span>Treinos</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg></div>
+          <div><div class="dc-v" id="tMonth">0</div><div class="dc-l" id="tMonthL">em dezembro</div></div>
         </div>
       </div>
     </div>
@@ -687,17 +718,19 @@ $("back").onclick = () => goHome(false);
 
 /* ---------------- Home ---------------- */
 const USER_NAME = "Beto";
+const WCOLOR = {A:"var(--a)", B:"var(--b)", C:"var(--c)"}; // cor de cada treino
+const DIA1 = ["S","T","Q","Q","S","S","D"];
 const DIAS_EXT = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
 const MESES_EXT = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 function renderGreeting(){
   const d = new Date(), h = d.getHours();
   const g = h >= 5 && h < 12 ? "Bom dia" : h >= 12 && h < 18 ? "Boa tarde" : "Boa noite";
   $("greet").textContent = `${g}, ${USER_NAME}`;
-  const dia = DIAS_EXT[d.getDay()];
-  $("greetSub").textContent = `${dia[0].toUpperCase() + dia.slice(1)}, ${d.getDate()} de ${MESES_EXT[d.getMonth()]}`;
+  $("greetSub").textContent = `${DIAS_EXT[d.getDay()]}, ${d.getDate()} ${MES[d.getMonth()]}`;
 }
 function renderHome(){
   renderGreeting();
+  renderResumo();
   const {m, closed, full} = cycle(), sug = suggestNext(), today = new Date(), mon = monday(today);
   const wk = programWeek(iso(today)), ph = phaseOf(wk);
   $("homePill").textContent = `Semana ${wk}`;
@@ -960,30 +993,62 @@ function hover(el, tipFn, xFn, yFn, W){
 const table = (head, rows) => `<table class="t"><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
 
 /* ---------------- Resultados: evolução ---------------- */
+/* ---------------- Resumo (R3 #18) ---------------- */
+const fmtKm = v => (Math.round(v*10)/10).toLocaleString("pt-BR");
+function weeksInRow(){ // semanas seguidas com 3+ treinos (a atual só conta se já bateu a meta)
+  const mon = monday(new Date()), count = a => sessions.filter(s => { const x = parse(s.date); return x >= a && x < addDays(a, 7); }).length;
+  let n = 0;
+  for (let i = count(mon) >= 3 ? 0 : 1; i < 520; i++){ if (count(addDays(mon, -7*i)) >= 3) n++; else break; }
+  return n;
+}
+function renderResumo(){
+  const today = new Date(), mon = monday(today), {m} = cycle();
+  // Treino do dia: o que estiver em andamento ou o próximo sugerido
+  const inProg = hasProgress() ? cur.w : null, w = inProg || suggestNext();
+  const req = reqIds(w).length;
+  let sub = `${req} exercícios`;
+  if (inProg){ const n = doneIds().filter(i => !OPT.has(i)).length; sub = `em andamento · ${n} de ${req}`; }
+  const cyc = ["A","B","C"].map(k => m[k]
+    ? `<i class="done" style="background:${WCOLOR[k]}" aria-label="Treino ${k} feito">${k}</i>`
+    : `<i style="${k === w ? `border-color:${WCOLOR[k]}` : ""}" aria-label="Treino ${k} ${k === w ? "é o próximo" : "pendente"}">${k}</i>`).join("");
+  $("today").innerHTML = `
+    <div class="td-top"><span>Treino do dia</span><span class="td-pill">SEMANA ${programWeek(iso(today))}</span></div>
+    <div class="td-mid"><span class="td-l" style="color:${WCOLOR[w]}">${w}</span>
+      <div class="td-t"><b>${esc(PLAN[w].short)}</b><span>${sub}</span></div></div>
+    <div class="td-bot"><div class="cyc">${cyc}</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div>`;
+  $("today").setAttribute("aria-label", `Abrir ${PLAN[w].name}`);
+  $("today").dataset.w = w;
+  // Esta semana: um quadradinho por dia, na cor do treino feito
+  const byDate = {}; [...sessions].sort(byTime).forEach(s => byDate[s.date] = s.w);
+  let wk = "", nWeek = 0;
+  for (let i = 0; i < 7; i++){
+    const k = iso(addDays(mon, i)), t = byDate[k];
+    nWeek += sessions.filter(s => s.date === k).length;
+    wk += `<div class="day ${k === iso(today) ? "today" : ""}"><div class="w" style="${t ? `background:${WCOLOR[t]}` : ""}">${t || ""}</div><span>${DIA1[i]}</span></div>`;
+  }
+  $("week").innerHTML = wk;
+  $("tWeek").innerHTML = `${nWeek}<small>/3 treinos</small>`;
+  // Cards de dados
+  const mKey = `${today.getFullYear()}-${pad(today.getMonth()+1)}`, inMonth = sessions.filter(s => s.date.startsWith(mKey));
+  const km = inMonth.reduce((a, s) => a + (s.loads && +s.loads.run > 0 ? +s.loads.run : 0), 0);
+  $("tRun").innerHTML = `${fmtKm(km)}<small> km</small>`;
+  $("tRunL").textContent = `em ${MESES_EXT[today.getMonth()]}`;
+  const st = weeksInRow();
+  $("tStreak").innerHTML = `${st}<small> sem</small>`;
+  $("tMonth").innerHTML = `${inMonth.length}<small>/13</small>`;
+  $("tMonthL").textContent = `treinos em ${MESES_EXT[today.getMonth()]} · meta ~13`;
+}
+$("today").onclick = () => { unlockAudio(); openTreino($("today").dataset.w); };
+$("avatar").onclick = () => showTab("ajustes");
+
 function renderEvo(){
   const today = new Date(), mon = monday(today);
-  const byDate = {}; sessions.forEach(s => (byDate[s.date] = byDate[s.date] || []).push(s.w));
-  let wk = "";
-  for (let i = 0; i < 7; i++){ const d = addDays(mon, i), k = iso(d), ws = byDate[k] || [];
-    wk += `<div class="day ${k===iso(today)?"today":""}"><div class="d">${DIA[i]}</div>${d.getDate()}<div class="w ${ws.length?"has":""}">${ws.join("")||"·"}</div></div>`; }
-  $("week").innerHTML = wk;
-  const inWeek = d => { const x = parse(d); return x >= mon && x < addDays(mon, 7); };
-  const thisWeek = sessions.filter(s => inWeek(s.date)).length;
-  $("tWeek").innerHTML = `${thisWeek}<small>/3</small>`;
-  const mKey = `${today.getFullYear()}-${pad(today.getMonth()+1)}`;
-  $("tMonth").textContent = sessions.filter(s => s.date.startsWith(mKey)).length;
-  $("tMonthL").textContent = `treinos em ${MES[today.getMonth()]}`;
   const weeks = [];
   for (let i = 11; i >= 0; i--){ const a = addDays(mon, -7*i), b = addDays(a, 7);
     const n = sessions.filter(s => { const x = parse(s.date); return x >= a && x < b; }).length;
     weeks.push({v:n, a, label: (i%2===0) ? `${a.getDate()}/${a.getMonth()+1}` : "", tip:`Semana de ${a.getDate()} ${MES[a.getMonth()]}: ${n} treino${n===1?"":"s"}`, dim: i===0}); }
   barChart($("chWeeks"), weeks, {target:3, aria:"Treinos por semana"});
   $("tbWeeks").innerHTML = table(["Semana de","Treinos"], weeks.map(w => [`${w.a.getDate()} ${MES[w.a.getMonth()]}`, w.v]));
-  let streak = 0;
-  for (let i = (thisWeek >= 3 ? 0 : 1); ; i++){ const a = addDays(mon, -7*i), b = addDays(a, 7);
-    const n = sessions.filter(s => { const x = parse(s.date); return x >= a && x < b; }).length;
-    if (n >= 3) streak++; else break; if (i > 520) break; }
-  $("tStreak").textContent = streak;
   const months = [];
   for (let i = 5; i >= 0; i--){ const d = new Date(today.getFullYear(), today.getMonth()-i, 1);
     const key = `${d.getFullYear()}-${pad(d.getMonth()+1)}`;

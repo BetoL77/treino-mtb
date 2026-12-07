@@ -1,12 +1,15 @@
 # Changelog
 
-## [Não lançado]
+Todas as mudanças importantes do app ficam registradas aqui.
+O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o [SemVer](https://semver.org/lang/pt-BR/).
 
-- Barra de abas fixa embaixo (Resumo · Treinos · Histórico · Ajustes) e saudação "Bom dia / Boa tarde / Boa noite, Beto" no Resumo (#17).
-- Aba Ajustes simples com o e-mail da conta e o botão "Sair" (que saiu do fim da home).
+## [Não lançado]
 
 ### Adicionado
 - Card de dados (título, ícone, número grande e legenda) nos números da home: Semana, Mês e Sequência (#16).
+- Barra de abas fixa embaixo (Resumo · Treinos · Histórico · Ajustes) e saudação "Bom dia / Boa tarde / Boa noite, Beto" no Resumo (#17).
+- Aba Ajustes simples com o e-mail da conta e o botão "Sair" (que saiu do fim da home) (#17).
+- Tela Resumo (#18): card "Treino do dia" (letra na cor do treino, ciclo A/B/C e seta, sem botão "Começar"), semana em quadradinhos coloridos por treino, cards Corrida (km no mês), Sequência (semanas seguidas com 3 treinos) e Treinos no mês; botão "B" abre os Ajustes.
 
 ### Alterado
 - Visual dark do redesign v4.0 (#16): fundo preto, cards cinza `#1C1C1E`, destaque verde-limão `#B4FF39`; cores dos treinos A/B/C definidas para as próximas telas.
@@ -22,9 +25,11 @@
 - Tela de login (e-mail e senha) com Supabase Auth; botão "Sair" no fim da home (#13).
 - Histórico e rascunho do treino salvos no Supabase (tabelas `sessions` e `drafts`), sincronizados entre aparelhos.
 - Reserva no aparelho: sem internet, o app abre com a última cópia e o treino concluído fica guardado e é enviado quando a conexão voltar.
+- Código publicado no GitHub e no GitHub Pages.
 
 ### Removido
 - Armazenamento do Claude (`claude.use("db")`): o app agora roda fora do Claude, no GitHub Pages.
+
 ## [2.8.0] - 2026-12-06
 
 ### Alterado
@@ -33,21 +38,15 @@
 - Histórico: o contador de cada sessão mostra só os exercícios obrigatórios (inclusive nas sessões já salvas com a corrida no total).
 
 ## [2.7.0] - 2026-12-06
-### Adicionado
-- Treino B: substituicao do peddeck pelo legpress.
 
+### Alterado
+- Treino B: leg press unilateral no lugar do peck deck.
 
 ## [2.6.0] - 2026-12-06
+
 ### Adicionado
 - Treino B: peck deck unilateral (voador), entre a remada curvada e o hip thrust.
 - Treinos A e B: bloco "Cardio (opcional)" com corrida leve na esteira (20 min).
-
-Todas as mudanças importantes do app ficam registradas aqui.
-O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o [SemVer](https://semver.org/lang/pt-BR/).
-
-
-### Adicionado
-- Código publicado no GitHub e no GitHub Pages.
 
 ## [2.4.0] – 2026-11-21
 
