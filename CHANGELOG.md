@@ -1,4 +1,17 @@
 # Changelog
+## [Não lançado]
+
+### Adicionado
+- Card de dados (título, ícone, número grande e legenda) nos números da home: Semana, Mês e Sequência (#16).
+
+### Alterado
+- Visual dark do redesign v4.0 (#16): fundo preto, cards cinza `#1C1C1E`, destaque verde-limão `#B4FF39`; cores dos treinos A/B/C definidas para as próximas telas.
+- Fonte Google Sans Flex (reserva: Inter), com números em peso leve (300) e títulos menos pesados.
+- Checks redondos e títulos de bloco em cinza na página do treino.
+
+### Removido
+- Tema claro e o botão de trocar tema (#16).
+
 ## [3.0.0] - 2026-12-06
 
 ### Adicionado
@@ -28,7 +41,6 @@
 Todas as mudanças importantes do app ficam registradas aqui.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o [SemVer](https://semver.org/lang/pt-BR/).
 
-## [Não lançado]
 
 ### Adicionado
 - Código publicado no GitHub e no GitHub Pages.
