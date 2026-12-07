@@ -12,6 +12,9 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Tela Resumo (#18): card "Treino do dia" (letra na cor do treino, ciclo A/B/C e seta, sem botão "Começar"), semana em quadradinhos coloridos por treino, cards Corrida (km no mês), Sequência (semanas seguidas com 3 treinos) e Treinos no mês; botão "B" abre os Ajustes.
 - Tela Treinos (#19): um card por treino com a letra na cor dele, exercícios principais e tempo estimado; estados "próximo", "em andamento" (x/y, com barrinha), "✓ feito" e aviso de ciclo zerado; card "Semana tipo" (A seg · B qua · C sex).
 - Página do treino no visual novo (#20): card do topo com a letra, a fase e a barra de progresso na cor do treino; exercícios em cards por bloco, com o tempo ou o descanso do bloco; check redondo e tracinhos das séries na cor do treino; selo OPCIONAL e "última X km" na corrida; chip com a data; botão "Concluir treino" na cor do treino; barra do descanso mostra o próximo exercício.
+- Painel do exercício no visual novo (#21): carga com botões − e + (dá para digitar também), descanso em destaque na cor do treino, uma linha por série, "Próximo: …" e "Concluir exercício"; evolução da carga (gráfico + últimas cargas) dentro do painel.
+- Corrida: o painel registra a distância em km (gravada em `loads.run`), que soma no card Corrida do Resumo (#21).
+- Tela acesa durante o treino (Wake Lock) e aviso sonoro do descanso tocando mesmo com o iPhone no silencioso, no iOS 17 ou mais novo (#21).
 
 ### Alterado
 - "Limpar marcações" agora pede confirmação antes de apagar (#20).
