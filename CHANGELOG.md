@@ -1,5 +1,9 @@
 # Changelog
+
 ## [Não lançado]
+
+- Barra de abas fixa embaixo (Resumo · Treinos · Histórico · Ajustes) e saudação "Bom dia / Boa tarde / Boa noite, Beto" no Resumo (#17).
+- Aba Ajustes simples com o e-mail da conta e o botão "Sair" (que saiu do fim da home).
 
 ### Adicionado
 - Card de dados (título, ícone, número grande e legenda) nos números da home: Semana, Mês e Sequência (#16).
