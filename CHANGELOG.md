@@ -17,9 +17,12 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Tela acesa durante o treino (Wake Lock) e aviso sonoro do descanso tocando mesmo com o iPhone no silencioso, no iOS 17 ou mais novo (#21).
 - Tela Histórico no visual novo (#23): "Meta de treinos cumprida" em %, barras finas empilhadas por treino A/B/C com legenda e períodos 6 semanas · 6 meses · 1 ano; cards Sequência (melhor), Treinos no total, Carga máxima e Corrida no mês; lista de sessões com a letra colorida e um resumo de uma linha (tocar abre o detalhe e o "Excluir").
 - Tela Ajustes no visual novo (#24): card de perfil com a inicial, nome e e-mail; seção Conta com o **nome editável** (salvo na conta do Supabase e usado na saudação), e-mail e "Alterar senha" (em breve); seção Treino com a semana do programa e a meta semanal; botão "Sair".
+- Tela de login no visual dark (#25): ícone da bike, campos cinza com borda verde no foco, botão "Mostrar/Ocultar" senha, "Entrando…" com carregando e botão "Tentar de novo" quando não há internet.
+- Aviso de conexão no topo das telas (#25): "Carregando seu histórico…" na primeira abertura e "Sem conexão · mostrando os dados deste aparelho" com "Tentar de novo" quando o Supabase não responde ou a internet cai.
 
 ### Alterado
 - "Limpar marcações" agora pede confirmação antes de apagar (#20).
+- Chamadas ao Supabase desistem depois de 8 s (12 s no login), em vez de ficarem presas em "Salvando…"; o treino concluído sem conexão avisa "treino guardado neste aparelho" e é enviado quando a conexão voltar (#25).
 - O botão ▶ do vídeo saiu da lista de exercícios; continua só no painel do exercício (#20).
 - Visual dark do redesign v4.0 (#16): fundo preto, cards cinza `#1C1C1E`, destaque verde-limão `#B4FF39`; cores dos treinos A/B/C definidas para as próximas telas.
 - Fonte Google Sans Flex (reserva: Inter), com números em peso leve (300) e títulos menos pesados.
