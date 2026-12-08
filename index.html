@@ -434,6 +434,38 @@ body.intreino .tabbar,body.auth .tabbar,body.boot .tabbar{display:none}
 .slist .empty{padding:14px 0}
 .evo-l b small{font-size:12px;color:var(--ink2)}
 .evo-l span{white-space:nowrap;min-width:60px}
+/* Conquistas (#45) */
+.bdcard{display:flex;flex-direction:column;gap:14px;width:100%;margin-top:12px;background:var(--card);color:var(--ink);border:0;border-radius:24px;padding:18px;font:inherit;text-align:left;cursor:pointer}
+.bdcard:active{transform:scale(.99)}
+.bd-top{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600}
+.bd-top svg{width:22px;height:22px;fill:none;stroke:var(--ink2);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.bd-mid{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bd-row{display:flex;gap:4px;min-width:0}
+.bd-row img{width:60px;height:60px;flex:none;margin:-6px -4px}
+.bd-row .bd-none{font-size:13px;color:var(--ink2)}
+.bd-back{background:none;border:0;color:var(--ink);font:inherit;font-size:17px;font-weight:500;padding:6px 8px 6px 0;margin:0 0 0 -6px;display:inline-flex;align-items:center;gap:2px;cursor:pointer}
+.bd-back svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bd-sum{background:var(--card);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.bd-sum span{font-size:15px;font-weight:600}
+.bd-sum b{font-size:52px;font-weight:300;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.bd-sum b small{font-size:20px;color:var(--ink2);font-weight:400;margin-left:4px;letter-spacing:0}
+.bd-sum .hbar i{background:var(--hl)}
+.bd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--card);border-radius:24px;padding:12px 8px}
+.bd{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px 10px;background:none;border:0;border-radius:16px;color:var(--ink);font:inherit;text-align:center;cursor:pointer;min-width:0}
+.bd:active{background:var(--card2)}
+.bd img{width:96px;height:96px;margin:-6px 0}
+.bd b{font-size:13px;font-weight:500;line-height:1.2}
+.bd span{font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.bd.off img,.bd-big.off{filter:grayscale(1);opacity:.3}
+.bd.off b{color:var(--ink2)}
+#bdSheet{text-align:center}
+#bdSheet .sh-top{justify-content:flex-end}
+.bd-big{display:block;width:200px;height:200px;margin:-10px auto 0}
+#bdSheet h2{margin:4px 0;font-size:26px;font-weight:400;letter-spacing:-.01em}
+.bd-how{font-size:15px;color:var(--ink2);margin:0}
+.bd-st{margin:20px 0 4px;background:var(--card);border-radius:20px;padding:16px 18px;text-align:left;display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--ink2)}
+.bd-st b{color:var(--ink);font-weight:500}
+.bd-st .hbar i{background:var(--hl)}
 body:not(.intreino) .restbar{bottom:calc(66px + env(safe-area-inset-bottom))}
 body.auth #v-home,body.auth #v-treino{display:none}
 body:not(.auth) #v-login{display:none}
@@ -507,6 +539,21 @@ body.boot .wrap{visibility:hidden}
           <div><div class="dc-v" id="tMonth">0</div><div class="dc-l" id="tMonthL">em dezembro</div></div>
         </div>
       </div>
+
+      <!-- Conquistas (#45): card que abre a tela -->
+      <button class="bdcard" id="bdCard" type="button"></button>
+    </div>
+
+    <!-- TELA: CONQUISTAS (#45) — abre pelo card do Resumo, sem botão na barra de abas -->
+    <div class="tab" id="tab-conquistas">
+      <button class="bd-back" id="bdBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Resumo</button>
+      <header class="pg-h"><h1>Conquistas</h1></header>
+      <div class="bd-sum">
+        <span>Desbloqueadas</span>
+        <b id="bdTot">0</b>
+        <div class="hbar"><i id="bdBar" style="width:0"></i></div>
+      </div>
+      <div id="bdGroups"></div>
     </div>
 
     <!-- ABA: TREINOS (R4 #19) -->
@@ -623,6 +670,8 @@ body.boot .wrap{visibility:hidden}
 </div>
 <div class="sheet-bg" id="sheetBg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Séries do exercício"><div id="shHead"></div><div id="shMedia"></div><div id="shBody"></div></div>
+<div class="sheet-bg" id="bdBg"></div>
+<div class="sheet" id="bdSheet" role="dialog" aria-modal="true" aria-label="Conquista"></div>
 
 <div class="toast" id="toast"></div>
 <div class="modal" id="modal"><div class="card">
@@ -934,7 +983,7 @@ function showView(v){
   window.scrollTo(0,0);
 }
 /* ---------------- Abas (Resumo · Treinos · Histórico · Ajustes) ---------------- */
-const TABS = ["resumo","treinos","historico","ajustes"];
+const TABS = ["resumo","treinos","historico","ajustes","conquistas"]; // conquistas: sem botão na barra (abre pelo Resumo)
 let tab = "resumo";
 try { const t = sessionStorage.getItem("mtb-tab"); if (TABS.includes(t)) tab = t; } catch(e){}
 function showTab(t){
@@ -942,7 +991,7 @@ function showTab(t){
   tab = t;
   TABS.forEach(k => $("tab-"+k).classList.toggle("on", k === t));
   document.querySelectorAll("#tabbar button").forEach(b => {
-    const on = b.dataset.tab === t;
+    const on = b.dataset.tab === (t === "conquistas" ? "resumo" : t);
     b.classList.toggle("on", on);
     if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   });
@@ -1034,6 +1083,7 @@ function renderHome(){
   renderAjustes();
   renderResumo();
   renderTreinos();
+  renderBadges();
 }
 
 /* ---------------- Treinos (R4 #19) ---------------- */
@@ -1330,8 +1380,11 @@ async function finish(force){
   const full = !!(after.A && after.B && after.C), closes = s.w === "C" || full;
   const nextW = closes ? "A" : (["A","B","C"].find(k => !after[k]) || "A");
   const btn = $("finish"); btn.disabled = true; btn.textContent = "Salvando…";
+  const bdBefore = badgeState();
   try {
     const cloud = await store.add(s);
+    const fresh = newBadges(bdBefore); // conquistas desbloqueadas por este treino (#45)
+    if (fresh.length) setTimeout(() => toast(fresh.length === 1 ? `Nova conquista: ${fresh[0].nome} 🏅` : `${fresh.length} novas conquistas! 🏅`), 2600);
     clearTimeout(dbT); dbT = null;
     // volta ao zero: nenhum treino selecionado
     cur = blank(); $("note").value = ""; $("date").value = iso(new Date()); draftTs = 0;
@@ -1533,6 +1586,113 @@ function askDelete(id){
     try { await store.remove(id); toast("Treino excluído"); } catch(e){ toast(isNetErr(e) ? "Sem conexão: não deu para excluir agora." : "Não consegui excluir.", true); if (isNetErr(e)) net("offline"); }
     renderAll();
   });
+}
+
+/* ---------------- Conquistas (#45) ---------------- */
+// Catálogo da #28. Por enquanto calculado no aparelho a partir do histórico (sessions); as tabelas no Supabase vêm depois.
+const BADGES = [
+  {id:"t1",    g:"T", nome:"Primeira pedalada",  tipo:"treinos", meta:1,   un:"treino",  como:"Concluir o primeiro treino"},
+  {id:"t10",   g:"T", nome:"Pegando o ritmo",    tipo:"treinos", meta:10,  un:"treinos", como:"Somar 10 treinos concluídos"},
+  {id:"t25",   g:"T", nome:"Constância",         tipo:"treinos", meta:25,  un:"treinos", como:"Somar 25 treinos concluídos"},
+  {id:"t50",   g:"T", nome:"Meio centenário",    tipo:"treinos", meta:50,  un:"treinos", como:"Somar 50 treinos concluídos"},
+  {id:"t100",  g:"T", nome:"Centenário",         tipo:"treinos", meta:100, un:"treinos", como:"Somar 100 treinos concluídos"},
+  {id:"c1",    g:"C", nome:"Ciclo fechado",      tipo:"ciclos",  meta:1,   un:"ciclo",   como:"Fechar um ciclo A-B-C"},
+  {id:"c5",    g:"C", nome:"5 ciclos",           tipo:"ciclos",  meta:5,   un:"ciclos",  como:"Fechar 5 ciclos"},
+  {id:"c10",   g:"C", nome:"10 ciclos",          tipo:"ciclos",  meta:10,  un:"ciclos",  como:"Fechar 10 ciclos"},
+  {id:"s2",    g:"S", nome:"Duas na conta",      tipo:"semanas", meta:2,   un:"semanas", como:"2 semanas seguidas com 3 treinos"},
+  {id:"s4",    g:"S", nome:"Mês redondo",        tipo:"semanas", meta:4,   un:"semanas", como:"4 semanas seguidas com 3 treinos"},
+  {id:"s8",    g:"S", nome:"Programa completo",  tipo:"semanas", meta:8,   un:"semanas", como:"8 semanas seguidas com 3 treinos"},
+  {id:"k5",    g:"K", nome:"Primeiros 5 km",     tipo:"km",      meta:5,   un:"km",      como:"Somar 5 km de corrida"},
+  {id:"k21",   g:"K", nome:"Meia maratona",      tipo:"km",      meta:21,  un:"km",      como:"Somar 21 km de corrida"},
+  {id:"k42",   g:"K", nome:"Maratona acumulada", tipo:"km",      meta:42,  un:"km",      como:"Somar 42 km de corrida"},
+  {id:"fsq25", g:"G", nome:"Agachamento 25",     tipo:"carga", ex:"fsq", meta:25, un:"kg", como:"Front squat com 25 kg ou mais"},
+  {id:"sup16", g:"G", nome:"Supino 16",          tipo:"carga", ex:"sup", meta:16, un:"kg", como:"Supino com 16 kg ou mais (por halter)"}
+];
+const BGROUPS = [["T","TREINOS"],["C","CICLOS"],["S","SEQUÊNCIA"],["K","CORRIDA"],["G","CARGAS"]];
+const badgeImg = id => `icons/badges/${id}.png`;
+// Percorre o histórico em ordem e devolve, para cada badge: {v: valor atual, at: data em que desbloqueou (ou null)}
+function badgeState(list = sessions){
+  const val = {treinos:0, ciclos:0, semanas:0, km:0}, best = {};  // best[ex] = maior carga
+  const out = {}, perWeek = {};
+  let m = {};
+  const check = date => BADGES.forEach(b => {
+    if (out[b.id]) return;
+    const v = b.tipo === "carga" ? (best[b.ex] || 0) : val[b.tipo];
+    if (v >= b.meta) out[b.id] = date;
+  });
+  for (const s of [...list].sort(byTime)){
+    val.treinos++;
+    // ciclo: mesma regra do app (fechar o C ou completar A, B e C)
+    m[s.w] = s.date;
+    if (s.w === "C" || (m.A && m.B && m.C)){ val.ciclos++; m = {}; }
+    // semanas seguidas com 3+ treinos (conta na hora em que a semana bate 3)
+    const wk = iso(monday(parse(s.date)));
+    perWeek[wk] = (perWeek[wk] || 0) + 1;
+    if (perWeek[wk] === 3){
+      let run = 0, a = parse(wk);
+      while ((perWeek[iso(a)] || 0) >= 3){ run++; a = addDays(a, -7); }
+      val.semanas = Math.max(val.semanas, run);
+    }
+    const L = s.loads || {};
+    if (+L.run > 0) val.km += +L.run;
+    for (const id of ["fsq","sup"]) if (+L[id] > 0) best[id] = Math.max(best[id] || 0, +L[id]);
+    check(s.date);
+  }
+  const res = {};
+  BADGES.forEach(b => res[b.id] = {v: b.tipo === "carga" ? (best[b.ex] || 0) : val[b.tipo], at: out[b.id] || null});
+  return res;
+}
+const fmtLong = s => { const d = parse(s); return `${d.getDate()} de ${MESES_EXT[d.getMonth()]} de ${d.getFullYear()}`; };
+const fmtShort = s => { const d = parse(s); return `${d.getDate()} ${MES[d.getMonth()]}`; };
+const bdVal = (b, v) => b.un === "km" ? fmtKm(v) : String(Math.floor(v * 10) / 10).replace(".", ",");
+const bdProg = (b, v) => `${bdVal(b, Math.min(v, b.meta))}/${b.meta} ${b.un}`;
+const CHEV = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`;
+function renderBadges(){
+  const st = badgeState(), on = BADGES.filter(b => st[b.id].at), n = on.length, N = BADGES.length;
+  // card do Resumo: total + as 3 últimas desbloqueadas
+  const last = [...on].sort((a, b) => st[a.id].at < st[b.id].at ? 1 : -1).slice(0, 3);
+  $("bdCard").innerHTML = `
+    <div class="bd-top"><span>Conquistas</span>${CHEV}</div>
+    <div class="bd-mid">
+      <div class="bd-row">${last.length ? last.map(b => `<img src="${badgeImg(b.id)}" alt="${esc(b.nome)}">`).join("") : `<span class="bd-none">Conclua um treino para ganhar a primeira</span>`}</div>
+      <div class="dc-v">${n}<small>/${N}</small></div>
+    </div>`;
+  $("bdCard").setAttribute("aria-label", `Conquistas: ${n} de ${N}. Abrir`);
+  // tela
+  $("bdTot").innerHTML = `${n}<small>de ${N}</small>`;
+  $("bdBar").style.width = `${Math.round(100 * n / N)}%`;
+  $("bdGroups").innerHTML = BGROUPS.map(([g, t]) => `
+    <div class="blk"><div class="blk-h"><span>${t}</span></div><div class="bd-grid">
+      ${BADGES.filter(b => b.g === g).map(b => { const s = st[b.id];
+        return `<button class="bd ${s.at ? "" : "off"}" type="button" data-bd="${b.id}" aria-label="${esc(b.nome)}: ${s.at ? "desbloqueada em " + fmtLong(s.at) : "bloqueada, " + bdProg(b, s.v)}">
+          <img src="${badgeImg(b.id)}" alt="" loading="lazy"><b>${esc(b.nome)}</b><span>${s.at ? fmtShort(s.at) : bdProg(b, s.v)}</span></button>`; }).join("")}
+    </div></div>`).join("");
+  $("bdGroups").querySelectorAll("[data-bd]").forEach(el => el.onclick = () => openBadge(el.dataset.bd));
+}
+function openBadge(id){
+  const b = BADGES.find(x => x.id === id), s = badgeState()[id];
+  const pct = Math.min(100, Math.round(100 * s.v / b.meta));
+  $("bdSheet").innerHTML = `
+    <div class="grab"></div>
+    <div class="sh-top"><button class="x" id="bdX" type="button" aria-label="Fechar">${X_SVG}</button></div>
+    <img class="bd-big ${s.at ? "" : "off"}" src="${badgeImg(b.id)}" alt="">
+    <h2>${esc(b.nome)}</h2>
+    <p class="bd-how">${esc(b.como)}</p>
+    <div class="bd-st">${s.at
+      ? `<span>Desbloqueada em <b>${fmtLong(s.at)}</b></span>`
+      : `<span>Progresso: <b>${bdProg(b, s.v)}</b></span><div class="hbar"><i style="width:${pct}%"></i></div>`}</div>`;
+  $("bdSheet").setAttribute("aria-label", b.nome);
+  $("bdX").onclick = closeBadge;
+  $("bdSheet").classList.add("on"); $("bdBg").classList.add("on"); lockBody();
+}
+function closeBadge(){ $("bdSheet").classList.remove("on"); $("bdBg").classList.remove("on"); unlockBody(); }
+$("bdBg").onclick = closeBadge;
+$("bdCard").onclick = () => showTab("conquistas");
+$("bdBack").onclick = () => showTab("resumo");
+// aviso depois de salvar um treino: quais badges novas apareceram
+function newBadges(before){
+  const after = badgeState();
+  return BADGES.filter(b => !before[b.id].at && after[b.id].at);
 }
 
 /* ---------------- Geral ---------------- */
