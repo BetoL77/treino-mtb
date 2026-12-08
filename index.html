@@ -310,8 +310,8 @@ body.intreino .tabbar,body.auth .tabbar,body.boot .tabbar{display:none}
 #exList .dots i{width:22px;height:4px;border-radius:2px;background:#3A3A3C}
 #exList .dots i.on{background:var(--w)}
 #exList .dots span{font-size:12px;color:var(--ink2);margin-left:6px}
-#exList .ex > svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--muted);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.optb{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--ink2);background:var(--card2);padding:3px 7px;border-radius:999px;margin-left:8px;vertical-align:2px}
+#exList .ex-open{flex:1;min-width:0;display:flex;align-items:center;gap:14px;padding:0;margin:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+#exList .ex-open > svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--muted);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.optb{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--ink2);background:var(--card2);padding:3px 7px;border-radius:999px;margin-left:8px;vertical-align:2px}
 .notecard{display:block;width:100%;min-height:92px;background:var(--card);border:0;border-radius:24px;padding:16px 18px;font:inherit;font-size:15px;color:var(--ink);resize:vertical}
 .notecard::placeholder{color:var(--muted)}
 .wbtn{height:56px;border-radius:28px;background:var(--w);color:#000;font-size:17px;margin-top:28px}
@@ -1161,7 +1161,7 @@ function renderTreino(){
       const dots = info.n > 1 ? `<div class="dots">${Array.from({length:info.n}, (_,i) => `<i class="${setsOf(id)[i]?"on":""}"></i>`).join("")}<span>${nd}/${info.n} ${info.label.toLowerCase()}s</span></div>` : "";
       html += `<div class="ex ${on?"done":""}" data-ex="${id}" style="${locked?"opacity:.5":""}">
         <button class="chk ${on?"on":""}" data-id="${id}" type="button" aria-pressed="${on}" aria-label="Concluir ${esc(name)}">${on ? CHECK_SVG : ""}</button>
-        <div class="ex-b"><div class="ex-n">${esc(name)}${OPT.has(id) ? `<span class="optb">OPCIONAL</span>` : ""}</div>
+                <button class="ex-open" type="button"><div class="ex-b"><div class="ex-n">${esc(name)}${OPT.has(id) ? `<span class="optb">OPCIONAL</span>` : ""}</div>
           <div class="ex-p">${esc(rx === P ? ph.rx : rx)}${kgTxt}</div>${dots}
           ${obs||locked?`<div class="ex-o">${locked?"Libera na semana "+fromWeek+". ":""}${esc(obs)}</div>`:""}</div>
         ${CHEV_SVG}
