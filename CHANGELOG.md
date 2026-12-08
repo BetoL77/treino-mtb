@@ -16,6 +16,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Corrida: o painel registra a distância em km (gravada em `loads.run`), que soma no card Corrida do Resumo (#21).
 - Tela acesa durante o treino (Wake Lock) e aviso sonoro do descanso tocando mesmo com o iPhone no silencioso, no iOS 17 ou mais novo (#21).
 - Tela Histórico no visual novo (#23): "Meta de treinos cumprida" em %, barras finas empilhadas por treino A/B/C com legenda e períodos 6 semanas · 6 meses · 1 ano; cards Sequência (melhor), Treinos no total, Carga máxima e Corrida no mês; lista de sessões com a letra colorida e um resumo de uma linha (tocar abre o detalhe e o "Excluir").
+- Tela Ajustes no visual novo (#24): card de perfil com a inicial, nome e e-mail; seção Conta com o **nome editável** (salvo na conta do Supabase e usado na saudação), e-mail e "Alterar senha" (em breve); seção Treino com a semana do programa e a meta semanal; botão "Sair".
 
 ### Alterado
 - "Limpar marcações" agora pede confirmação antes de apagar (#20).

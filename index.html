@@ -307,6 +307,23 @@ body.intreino .tabbar,body.auth .tabbar,body.boot .tabbar{display:none}
 .evo-l{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:2px}
 .evo-l span{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--ink2);min-width:52px}
 .evo-l b{font-size:17px;font-weight:300;color:var(--ink);font-variant-numeric:tabular-nums}
+/* Ajustes (R9 #24) */
+.prof{background:var(--card);border-radius:28px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:8px}
+.prof-av{width:84px;height:84px;border-radius:50%;background:var(--hl);color:#000;font-size:38px;font-weight:300;display:flex;align-items:center;justify-content:center}
+.prof b{font-size:22px;font-weight:500}
+.prof span:last-child{font-size:14px;color:var(--ink2)}
+.opts{background:var(--card);border-radius:22px;padding:0 16px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:52px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:16px;padding:0;text-align:left}
+.opt:first-child{border-top:0}
+.opt input{flex:1;min-width:0;background:transparent;border:0;color:var(--ink2);font:inherit;font-size:16px;text-align:right;padding:8px 0}
+.opt input:focus{outline:none;color:var(--ink)}
+.opt-v{color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.opt-v.hl{color:var(--hl);font-weight:600}
+.opt:disabled{opacity:1;cursor:default}
+.soon{flex:none;font-size:12px;font-weight:600;color:#000;background:var(--b);padding:4px 8px;border-radius:999px}
+.outbtn{display:block;width:100%;min-height:52px;margin-top:20px;border:0;border-radius:22px;background:var(--card);color:var(--danger);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.ver{text-align:center;font-size:12px;color:var(--ink2);margin:14px 0 0}
+
 /* Histórico (R8 #23) */
 .hcard{background:var(--card);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:14px;margin-top:8px}
 .hc-t{display:flex;flex-direction:column;gap:2px}
@@ -451,14 +468,31 @@ body.boot .wrap{visibility:hidden}
       </div>
     </div>
 
-    <!-- ABA: AJUSTES (versão simples; a tela completa é a #24) -->
+    <!-- ABA: AJUSTES (R9 #24) -->
     <div class="tab" id="tab-ajustes">
       <header class="pg-h"><h1>Ajustes</h1></header>
-      <div class="card">
-        <div class="opt-row">Conta<span id="whoami"></span></div>
-        <div class="opt-row">Redefinir senha<span>em breve</span></div>
+      <div class="prof">
+        <span class="prof-av" id="profAv" aria-hidden="true">B</span>
+        <b id="profName">Beto</b>
+        <span id="profMail"></span>
       </div>
-      <button class="btn sec" id="logout" type="button" style="margin-top:16px;color:var(--danger)">Sair</button>
+      <div class="blk">
+        <div class="blk-h"><span>CONTA</span></div>
+        <div class="opts">
+          <label class="opt"><span>Nome</span><input id="setName" type="text" autocomplete="nickname" maxlength="30" enterkeyhint="done"></label>
+          <div class="opt"><span>E-mail</span><span class="opt-v" id="whoami"></span></div>
+          <button class="opt" type="button" disabled><span>Alterar senha</span><span class="soon">EM BREVE</span></button>
+        </div>
+      </div>
+      <div class="blk">
+        <div class="blk-h"><span>TREINO</span></div>
+        <div class="opts">
+          <div class="opt"><span>Semana do programa</span><span class="opt-v hl" id="setWeek">1</span></div>
+          <div class="opt"><span>Meta semanal</span><span class="opt-v">3 treinos</span></div>
+        </div>
+      </div>
+      <button class="outbtn" id="logout" type="button">Sair</button>
+      <p class="ver">Treino MTB · v4.0</p>
     </div>
   </section>
 
@@ -865,7 +899,28 @@ window.addEventListener("hashchange", () => {
 $("back").onclick = () => goHome(false);
 
 /* ---------------- Home ---------------- */
-const USER_NAME = "Beto";
+let userName = lsGet("mtb-name") || "Beto"; // nome da saudação (editável em Ajustes)
+function renderAjustes(){
+  const l = (userName.trim()[0] || "B").toUpperCase();
+  $("profAv").textContent = l; $("avatar").textContent = l;
+  $("profName").textContent = userName;
+  if (document.activeElement !== $("setName")) $("setName").value = userName;
+  $("setWeek").textContent = programWeek(iso(new Date()));
+}
+async function saveName(){
+  const v = $("setName").value.trim().slice(0, 30);
+  if (!v){ $("setName").value = userName; return; }
+  if (v === userName) return;
+  userName = v; lsSet("mtb-name", v); renderGreeting(); renderAjustes();
+  try {
+    if (!sb || !uid) throw new Error("offline");
+    const {error} = await sb.auth.updateUser({data:{name:v}});
+    if (error) throw error;
+    toast("Nome salvo");
+  } catch(e){ toast("Nome salvo só neste aparelho por enquanto.", true); }
+}
+$("setName").onchange = saveName;
+$("setName").onkeydown = ev => { if (ev.key === "Enter") ev.target.blur(); };
 const WCOLOR = {A:"var(--a)", B:"var(--b)", C:"var(--c)"}; // cor de cada treino
 const DIA1 = ["S","T","Q","Q","S","S","D"];
 const DIAS_EXT = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
@@ -873,11 +928,12 @@ const MESES_EXT = ["janeiro","fevereiro","março","abril","maio","junho","julho"
 function renderGreeting(){
   const d = new Date(), h = d.getHours();
   const g = h >= 5 && h < 12 ? "Bom dia" : h >= 12 && h < 18 ? "Boa tarde" : "Boa noite";
-  $("greet").textContent = `${g}, ${USER_NAME}`;
+  $("greet").textContent = `${g}, ${userName}`;
   $("greetSub").textContent = `${DIAS_EXT[d.getDay()]}, ${d.getDate()} ${MES[d.getMonth()]}`;
 }
 function renderHome(){
   renderGreeting();
+  renderAjustes();
   renderResumo();
   renderTreinos();
 }
@@ -1459,6 +1515,9 @@ function boot(){ if (booted) return; booted = true; renderAll(); initialRoute();
 function enter(user){
   uid = user.id;
   $("whoami").textContent = user.email || "";
+  $("profMail").textContent = user.email || "";
+  const nm = user.user_metadata && user.user_metadata.name;
+  if (nm && nm !== userName){ userName = nm; lsSet("mtb-name", nm); }
   showLogin(false); boot();
   if (!sessions.length) notice("Carregando seu histórico…");
   sync(true);
@@ -1480,7 +1539,7 @@ $("logout").onclick = () => {
   if (n){ confirmBox("Ainda não dá para sair", `${n} treino${n > 1 ? "s ainda não foram enviados" : " ainda não foi enviado"} para a nuvem. Conecte-se à internet e abra o app de novo antes de sair.`, "Ok", () => {}); return; }
   confirmBox("Sair da conta?", "Seus treinos continuam salvos na nuvem. A cópia deste aparelho é apagada.", "Sair", async () => {
     try { await sb.auth.signOut(); } catch(e){}
-    [CACHE, PEND, LS+"-draft"].forEach(k => { try { localStorage.removeItem(k); } catch(e){} });
+    [CACHE, PEND, LS+"-draft", "mtb-name"].forEach(k => { try { localStorage.removeItem(k); } catch(e){} });
     location.href = location.href.split("#")[0];
   });
 };
