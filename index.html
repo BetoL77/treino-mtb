@@ -307,6 +307,37 @@ body.intreino .tabbar,body.auth .tabbar,body.boot .tabbar{display:none}
 .evo-l{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:2px}
 .evo-l span{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--ink2);min-width:52px}
 .evo-l b{font-size:17px;font-weight:300;color:var(--ink);font-variant-numeric:tabular-nums}
+/* Histórico (R8 #23) */
+.hcard{background:var(--card);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.hc-t{display:flex;flex-direction:column;gap:2px}
+.hc-t span{font-size:15px;font-weight:600}
+.hc-t b{font-size:52px;font-weight:300;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.bars{display:flex;justify-content:space-between;align-items:flex-end;gap:4px;height:130px;padding:0 6px}
+.bar{flex:none;width:22px;height:100%;display:flex;flex-direction:column;gap:6px}
+.bars.year .bar{width:14px}
+.bar-t{flex:1;background:var(--card2);border-radius:999px;display:flex;flex-direction:column-reverse;gap:2px;overflow:hidden}
+.bar-t i{display:block;flex:none}
+.bar span{font-size:11px;font-weight:600;text-align:center;color:var(--ink2);white-space:nowrap;margin:0 -12px}
+.bar.cur span{color:var(--ink)}
+.leg{display:flex;gap:14px;font-size:12px;font-weight:600;color:var(--ink2)}
+.leg span{display:flex;align-items:center;gap:6px}
+.leg i{width:8px;height:8px;border-radius:50%}
+.per{display:flex;gap:6px;margin-top:18px}
+.per button{min-height:36px;border:1.5px solid rgba(255,255,255,.25);background:transparent;color:var(--ink);border-radius:999px;padding:8px 12px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.per button.on{background:#fff;border-color:#fff;color:#000}
+.slist{list-style:none;margin:0;padding:6px 16px;background:var(--card);border-radius:22px}
+.slist li{border-top:1px solid var(--line)}
+.slist li:first-child{border-top:0}
+.s-top{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;background:none;border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.s-l{flex:none;width:40px;height:40px;border-radius:12px;color:#000;font-weight:600;font-size:18px;display:flex;align-items:center;justify-content:center}
+.s-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.s-t b{font-size:15px;font-weight:600}
+.s-t span{font-size:13px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s-n{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.s-det{display:none;padding:0 0 14px 52px;font-size:13px;color:var(--ink2);line-height:1.6}
+.slist li.open .s-det{display:block}
+.s-det b{color:var(--ink);font-weight:500}
+.slist .empty{padding:14px 0}
 .evo-l b small{font-size:12px;color:var(--ink2)}
 .evo-l span{white-space:nowrap;min-width:60px}
 body:not(.intreino) .restbar{bottom:calc(66px + env(safe-area-inset-bottom))}
@@ -385,30 +416,38 @@ body.boot .wrap{visibility:hidden}
       </div>
     </div>
 
-    <!-- ABA: HISTÓRICO -->
+    <!-- ABA: HISTÓRICO (R8 #23) -->
     <div class="tab" id="tab-historico">
       <header class="pg-h"><h1>Histórico</h1></header>
-      <div class="card">
-        <h2>Treinos por semana <span class="meta">(últimas 12)</span></h2>
-        <div class="chart" id="chWeeks"></div>
-        <div class="legend">Linha tracejada = meta de 3 treinos</div>
-        <details><summary>Ver como tabela</summary><div id="tbWeeks"></div></details>
+      <div class="hcard">
+        <div class="hc-t"><span>Meta de treinos cumprida</span><b id="hPct">0%</b></div>
+        <div class="bars" id="hBars" role="img"></div>
+        <div class="leg"><span><i style="background:var(--a)"></i>A</span><span><i style="background:var(--b)"></i>B</span><span><i style="background:var(--c)"></i>C</span></div>
+        <div class="per" role="group" aria-label="Período">
+          <button type="button" data-p="sem">6 semanas</button><button type="button" data-p="mes">6 meses</button><button type="button" data-p="ano">1 ano</button>
+        </div>
       </div>
-      <div class="card">
-        <h2>Treinos por mês <span class="meta">(últimos 6)</span></h2>
-        <div class="chart" id="chMonths"></div>
-        <div class="legend" id="monthsLegend"></div>
-        <details><summary>Ver como tabela</summary><div id="tbMonths"></div></details>
+      <div class="dgrid">
+        <div class="dcard">
+          <div class="dc-h"><span>Sequência</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div>
+          <div><div class="dc-v" id="hBest">0</div><div class="dc-l">melhor sequência</div></div>
+        </div>
+        <div class="dcard">
+          <div class="dc-h"><span>Treinos</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg></div>
+          <div><div class="dc-v" id="hTotal">0</div><div class="dc-l">no total</div></div>
+        </div>
+        <div class="dcard">
+          <div class="dc-h"><span id="hMaxN">Carga</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/></svg></div>
+          <div><div class="dc-v" id="hMax">—</div><div class="dc-l">carga máxima</div></div>
+        </div>
+        <div class="dcard">
+          <div class="dc-h"><span>Corrida</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16h17a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 16V8l4 1 2 3 5 1 5 1.5a2 2 0 0 1 1 1.5"/><path d="M9 12l1.5-1.5M11.5 12.5L13 11"/></svg></div>
+          <div><div class="dc-v" id="hRun">0</div><div class="dc-l" id="hRunL">no mês</div></div>
+        </div>
       </div>
-      <div class="card">
-        <h2>Evolução de carga</h2>
-        <select id="exSel" style="width:100%"></select>
-        <div class="chart" id="chLoad" style="margin-top:10px"></div>
-        <details><summary>Ver como tabela</summary><div id="tbLoad"></div></details>
-      </div>
-      <div class="card">
-        <h2>Sessões</h2>
-        <ul class="hist" id="hist"></ul>
+      <div class="blk">
+        <div class="blk-h"><span>SESSÕES</span></div>
+        <ul class="slist" id="hist"></ul>
       </div>
     </div>
 
@@ -1229,48 +1268,79 @@ function renderResumo(){
 $("today").onclick = () => { unlockAudio(); openTreino($("today").dataset.w); };
 $("avatar").onclick = () => showTab("ajustes");
 
+/* ---------------- Histórico (R8 #23) ---------------- */
+let histP = "sem"; // período do gráfico: sem (6 semanas) · mes (6 meses) · ano (1 ano)
+const shortName = id => (EXNAME[id] || id).split(/ [(–—-] ?| c\/ /)[0];
+function bestStreak(){
+  if (!sessions.length) return 0;
+  const first = monday(parse(sessions.reduce((a, s) => s.date < a ? s.date : a, sessions[0].date)));
+  const per = {}; sessions.forEach(s => { const k = iso(monday(parse(s.date))); per[k] = (per[k] || 0) + 1; });
+  let best = 0, run = 0;
+  for (let a = first; a <= new Date(); a = addDays(a, 7)){ if ((per[iso(a)] || 0) >= 3){ run++; best = Math.max(best, run); } else run = 0; }
+  return best;
+}
+function histPeriods(){
+  const today = new Date(), mon = monday(today), out = [];
+  const count = (from, to) => { const c = {A:0, B:0, C:0}; sessions.forEach(s => { const x = parse(s.date); if (x >= from && x < to) c[s.w]++; }); return c; };
+  if (histP === "sem"){
+    for (let i = 5; i >= 0; i--){ const a = addDays(mon, -7*i); out.push({l:`${a.getDate()}/${a.getMonth()+1}`, c:count(a, addDays(a, 7)), goal:3, cur:i === 0, tip:`semana de ${a.getDate()} ${MES[a.getMonth()]}`}); }
+  } else {
+    const n = histP === "mes" ? 6 : 12;
+    for (let i = n - 1; i >= 0; i--){
+      const a = new Date(today.getFullYear(), today.getMonth() - i, 1), b = new Date(a.getFullYear(), a.getMonth() + 1, 1);
+      out.push({l: histP === "mes" ? MES[a.getMonth()] : MES[a.getMonth()][0].toUpperCase(), c:count(a, b), goal:13, cur:i === 0, tip:MESES_EXT[a.getMonth()]});
+    }
+  }
+  return out;
+}
 function renderEvo(){
-  const today = new Date(), mon = monday(today);
-  const weeks = [];
-  for (let i = 11; i >= 0; i--){ const a = addDays(mon, -7*i), b = addDays(a, 7);
-    const n = sessions.filter(s => { const x = parse(s.date); return x >= a && x < b; }).length;
-    weeks.push({v:n, a, label: (i%2===0) ? `${a.getDate()}/${a.getMonth()+1}` : "", tip:`Semana de ${a.getDate()} ${MES[a.getMonth()]}: ${n} treino${n===1?"":"s"}`, dim: i===0}); }
-  barChart($("chWeeks"), weeks, {target:3, aria:"Treinos por semana"});
-  $("tbWeeks").innerHTML = table(["Semana de","Treinos"], weeks.map(w => [`${w.a.getDate()} ${MES[w.a.getMonth()]}`, w.v]));
-  const months = [];
-  for (let i = 5; i >= 0; i--){ const d = new Date(today.getFullYear(), today.getMonth()-i, 1);
-    const key = `${d.getFullYear()}-${pad(d.getMonth()+1)}`;
-    const ss = sessions.filter(s => s.date.startsWith(key));
-    const cnt = {A:0,B:0,C:0}; ss.forEach(s => cnt[s.w]++);
-    months.push({v:ss.length, label: MES[d.getMonth()], tip:`${MES[d.getMonth()]}: ${ss.length} treinos (A ${cnt.A} · B ${cnt.B} · C ${cnt.C})`, dim: i===0, cnt}); }
-  barChart($("chMonths"), months, {target:13, aria:"Treinos por mês"});
-  $("monthsLegend").textContent = "Linha tracejada = meta de ~13 treinos/mês · mês atual mais claro (em andamento)";
-  $("tbMonths").innerHTML = table(["Mês","Total","A","B","C"], months.map(m => [m.label, m.v, m.cnt.A, m.cnt.B, m.cnt.C]));
-  const sel = $("exSel"), prev = sel.value;
-  const withData = LOADEX.filter(id => sessions.some(s => s.loads && s.loads[id] != null));
-  const opts = [...withData, ...LOADEX.filter(id => !withData.includes(id))];
-  sel.innerHTML = opts.map(id => `<option value="${id}">${esc(EXNAME[id])}${withData.includes(id)?"":" (sem dados)"}</option>`).join("");
-  sel.value = opts.includes(prev) ? prev : opts[0];
-  renderLoad();
+  // gráfico: barras finas empilhadas A/B/C; altura = treinos ÷ meta do período
+  const per = histPeriods();
+  let got = 0, goal = 0;
+  $("hBars").classList.toggle("year", histP === "ano");
+  $("hBars").innerHTML = per.map(p => {
+    const tot = p.c.A + p.c.B + p.c.C, k = tot > p.goal ? p.goal / tot : 1;
+    got += Math.min(tot, p.goal); goal += p.goal;
+    const seg = w => p.c[w] ? `<i style="height:${(100 * p.c[w] * k / p.goal).toFixed(1)}%;background:${WCOLOR[w]}"></i>` : "";
+    return `<div class="bar ${p.cur ? "cur" : ""}" title="${p.tip}: ${tot} treino${tot === 1 ? "" : "s"}"><div class="bar-t">${seg("A")}${seg("B")}${seg("C")}</div><span>${p.l}</span></div>`;
+  }).join("");
+  const pct = goal ? Math.round(100 * got / goal) : 0;
+  $("hPct").textContent = `${pct}%`;
+  $("hBars").setAttribute("aria-label", `Meta cumprida: ${pct}%. ` + per.map(p => `${p.tip}: A ${p.c.A}, B ${p.c.B}, C ${p.c.C}`).join("; "));
+  document.querySelectorAll(".per button").forEach(b => { const on = b.dataset.p === histP; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  // cards
+  $("hBest").innerHTML = `${bestStreak()}<small> sem</small>`;
+  $("hTotal").textContent = sessions.length;
+  const ids = LOADEX.map(id => [id, loadHistory(id)]).filter(([, h]) => h.length).sort((a, b) => b[1].length - a[1].length);
+  if (ids.length){ const [id, h] = ids[0]; $("hMaxN").textContent = shortName(id); $("hMax").innerHTML = `${fmtKm(Math.max(...h.map(p => p.v)))}<small> kg</small>`; }
+  else { $("hMaxN").textContent = "Carga"; $("hMax").textContent = "—"; }
+  const today = new Date(), mKey = `${today.getFullYear()}-${pad(today.getMonth()+1)}`;
+  const km = sessions.filter(s => s.date.startsWith(mKey)).reduce((a, s) => a + (s.loads && +s.loads.run > 0 ? +s.loads.run : 0), 0);
+  $("hRun").innerHTML = `${fmtKm(km)}<small> km</small>`;
+  $("hRunL").textContent = `em ${MESES_EXT[today.getMonth()]}`;
 }
-function renderLoad(){
-  const id = $("exSel").value;
-  const pts = sessions.filter(s => s.loads && s.loads[id] != null).sort((a,b) => a.date < b.date ? -1 : 1).map(s => ({date:s.date, v:+s.loads[id]}));
-  lineChart($("chLoad"), pts);
-  $("tbLoad").innerHTML = pts.length ? table(["Data","Carga"], pts.map(p => [fmt(p.date), p.v+" kg"])) : "";
-}
-
-/* ---------------- Resultados: histórico ---------------- */
+document.querySelectorAll(".per button").forEach(b => b.onclick = () => { histP = b.dataset.p; renderEvo(); });
 function renderHist(){
   const list = [...sessions].sort(byTime).reverse();
   const el = $("hist");
   if (!list.length){ el.innerHTML = `<li class="empty">Nenhum treino salvo ainda. Bora começar! 🚵</li>`; return; }
   el.innerHTML = list.map(s => {
-    const loads = Object.entries(s.loads||{}).map(([k,v]) => `${esc(EXNAME[k]||k)}: <b>${fmtKm(+v)} ${loadUnit(k)}</b>${s.sets && s.sets[k] ? ` · ${s.sets[k]} séries` : ""}`).join("<br>");
-    return `<li data-id="${s.id}"><div class="top"><div><b>${PLAN[s.w].name}</b> · <span class="meta">${fmt(s.date)}</span></div><span class="pill">${s.done.filter(i => !OPT.has(i)).length}/${(() => { const r = reqIds(s.w).length; return s.total === exIds(s.w).length && r < s.total ? r : s.total; })()}</span></div>
-      <div class="det">${loads?loads+"<br>":""}${s.note?`<i>${esc(s.note)}</i><br>`:""}<button class="del" data-del="${s.id}">Excluir este treino</button></div></li>`;
+    const L = s.loads || {}, req = s.done.filter(i => !OPT.has(i)).length;
+    const tot = (() => { const r = reqIds(s.w).length; return s.total === exIds(s.w).length && r < s.total ? r : s.total; })();
+    // resumo de uma linha: a primeira carga + a corrida, se houver
+    const firstKg = exIds(s.w).find(id => id !== "run" && L[id] != null);
+    const bits = [fmt(s.date)];
+    if (firstKg) bits.push(`${shortName(firstKg)} ${fmtKm(+L[firstKg])} kg`);
+    else if (s.w === "C") bits.push("mobilidade");
+    if (+L.run > 0) bits.push(`+ corrida ${fmtKm(+L.run)} km`);
+    const loads = Object.entries(L).map(([k,v]) => `${esc(EXNAME[k]||k)}: <b>${fmtKm(+v)} ${loadUnit(k)}</b>${s.sets && s.sets[k] ? ` · ${s.sets[k]} séries` : ""}`).join("<br>");
+    return `<li data-id="${s.id}"><button class="s-top" type="button" aria-expanded="false">
+        <span class="s-l" style="background:${WCOLOR[s.w]}">${s.w}</span>
+        <span class="s-t"><b>${PLAN[s.w].name}</b><span>${esc(bits.join(" · "))}</span></span>
+        <span class="s-n">${req}/${tot}</span></button>
+      <div class="s-det">${loads ? loads + "<br>" : ""}${s.note ? `<i>${esc(s.note)}</i><br>` : ""}<button class="del" data-del="${s.id}" type="button">Excluir este treino</button></div></li>`;
   }).join("");
-  el.querySelectorAll(".top").forEach(t => t.onclick = () => t.parentElement.classList.toggle("open"));
+  el.querySelectorAll(".s-top").forEach(t => t.onclick = () => { const li = t.parentElement; li.classList.toggle("open"); t.setAttribute("aria-expanded", li.classList.contains("open")); });
   el.querySelectorAll("[data-del]").forEach(b => b.onclick = () => askDelete(b.dataset.del));
 }
 function confirmBox(title, text, yesLabel, onYes, onNo){
@@ -1300,7 +1370,6 @@ $("clear").onclick = () => {
 $("note").oninput = saveDraft;
 $("date").value = iso(new Date());
 $("date").onchange = () => { saveDraft(); renderTreino(); };
-$("exSel").onchange = renderLoad;
 
 // rota inicial: #A/#B/#C abre o treino; sem hash, volta direto ao treino se houver um em andamento
 function initialRoute(){

@@ -15,6 +15,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Painel do exercício no visual novo (#21): carga com botões − e + (dá para digitar também), descanso em destaque na cor do treino, uma linha por série, "Próximo: …" e "Concluir exercício"; evolução da carga (gráfico + últimas cargas) dentro do painel.
 - Corrida: o painel registra a distância em km (gravada em `loads.run`), que soma no card Corrida do Resumo (#21).
 - Tela acesa durante o treino (Wake Lock) e aviso sonoro do descanso tocando mesmo com o iPhone no silencioso, no iOS 17 ou mais novo (#21).
+- Tela Histórico no visual novo (#23): "Meta de treinos cumprida" em %, barras finas empilhadas por treino A/B/C com legenda e períodos 6 semanas · 6 meses · 1 ano; cards Sequência (melhor), Treinos no total, Carga máxima e Corrida no mês; lista de sessões com a letra colorida e um resumo de uma linha (tocar abre o detalhe e o "Excluir").
 
 ### Alterado
 - "Limpar marcações" agora pede confirmação antes de apagar (#20).
@@ -24,6 +25,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Checks redondos e títulos de bloco em cinza na página do treino.
 
 ### Removido
+- Gráficos antigos de treinos por semana/mês, tabelas e o seletor "Evolução de carga" do Histórico; a evolução agora fica no painel de cada exercício (#23).
 - Tema claro e o botão de trocar tema (#16).
 
 ## [3.0.0] - 2026-12-06
