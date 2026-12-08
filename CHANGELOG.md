@@ -5,6 +5,11 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+## [4.0.1] - 2026-12-08
+
+### Corrigido
+- Tela branca de alguns segundos antes da splash ao abrir o app: o fundo preto vem antes de tudo, as fontes e a biblioteca do Supabase carregam sem travar a primeira tela, e o service worker não espera mais de 1,5 s pela rede (abre com a cópia guardada e atualiza por trás).
+
 ## [4.0.0] - 2026-12-08
 
 Redesign dark inspirado no app Fitness do iPhone (épico #15).

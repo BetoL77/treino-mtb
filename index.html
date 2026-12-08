@@ -14,10 +14,16 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Treino MTB">
+<!-- Fundo preto antes de qualquer arquivo de fora: a primeira pintura já é preta (fix tela branca) -->
+<style>html,body{background:#000;margin:0}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<!-- Fontes sem travar a abertura: carregam em paralelo e entram quando chegarem -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"></noscript>
+<!-- defer: a biblioteca baixa em paralelo e não segura a splash -->
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 html,body{background:#000} /* fundo preto desde a primeira linha: não pisca branco ao abrir */
 /* ===== Splash de abertura (R11 #26) ===== */
@@ -1700,7 +1706,7 @@ window.addEventListener("offline", () => { if (uid || booted) net("offline"); })
 // PWA: service worker guarda os arquivos do app para abrir mesmo sem internet
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 
-(async function start(){
+async function start(){
   sessions = lsGet(CACHE) || [];
   applyDraft(lsGet(LS+"-draft"));
   const offlineBoot = () => { showLogin(false); boot(); net("offline"); };
@@ -1715,7 +1721,9 @@ if ("serviceWorker" in navigator && location.protocol === "https:") navigator.se
   else if (!navigator.onLine && sessions.length) offlineBoot();
   else { showLogin(true); if (!navigator.onLine) loginOffline(); }
   sb.auth.onAuthStateChange((ev, ses) => { if (ev === "SIGNED_IN" && ses && !uid) enter(ses.user); });
-})();
+}
+// a biblioteca do Supabase vem com defer: só roda depois que ela terminou de carregar (ou falhou)
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 </script>
 </body>
 </html>
