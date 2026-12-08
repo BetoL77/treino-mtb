@@ -5,6 +5,11 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+## [4.0.2] - 2026-12-08
+
+### Corrigido
+- Flash branco curtinho antes da splash no iPhone: a tela de abertura do iOS agora é preta (imagens `apple-touch-startup-image` em `icons/splash/`, uma por tamanho de tela de iPhone).
+
 ## [4.0.1] - 2026-12-08
 
 ### Corrigido
