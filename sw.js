@@ -3,7 +3,7 @@
      (ou não tiver internet), abre com a última cópia guardada e atualiza em segundo plano.
    - Bibliotecas e fontes: abrem direto do cache e atualizam em segundo plano.
    - Chamadas ao Supabase (dados e login) nunca passam pelo cache. */
-const CACHE = "mtb-app-v6";
+const CACHE = "mtb-app-v7";
 const BADGES = ["t1","t10","t25","t50","t100","c1","c5","c10","s2","s4","s8","k5","k21","k42","fsq25","sup16"].map(id => `icons/badges/${id}.png`); // Conquistas (#45)
 const CORE = ["./", "index.html", "manifest.json", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", ...BADGES];
 
