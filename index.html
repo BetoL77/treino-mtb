@@ -1164,7 +1164,7 @@ function renderTreino(){
                 <button class="ex-open" type="button"><div class="ex-b"><div class="ex-n">${esc(name)}${OPT.has(id) ? `<span class="optb">OPCIONAL</span>` : ""}</div>
           <div class="ex-p">${esc(rx === P ? ph.rx : rx)}${kgTxt}</div>${dots}
           ${obs||locked?`<div class="ex-o">${locked?"Libera na semana "+fromWeek+". ":""}${esc(obs)}</div>`:""}</div>
-        ${CHEV_SVG}
+                ${CHEV_SVG}</button>
       </div>`;
     }
     html += `</div></div>`;
