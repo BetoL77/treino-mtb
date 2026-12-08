@@ -86,6 +86,8 @@ header p{margin:0;color:var(--ink2);font-size:13px}
 .dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
 .dcard{background:var(--card);border-radius:24px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:150px;min-width:0}
 .dcard.wide{grid-column:1/-1;min-height:0}
+button.dcard{border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer;width:100%}
+button.dcard:active{transform:scale(.98)}
 .dc-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--ink)}
 .dc-h span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dc-h svg{flex:0 0 24px;width:24px;height:24px;stroke:var(--ink2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -532,16 +534,15 @@ body.boot .wrap{visibility:hidden}
         </div>
         <div class="dcard">
           <div class="dc-h"><span>Sequência</span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div>
-          <div><div class="dc-v" id="tStreak">0</div><div class="dc-l">semanas seguidas com 3 treinos</div></div>
+          <div><div class="dc-v" id="tStreak">0</div><div class="dc-l">semanas seguidas</div></div>
         </div>
-        <div class="dcard wide">
+        <div class="dcard">
           <div class="dc-h"><span>Treinos</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg></div>
           <div><div class="dc-v" id="tMonth">0</div><div class="dc-l" id="tMonthL">em dezembro</div></div>
         </div>
+        <!-- Conquistas (#45): card que abre a tela -->
+        <button class="dcard" id="bdCard" type="button"></button>
       </div>
-
-      <!-- Conquistas (#45): card que abre a tela -->
-      <button class="bdcard" id="bdCard" type="button"></button>
     </div>
 
     <!-- TELA: CONQUISTAS (#45) — abre pelo card do Resumo, sem botão na barra de abas -->
@@ -1494,7 +1495,7 @@ function renderResumo(){
   const st = weeksInRow();
   $("tStreak").innerHTML = `${st}<small> sem</small>`;
   $("tMonth").innerHTML = `${inMonth.length}<small>/13</small>`;
-  $("tMonthL").textContent = `treinos em ${MESES_EXT[today.getMonth()]} · meta ~13`;
+  $("tMonthL").textContent = `em ${MESES_EXT[today.getMonth()]}`;
 }
 $("today").onclick = () => { unlockAudio(); openTreino($("today").dataset.w); };
 $("avatar").onclick = () => showTab("ajustes");
@@ -1649,14 +1650,10 @@ const bdProg = (b, v) => `${bdVal(b, Math.min(v, b.meta))}/${b.meta} ${b.un}`;
 const CHEV = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`;
 function renderBadges(){
   const st = badgeState(), on = BADGES.filter(b => st[b.id].at), n = on.length, N = BADGES.length;
-  // card do Resumo: total + as 3 últimas desbloqueadas
-  const last = [...on].sort((a, b) => st[a.id].at < st[b.id].at ? 1 : -1).slice(0, 3);
+  // card do Resumo: total de conquistas
   $("bdCard").innerHTML = `
-    <div class="bd-top"><span>Conquistas</span>${CHEV}</div>
-    <div class="bd-mid">
-      <div class="bd-row">${last.length ? last.map(b => `<img src="${badgeImg(b.id)}" alt="${esc(b.nome)}">`).join("") : `<span class="bd-none">Conclua um treino para ganhar a primeira</span>`}</div>
-      <div class="dc-v">${n}<small>/${N}</small></div>
-    </div>`;
+    <div class="dc-h"><span>Conquistas</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l2.5 6M16 3l-2.5 6"/><circle cx="12" cy="15" r="6"/><path d="M12 12.2l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 14.3l2-.3z"/></svg></div>
+    <div><div class="dc-v">${n}</div><div class="dc-l">no geral</div></div>`;
   $("bdCard").setAttribute("aria-label", `Conquistas: ${n} de ${N}. Abrir`);
   // tela
   $("bdTot").innerHTML = `${n}<small>de ${N}</small>`;
@@ -1901,3 +1898,4 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
 </script>
 </body>
 </html>
+
