@@ -19,6 +19,9 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Tela Ajustes no visual novo (#24): card de perfil com a inicial, nome e e-mail; seção Conta com o **nome editável** (salvo na conta do Supabase e usado na saudação), e-mail e "Alterar senha" (em breve); seção Treino com a semana do programa e a meta semanal; botão "Sair".
 - Tela de login no visual dark (#25): ícone da bike, campos cinza com borda verde no foco, botão "Mostrar/Ocultar" senha, "Entrando…" com carregando e botão "Tentar de novo" quando não há internet.
 - Aviso de conexão no topo das telas (#25): "Carregando seu histórico…" na primeira abertura e "Sem conexão · mostrando os dados deste aparelho" com "Tentar de novo" quando o Supabase não responde ou a internet cai.
+- App instalável (PWA) (#26): `manifest.json`, ícone da bike verde-limão na Tela de Início do iPhone (`icons/`), abre em tela cheia com a barra de status escura por cima do app (`viewport-fit=cover` + áreas seguras no topo e embaixo).
+- Abertura animada (#26): bicicleta → capacete → halter em verde-limão sobre fundo preto, em loop de 5 s; some sozinha quando o app sabe se mostra o login ou os treinos (mínimo ~0,5 s). Com "reduzir movimento" ligado, mostra só a bike parada.
+- Service worker (`sw.js`) (#26): guarda os arquivos do app para abrir mesmo sem internet; com internet, sempre carrega a versão mais nova. Os dados do Supabase não passam pelo cache.
 
 ### Alterado
 - "Limpar marcações" agora pede confirmação antes de apagar (#20).
