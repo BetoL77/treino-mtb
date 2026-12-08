@@ -5,6 +5,10 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+## [4.0.0] - 2026-12-08
+
+Redesign dark inspirado no app Fitness do iPhone (épico #15).
+
 ### Adicionado
 - Card de dados (título, ícone, número grande e legenda) nos números da home: Semana, Mês e Sequência (#16).
 - Barra de abas fixa embaixo (Resumo · Treinos · Histórico · Ajustes) e saudação "Bom dia / Boa tarde / Boa noite, Beto" no Resumo (#17).
