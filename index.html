@@ -312,6 +312,17 @@ body.intreino .tabbar,body.auth .tabbar,body.boot .tabbar{display:none}
 .sh-name h2{flex:1;margin:0;font-size:28px;font-weight:400;letter-spacing:-.01em;line-height:1.15}
 .sh-rx{font-size:15px;color:var(--ink2);margin-top:4px}
 .sh-obs{font-size:14px;color:var(--muted);margin-top:4px}
+/* Vídeo do exercício dentro do painel (R7 #22) */
+#shMedia:empty{display:none}
+.vd{margin-top:14px}
+.vd-box{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#111;border:0;padding:0;display:block;cursor:pointer;color:#fff}
+.vd-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.vd-box .vd-p{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center}
+.vd-box .vd-p svg{width:20px;height:20px;margin-left:4px;fill:#fff}
+.vd-box .vd-t{position:absolute;left:10px;bottom:8px;font-size:12px;font-weight:500;background:rgba(0,0,0,.55);padding:3px 8px;border-radius:8px}
+.vd-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.vd.short.on .vd-box{aspect-ratio:9/16;width:auto;height:min(52vh,480px);margin:0 auto}
+.vd-yt{display:inline-block;margin-top:8px;font-size:12.5px;color:var(--ink2);text-decoration:none}
 .ld{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-radius:20px;padding:12px 14px 12px 16px;margin-top:18px}
 .ld-t{display:flex;flex-direction:column;gap:2px;min-width:0}
 .ld-t b{font-size:16px;font-weight:500}
@@ -591,7 +602,7 @@ body.boot .wrap{visibility:hidden}
   <button class="mini" id="rbSkip" type="button">Pular</button><i class="rb" id="rbB"></i>
 </div>
 <div class="sheet-bg" id="sheetBg"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Séries do exercício"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Séries do exercício"><div id="shHead"></div><div id="shMedia"></div><div id="shBody"></div></div>
 
 <div class="toast" id="toast"></div>
 <div class="modal" id="modal"><div class="card">
@@ -696,6 +707,13 @@ const MES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","
 const DIA = ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
 const fmt = s => { const d = parse(s); return `${DIA[(d.getDay()+6)%7]}, ${d.getDate()} ${MES[d.getMonth()]}`; };
 const yt = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+const VID = { // vídeo de cada exercício (#22) · s: = Short (vertical) · w: = vídeo normal
+  A:{mob1:"w:dSnYxA5szmo", mob2:"s:hFas2KDxO2w", mob3:"w:HQ3DsZk_2OU", mob4:"s:4PmzfHwEFA8", mob5:"s:7_I2u1ZjTgI", fsq:"s:hdOXDTmaAxQ", sup:"s:SYRjrO1-qvk", pas:"s:Fpky7Hwy6Yw", rmu:"s:RmowAgP6vsk", pal:"s:vgkJb94lK10", plio:"s:FVXojtVvu-0", cop:"s:kXTHTV6--Bo", run:"s:10sfKL6X9WQ", alo:"s:qDoihsLgIXY"},
+  B:{mob1:"w:dSnYxA5szmo", mob2:"s:s_1fZ7P4-4Y", mob3:"s:BypLu95HPS8", mob4:"s:cMIhC0sCczE", mob5:"w:8es_cAPOun8", rdl:"w:uqRNBJBS5mQ", rcb:"s:cMQpvkZGQrE", lpu:"s:kLFKhGI8IBg", hip:"w:WA2Q1auA1zY", flx:"s:TfzlcE4293c", pld:"s:XLKqUOMk7-w", kbs:"s:SR_4kUbkEaw", far:"w:8OtwXwrJizk", run:"s:10sfKL6X9WQ", alo:"s:qDoihsLgIXY"},
+  C:{c2:"s:g5r6WGVasCw", c3:"s:gpixCKSqROg", c4:"s:SKapoHxQxuk", c5:"s:h6_v-dZGLjY", c7:"s:Iy7Li5VnT44", c8:"s:9hvQ2idQP-w", c9:"s:ieaIrJeRnZE", c10:"s:hq1X-5RPPgY", c11:"w:9ryjFfS1WDA", c12:"s:pWGhRO5grqs", c13:"s:7XheaZERvBQ", c16:"s:BHaxKdDXYEY", c18:"s:JBTjqXO2kwU", c19:"s:eUvSwavMQJM", c20:"s:2alyz_gw3Go"}
+};
+const vidOf = (w, id) => { const v = VID[w] && VID[w][id]; return v ? {short: v[0] === "s", id: v.slice(2)} : null; };
+const ytWatch = v => v.short ? `https://www.youtube.com/shorts/${v.id}` : `https://www.youtube.com/watch?v=${v.id}`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const mmss = s => `${Math.floor(s/60)}:${pad(s%60)}`;
 const playBtn = (q, name, big) => `<a class="play${big?" big":""}" href="${yt(q)}" target="_blank" rel="noopener" aria-label="Ver vídeo de ${esc(name)}" title="Ver vídeo"><svg viewBox="0 0 10 12"><path d="M0 0L10 6L0 12Z"/></svg></a>`;
@@ -1122,8 +1140,29 @@ function openSheet(id){
 let lockY = null;
 function lockBody(){ if (lockY !== null) return; lockY = window.scrollY || 0; document.body.style.top = (-lockY) + "px"; document.body.classList.add("lock"); }
 function unlockBody(){ if (lockY === null) return; const y = lockY; lockY = null; document.body.classList.remove("lock"); document.body.style.top = ""; window.scrollTo(0, y); }
+// Vídeo: miniatura com play; ao tocar, o player do YouTube abre dentro do painel (não sai do app).
+// O vídeo fica num bloco separado, então o painel pode atualizar (séries, descanso) sem reiniciar o vídeo.
+function renderMedia(w, id, name){
+  const m = $("shMedia"), v = vidOf(w, id), key = v ? w + ":" + id : "";
+  if (m.dataset.key === key) return;
+  m.dataset.key = key;
+  if (!v){ m.innerHTML = ""; return; }
+  m.innerHTML = `<div class="vd${v.short ? " short" : ""}">
+    <button class="vd-box" id="vdBox" type="button" aria-label="Assistir ao vídeo de ${esc(name)}">
+      <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">
+      <span class="vd-p"><svg viewBox="0 0 10 12"><path d="M0 0L10 6L0 12Z"/></svg></span>
+      <span class="vd-t">Ver execução</span></button>
+    <a class="vd-yt" href="${ytWatch(v)}" target="_blank" rel="noopener">Não carregou? Abrir no YouTube ›</a></div>`;
+  $("vdBox").onclick = () => {
+    const box = $("vdBox");
+    box.parentNode.classList.add("on");
+    box.outerHTML = `<div class="vd-box"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}?playsinline=1&autoplay=1&rel=0&modestbranding=1" title="Vídeo: ${esc(name)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+  };
+}
+function stopMedia(){ const m = $("shMedia"); m.innerHTML = ""; m.dataset.key = ""; }
 function closeSheet(){
   sheetId = null;
+  stopMedia();
   $("sheet").classList.remove("on"); $("sheetBg").classList.remove("on"); $("sheet").style.transform = "";
   try { const a = document.activeElement; if (a && a.blur && $("sheet").contains(a)) a.blur(); } catch(e){}
   unlockBody(); tick();
@@ -1169,9 +1208,11 @@ function renderSheet(){
   const cv = cur.loads[id];
   let h = `<div class="grab" id="grab"></div>
     <div class="sh-top"><span class="sh-k">${esc(blockHead(f.title).label)}${group ? ` · ${f.i+1} DE ${f.list.length}` : ""}</span><button class="x" id="shX" type="button" aria-label="Fechar">${X_SVG}</button></div>
-    <div class="sh-name"><h2>${esc(name)}</h2>${q ? playBtn(q, name, true) : ""}</div>
+    <div class="sh-name"><h2>${esc(name)}</h2>${!vidOf(cur.w, id) && q ? playBtn(q, name, true) : ""}</div>
     <div class="sh-rx">${esc(rx === P ? phaseOf(wk).rx : rx)}${info.n > 1 ? ` · descanso ${info.rest} s` : ""}</div>
     ${obs||locked ? `<div class="sh-obs">${locked ? "⚠️ Libera na semana "+fromWeek+". " : ""}${esc(obs)}</div>` : ""}`;
+  $("shHead").innerHTML = h; h = "";
+  renderMedia(cur.w, id, name);
   if (hasLoad) h += `<div class="ld">
       <span class="ld-t"><b>${isRun ? "Distância" : "Carga"}</b><span>${ll != null ? `Última: ${fmtKm(+ll)} ${u}` : "Sem registro ainda"}</span></span>
       <span class="ld-c"><button class="ld-b" id="ldMinus" type="button" aria-label="Diminuir ${isRun ? "distância" : "carga"} em ${fmtKm(step)} ${u}">−</button>
@@ -1190,7 +1231,7 @@ function renderSheet(){
   h += `<button class="sh-done ${done ? "undo" : ""} ${all && !done ? "pulse" : ""}" id="shDone" type="button" ${nx && nx.id !== id ? "" : 'style="margin-top:16px"'}>${done ? "Desmarcar exercício" : "Concluir exercício"}</button>`;
   if (info.n > 1) h += `<div class="sh-count">${nd} de ${info.n} ${lbl.toLowerCase()}s feitas</div>`;
   if (hasLoad) h += evoBlock(id);
-  $("sheet").innerHTML = h;
+  $("shBody").innerHTML = h;
   $("sheet").setAttribute("aria-label", name);
   $("shX").onclick = closeSheet;
   $("sheet").querySelectorAll(".set").forEach(b => b.onclick = () => toggleSet(id, +b.dataset.k));
