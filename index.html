@@ -187,13 +187,37 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
 .restbar .lbl{flex:1;font-size:13px}
 .restbar .mini{background:transparent;color:var(--ink);border-color:var(--gray3)}
 .restbar .rb{position:absolute;left:0;bottom:0;height:3px;background:var(--accent)}
-/* Login */
-.login{max-width:380px;margin:12vh auto 0}
-.login h1{font-size:28px;margin:0 0 4px}
-.login p{margin:0 0 6px;color:var(--ink2);font-size:14px}
-.login label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin:12px 0 4px}
-.login input{width:100%;font:inherit;font-size:16px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
-.login .err{color:var(--danger);font-size:13px;font-weight:600;min-height:18px;margin:10px 0 4px}
+/* Login (R10 #25) — versão genérica no visual dark */
+#v-login{min-height:calc(100vh - 32px);min-height:calc(100dvh - 32px);display:flex;align-items:center;justify-content:center}
+.login{width:100%;max-width:380px;background:none;padding:0;margin:0}
+.lg-mark{width:64px;height:64px;border-radius:18px;background:var(--card);display:flex;align-items:center;justify-content:center;margin-bottom:22px}
+.lg-mark svg{width:38px;height:38px;fill:none;stroke:var(--hl);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.login h1{font-size:30px;font-weight:500;margin:0 0 4px;letter-spacing:-.01em}
+.login p{margin:0 0 18px;color:var(--ink2);font-size:15px}
+.login label{display:block;font-size:13px;font-weight:500;color:var(--ink2);margin:14px 2px 6px}
+.login input{width:100%;font:inherit;font-size:16px;padding:14px;border:1.5px solid transparent;border-radius:14px;background:var(--card);color:var(--ink);outline:none;transition:border-color .15s}
+.login input:focus{border-color:var(--hl)}
+.login input:disabled{opacity:.5}
+.pw{position:relative}
+.pw input{padding-right:84px}
+.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--ink2);font:inherit;font-size:13px;font-weight:500;padding:10px;cursor:pointer;min-height:44px}
+.login .err{color:var(--danger);font-size:13.5px;font-weight:500;min-height:20px;margin:14px 2px 10px}
+.login .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px}
+.login .retry{margin-top:10px}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .8s linear infinite;flex:0 0 auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* Aviso de conexão (R10 #25): no topo da página, em qualquer aba e no treino */
+.net{display:none;align-items:center;gap:10px;background:var(--card2);color:var(--ink);border-radius:14px;padding:8px 8px 8px 14px;font-size:13px;margin:0 0 10px}
+.net.on{display:flex;animation:netin .2s ease-out}
+@keyframes netin{from{opacity:0;transform:translateY(-6px)}}
+.net .dot{width:8px;height:8px;border-radius:50%;background:var(--danger);flex:0 0 auto}
+.net .spin{width:14px;height:14px;color:var(--hl)}
+.net span{flex:1;line-height:1.3}
+.net span b{font-weight:600}
+.net button{background:none;border:1.5px solid var(--gray3);color:var(--ink);border-radius:10px;font:inherit;font-size:12.5px;font-weight:600;padding:7px 10px;cursor:pointer;min-height:36px;white-space:nowrap}
+.net.loading{padding:10px 14px}
+.net.loading button,.net.offline .spin,.net.loading .dot{display:none}
+body.auth .net{display:none}
 /* Navegação (R2 #17): abas + barra fixa embaixo */
 .tab{display:none}
 .tab.on{display:block}
@@ -365,18 +389,24 @@ body.boot .wrap{visibility:hidden}
 </head>
 <body class="boot">
 <div class="wrap">
+  <div class="net" id="net" role="status" aria-live="polite"><i class="dot"></i><i class="spin"></i><span id="netMsg"></span><button type="button" id="netRetry">Tentar de novo</button></div>
 
   <!-- LOGIN -->
   <section id="v-login">
-    <form class="card login" id="loginForm" autocomplete="on">
+    <form class="login" id="loginForm" autocomplete="on" novalidate>
+      <div class="lg-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="12" cy="31" r="8"/><circle cx="36" cy="31" r="8"/><path d="M12 31l7-13h12l5 13M19 18l7 13h-14M26 31l5-13M17 14h6M29 13h5"/></svg></div>
       <h1>Treino MTB</h1>
       <p>Entre para ver e salvar seus treinos.</p>
       <label for="lgEmail">E-mail</label>
-      <input id="lgEmail" type="email" autocomplete="username" inputmode="email" autocapitalize="none" required>
+      <input id="lgEmail" type="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required>
       <label for="lgPass">Senha</label>
-      <input id="lgPass" type="password" autocomplete="current-password" required>
+      <div class="pw">
+        <input id="lgPass" type="password" autocomplete="current-password" required>
+        <button type="button" id="lgShow" aria-label="Mostrar senha">Mostrar</button>
+      </div>
       <div class="err" id="lgErr" role="alert"></div>
       <button class="btn" id="lgBtn" type="submit">Entrar</button>
+      <button class="btn sec retry hidden" id="lgRetry" type="button">Tentar de novo</button>
     </form>
   </section>
 
@@ -914,7 +944,7 @@ async function saveName(){
   userName = v; lsSet("mtb-name", v); renderGreeting(); renderAjustes();
   try {
     if (!sb || !uid) throw new Error("offline");
-    const {error} = await sb.auth.updateUser({data:{name:v}});
+    const {error} = await withTimeout(sb.auth.updateUser({data:{name:v}}));
     if (error) throw error;
     toast("Nome salvo");
   } catch(e){ toast("Nome salvo só neste aparelho por enquanto.", true); }
@@ -1210,12 +1240,13 @@ async function finish(force){
   const nextW = closes ? "A" : (["A","B","C"].find(k => !after[k]) || "A");
   const btn = $("finish"); btn.disabled = true; btn.textContent = "Salvando…";
   try {
-    await store.add(s);
+    const cloud = await store.add(s);
     clearTimeout(dbT); dbT = null;
     // volta ao zero: nenhum treino selecionado
     cur = blank(); $("note").value = ""; $("date").value = iso(new Date()); draftTs = 0;
     lsSet(LS+"-draft", null); store.clearDraft().catch(() => {});
-    toast(full ? "Ciclo completo: 3 de 3! 🎉" : closes ? "Treino C salvo! Ciclo zerado · próximo: Treino A 💪" : `${PLAN[s.w].name} salvo! Próximo: ${PLAN[nextW].name} 💪`);
+    if (!cloud) toast("Sem conexão: treino guardado neste aparelho 📱", true);
+    else toast(full ? "Ciclo completo: 3 de 3! 🎉" : closes ? "Treino C salvo! Ciclo zerado · próximo: Treino A 💪" : `${PLAN[s.w].name} salvo! Próximo: ${PLAN[nextW].name} 💪`);
     btn.textContent = "Concluir treino";
     goHome(false);
   } catch(e){
@@ -1408,7 +1439,7 @@ function confirmBox(title, text, yesLabel, onYes, onNo){
 function askDelete(id){
   const s = sessions.find(x => x.id === id); if (!s) return;
   confirmBox("Excluir treino?", `${PLAN[s.w].name} de ${fmt(s.date)} será removido do histórico.`, "Excluir", async () => {
-    try { await store.remove(id); toast("Treino excluído"); } catch(e){ toast("Não consegui excluir.", true); }
+    try { await store.remove(id); toast("Treino excluído"); } catch(e){ toast(isNetErr(e) ? "Sem conexão: não deu para excluir agora." : "Não consegui excluir.", true); if (isNetErr(e)) net("offline"); }
     renderAll();
   });
 }
@@ -1443,6 +1474,23 @@ const PEND = "mtb-sb-pending";   // treinos concluídos sem conexão, esperando 
 let sb = null, uid = null, booted = false, syncing = false;
 
 function notice(msg){ const n = $("notice"); n.textContent = msg; n.classList.toggle("hidden", !msg); }
+// Supabase que não responde vira erro depois de alguns segundos (em vez de ficar "Salvando…" para sempre)
+const NET_MS = 8000;
+function withTimeout(p, ms = NET_MS){
+  let h; const t = new Promise((_, rej) => { h = setTimeout(() => rej(new Error("timeout")), ms); });
+  return Promise.race([Promise.resolve(p), t]).finally(() => clearTimeout(h));
+}
+const isNetErr = e => !navigator.onLine || !e || /timeout|offline|fetch|network|load failed/i.test(e.message || String(e));
+// aviso de conexão: "" esconde · "loading" mostra o carregando · "offline" mostra "Sem conexão" + Tentar de novo
+let netState = "";
+function net(state, msg){
+  netState = state;
+  const n = $("net");
+  n.className = "net" + (state ? " on " + state : "");
+  if (state === "loading") $("netMsg").textContent = msg || "Sincronizando…";
+  if (state === "offline") $("netMsg").innerHTML = msg || "<b>Sem conexão.</b> Mostrando os dados deste aparelho.";
+}
+$("netRetry").onclick = () => { if (!sb || !uid){ location.reload(); return; } net("loading", "Tentando conectar…"); sync(false); };
 const pending = () => lsGet(PEND) || [];
 const setSessions = list => { sessions = list; lsSet(CACHE, list); };
 const toRow = s => ({id:s.id, date:s.date, w:s.w, done:s.done || [], total:s.total, loads:s.loads || {}, sets:s.sets || {}, note:s.note || "", ts:s.ts});
@@ -1455,22 +1503,23 @@ store = {
     setSessions([...sessions, s]);
     try {
       if (!sb || !uid) throw new Error("offline");
-      const {error} = await sb.from("sessions").upsert(toRow(s), {onConflict:"id", ignoreDuplicates:true});
+      const {error} = await withTimeout(sb.from("sessions").upsert(toRow(s), {onConflict:"id", ignoreDuplicates:true}));
       if (error) throw error;
-    } catch(e){ lsSet(PEND, [...pending(), s]); pendNotice(); } // não perde o treino: guarda e envia depois
+      return true;
+    } catch(e){ lsSet(PEND, [...pending(), s]); pendNotice(); if (isNetErr(e)) net("offline"); return false; } // não perde o treino: guarda e envia depois
   },
   async remove(id){
     if (pending().some(x => x.id === id)) lsSet(PEND, pending().filter(x => x.id !== id));
     else {
       if (!sb || !uid) throw new Error("offline");
-      const {error} = await sb.from("sessions").delete().eq("id", id);
+      const {error} = await withTimeout(sb.from("sessions").delete().eq("id", id));
       if (error) throw error;
     }
     setSessions(sessions.filter(x => x.id !== id));
   },
   async saveDraft(d){
     if (!sb || !uid) return;
-    const {error} = await sb.from("drafts").upsert({user_id:uid, data:d, updated_at:new Date().toISOString()});
+    const {error} = await withTimeout(sb.from("drafts").upsert({user_id:uid, data:d, updated_at:new Date().toISOString()}));
     if (error) throw error;
   },
   async clearDraft(){ if (sb && uid) await sb.from("drafts").delete().eq("user_id", uid); }
@@ -1478,19 +1527,20 @@ store = {
 
 async function pushPending(){
   const p = pending(); if (!p.length) return;
-  const {error} = await sb.from("sessions").upsert(p.map(toRow), {onConflict:"id", ignoreDuplicates:true});
+  const {error} = await withTimeout(sb.from("sessions").upsert(p.map(toRow), {onConflict:"id", ignoreDuplicates:true}));
   if (!error) lsSet(PEND, []);
 }
 // busca tudo na nuvem; no primeiro carregamento, usa o rascunho da nuvem se for mais novo que o do aparelho
 async function sync(first){
   if (!sb || !uid || syncing) return;
   syncing = true;
+  if (first && !sessions.length) net("loading", "Carregando seu histórico…");
   try {
     await pushPending().catch(() => {});
-    const [rs, rd] = await Promise.all([
+    const [rs, rd] = await withTimeout(Promise.all([
       sb.from("sessions").select("*").order("date").order("ts"),
       sb.from("drafts").select("data").maybeSingle()
-    ]);
+    ]));
     if (rs.error) throw rs.error;
     const ids = new Set(rs.data.map(r => r.id));
     setSessions([...rs.data.map(fromRow), ...pending().filter(x => !ids.has(x.id))]);
@@ -1501,12 +1551,13 @@ async function sync(first){
       else if (draftTs > ((remote && remote.ts) || 0)) store.saveDraft(draftObj()).catch(() => {}); // rascunho local mais novo sobe
     }
     pendNotice();
+    net("");
     renderAll();
     if (changed && view === "home" && hasProgress()) openTreino(cur.w);
     if (sheetId) renderSheet();
     tick();
   } catch(e){
-    notice("Sem conexão com a nuvem: mostrando os treinos salvos neste aparelho.");
+    net("offline", isNetErr(e) ? "" : "<b>A nuvem não respondeu.</b> Mostrando os dados deste aparelho.");
   } finally { syncing = false; }
 }
 
@@ -1519,19 +1570,40 @@ function enter(user){
   const nm = user.user_metadata && user.user_metadata.name;
   if (nm && nm !== userName){ userName = nm; lsSet("mtb-name", nm); }
   showLogin(false); boot();
-  if (!sessions.length) notice("Carregando seu histórico…");
   sync(true);
 }
 
+function loginBusy(on){
+  const btn = $("lgBtn");
+  btn.disabled = on; ["lgEmail","lgPass"].forEach(id => $(id).disabled = on);
+  btn.innerHTML = on ? '<i class="spin"></i>Entrando…' : "Entrar";
+}
+function loginOffline(msg){ $("lgErr").textContent = msg || "Sem conexão. Confira a internet e tente de novo."; $("lgRetry").classList.remove("hidden"); }
+$("lgShow").onclick = () => {
+  const i = $("lgPass"), show = i.type === "password";
+  i.type = show ? "text" : "password";
+  $("lgShow").textContent = show ? "Ocultar" : "Mostrar";
+  $("lgShow").setAttribute("aria-label", show ? "Ocultar senha" : "Mostrar senha");
+};
+$("lgRetry").onclick = () => location.reload();
 $("loginForm").onsubmit = async ev => {
   ev.preventDefault();
-  const err = $("lgErr"), btn = $("lgBtn");
-  if (!sb){ err.textContent = "Sem internet agora. Tente de novo quando conectar."; return; }
-  err.textContent = ""; btn.disabled = true; btn.textContent = "Entrando…";
-  const {data, error} = await sb.auth.signInWithPassword({email: $("lgEmail").value.trim(), password: $("lgPass").value});
-  btn.disabled = false; btn.textContent = "Entrar";
-  if (error){ err.textContent = /invalid/i.test(error.message) ? "E-mail ou senha incorretos." : "Não consegui entrar: " + error.message; return; }
-  $("lgPass").value = "";
+  const err = $("lgErr"), email = $("lgEmail").value.trim(), pass = $("lgPass").value;
+  $("lgRetry").classList.add("hidden");
+  if (!email || !pass){ err.textContent = "Preencha o e-mail e a senha."; (email ? $("lgPass") : $("lgEmail")).focus(); return; }
+  if (!sb || !navigator.onLine){ loginOffline(); return; }
+  err.textContent = ""; loginBusy(true);
+  let data = null, error = null;
+  try { ({data, error} = await withTimeout(sb.auth.signInWithPassword({email, password: pass}), 12000)); }
+  catch(e){ error = e; }
+  loginBusy(false);
+  if (error){
+    if (/invalid/i.test(error.message || "")) err.textContent = "E-mail ou senha incorretos.";
+    else if (isNetErr(error)) loginOffline("O servidor não respondeu. Confira a internet e tente de novo.");
+    else err.textContent = "Não consegui entrar: " + error.message;
+    return;
+  }
+  $("lgPass").value = ""; $("lgPass").type = "password"; $("lgShow").textContent = "Mostrar";
   enter(data.user);
 };
 $("logout").onclick = () => {
@@ -1544,14 +1616,15 @@ $("logout").onclick = () => {
   });
 };
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible"){ renderGreeting(); sync(false); } });
-window.addEventListener("online", () => sync(false));
+window.addEventListener("online", () => { if (uid){ net("loading", "Conexão de volta · sincronizando…"); sync(false); } });
+window.addEventListener("offline", () => { if (uid || booted) net("offline"); });
 
 (async function start(){
   sessions = lsGet(CACHE) || [];
   applyDraft(lsGet(LS+"-draft"));
-  const offlineBoot = () => { showLogin(false); boot(); notice("Sem internet: mostrando os treinos salvos neste aparelho."); };
+  const offlineBoot = () => { showLogin(false); boot(); net("offline"); };
   if (!window.supabase){ // a biblioteca não carregou (sem internet)
-    if (sessions.length || draftTs) offlineBoot(); else { showLogin(true); $("lgErr").textContent = "Sem internet agora."; }
+    if (sessions.length || draftTs) offlineBoot(); else { showLogin(true); loginOffline(); }
     return;
   }
   sb = supabase.createClient(SB_URL, SB_KEY);
@@ -1559,7 +1632,7 @@ window.addEventListener("online", () => sync(false));
   try { ({data:{session}} = await sb.auth.getSession()); } catch(e){}
   if (session) enter(session.user);
   else if (!navigator.onLine && sessions.length) offlineBoot();
-  else showLogin(true);
+  else { showLogin(true); if (!navigator.onLine) loginOffline(); }
   sb.auth.onAuthStateChange((ev, ses) => { if (ev === "SIGNED_IN" && ses && !uid) enter(ses.user); });
 })();
 </script>
