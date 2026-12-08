@@ -22,11 +22,13 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - App instalável (PWA) (#26): `manifest.json`, ícone da bike verde-limão na Tela de Início do iPhone (`icons/`), abre em tela cheia com a barra de status escura por cima do app (`viewport-fit=cover` + áreas seguras no topo e embaixo).
 - Abertura animada (#26): bicicleta → capacete → halter em verde-limão sobre fundo preto, em loop de 5 s; some sozinha quando o app sabe se mostra o login ou os treinos (mínimo ~0,5 s). Com "reduzir movimento" ligado, mostra só a bike parada.
 - Service worker (`sw.js`) (#26): guarda os arquivos do app para abrir mesmo sem internet; com internet, sempre carrega a versão mais nova. Os dados do Supabase não passam pelo cache.
+- Vídeo do exercício dentro do app (#22): o painel mostra a miniatura do vídeo escolhido para cada exercício dos treinos A, B e C; tocar abre o player do YouTube ali mesmo (Shorts em pé), sem sair do app. O vídeo continua tocando enquanto você marca séries ou mexe na carga, e para ao fechar o painel. Link "Abrir no YouTube" de reserva, caso algum vídeo não carregue.
 
 ### Alterado
 - "Limpar marcações" agora pede confirmação antes de apagar (#20).
 - Chamadas ao Supabase desistem depois de 8 s (12 s no login), em vez de ficarem presas em "Salvando…"; o treino concluído sem conexão avisa "treino guardado neste aparelho" e é enviado quando a conexão voltar (#25).
 - O botão ▶ do vídeo saiu da lista de exercícios; continua só no painel do exercício (#20).
+- No painel, o ▶ vermelho que abria uma busca no YouTube foi trocado pelo vídeo escolhido de cada exercício (#22).
 - Visual dark do redesign v4.0 (#16): fundo preto, cards cinza `#1C1C1E`, destaque verde-limão `#B4FF39`; cores dos treinos A/B/C definidas para as próximas telas.
 - Fonte Google Sans Flex (reserva: Inter), com números em peso leve (300) e títulos menos pesados.
 - Checks redondos e títulos de bloco em cinza na página do treino.
