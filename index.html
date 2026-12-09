@@ -378,6 +378,7 @@ body.intreino .tabbar,body.auth .tabbar,body.boot .tabbar{display:none}
 .sh-next svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .sh-done{display:block;width:100%;height:56px;margin-top:8px;border-radius:28px;border:0;background:#fff;color:#000;font:inherit;font-size:17px;font-weight:600;cursor:pointer}
 .sh-done.undo{background:transparent;color:var(--ink2);border:1.5px solid #3A3A3C}
+.sh-undo{display:block;margin:4px auto 0;padding:10px 16px;background:none;border:0;color:var(--ink2);font:inherit;font-size:14px;cursor:pointer}
 .sh-count{text-align:center;font-size:13px;color:var(--ink2);margin-top:8px}
 .evo{margin-top:22px}
 .evo-h{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--ink2);margin:0 4px 8px}
@@ -877,9 +878,21 @@ function toggleSet(id, k){
   cur.next = null;
   const nTot = infoOf(id).n;
   if (!s[k]) delete cur.done[id];
-  else if (setsDone(id, nTot) >= nTot) cur.done[id] = true;
+    else if (setsDone(id, nTot) >= nTot){ cur.done[id] = true; doneToast(id); }
   if (s[k]) afterSet(id, k);
   saveDraft(); renderTreino(); renderSheet();
+}
+// aviso quando a última série fecha o exercício (ou o bloco inteiro do bi/tri-set)
+function doneToast(id){
+  const f = findEx(cur.w, id); if (!f) return;
+  const blockDone = isGroup(f.title) && f.list.every(e => isDone(e[0]));
+  const nome = isCircuit(f.title) ? "Circuito" : f.title.replace(/\s*\(.*$/, "");
+  toast(blockDone ? `${nome} concluído 💪` : "Exercício concluído ✓");
+}
+// próximo exercício ainda pendente depois deste (para quem faz o bi/tri-set separado)
+function nextPending(id){
+  const ids = exIds(cur.w), i = ids.indexOf(id);
+  return ids.slice(i + 1).find(x => !isDone(x)) || null;
 }
 // decide o que vem depois de uma série: próximo exercício do bi/tri-set ou descanso
 function afterSet(id, k){
@@ -1294,12 +1307,18 @@ function renderSheet(){
     const on = !!s[k];
     h += `<button class="set ${on?"on":""}" data-k="${k}" type="button" aria-pressed="${on}"><span class="sn">${info.n > 1 ? `${lbl} ${k+1}` : "Feito"}</span><span class="sr">${esc(info.reps)}</span><span class="sc">${on ? SC_SVG : ""}</span></button>`;
   }
-  const nx = cur.next;
+    let nx = cur.next, nxTxt = "";
   if (nx && nx.id !== id){
     const nf = findEx(cur.w, nx.id);
-    if (nf) h += `<button class="sh-next" id="shNext" type="button"><span>Próximo: ${esc(nf.e[1])} · ${lbl.toLowerCase()} ${nx.k+1}</span>${NEXT_SVG}</button>`;
+    if (nf) nxTxt = `${nf.e[1]} · ${lbl.toLowerCase()} ${nx.k+1}`;
+  } else if (done){
+    // exercício já feito e sem próximo do bi/tri-set: oferece o próximo exercício pendente do treino
+    const np = nextPending(id), nf = np && findEx(cur.w, np);
+    if (nf){ nx = {id: np}; nxTxt = nf.e[1]; }
   }
-  h += `<button class="sh-done ${done ? "undo" : ""} ${all && !done ? "pulse" : ""}" id="shDone" type="button" ${nx && nx.id !== id ? "" : 'style="margin-top:16px"'}>${done ? "Desmarcar exercício" : "Concluir exercício"}</button>`;
+  if (nxTxt) h += `<button class="sh-next" id="shNext" type="button"><span>Próximo: ${esc(nxTxt)}</span>${NEXT_SVG}</button>`;
+  h += `<button class="sh-done" id="shDone" type="button" ${nxTxt ? "" : 'style="margin-top:16px"'}>Concluir exercício</button>`;
+  if (done) h += `<button class="sh-undo" id="shUndo" type="button">Desmarcar exercício</button>`;
   if (info.n > 1) h += `<div class="sh-count">${nd} de ${info.n} ${lbl.toLowerCase()}s feitas</div>`;
   if (hasLoad) h += evoBlock(id);
   $("shBody").innerHTML = h;
@@ -1314,9 +1333,10 @@ function renderSheet(){
   }
   if ($("shNext")) $("shNext").onclick = () => openSheet(nx.id);
   $("shDone").onclick = () => {
-    setDone(id, !done);
-    if (!done) closeSheet();
+    if (!done) setDone(id, true);
+    closeSheet();
   };
+  if ($("shUndo")) $("shUndo").onclick = () => setDone(id, false);
   tick();
 }
 $("sheetBg").onclick = closeSheet;
