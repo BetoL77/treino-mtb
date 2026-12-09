@@ -410,6 +410,7 @@ body.intreino .tabbar,body.auth .tabbar,body.boot .tabbar{display:none}
 
 /* Histórico (R8 #23) */
 .hcard{background:var(--card);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:14px;margin-top:8px}
+#hEvo{display:flex;flex-direction:column;gap:14px}
 .hc-t{display:flex;flex-direction:column;gap:2px}
 .hc-t span{font-size:15px;font-weight:600}
 .hc-t b{font-size:52px;font-weight:300;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
@@ -517,9 +518,9 @@ body.boot .wrap{visibility:hidden}
     <!-- ABA: RESUMO (R3 #18) -->
     <div class="tab on" id="tab-resumo">
       <header class="hello">
-        <div>
+        <div id="helloBlk" role="heading" aria-level="1">
           <p class="hello-date" id="greetSub" aria-hidden="true"></p>
-          <h1 id="greet">Olá, Beto</h1>
+          <h1 id="greet" aria-hidden="true">Olá, Beto</h1>
           <p class="hello-sub" aria-hidden="true">Bora treinar?</p>
         </div>
         <button class="avatar" id="avatar" type="button" aria-label="Abrir ajustes">B</button>
@@ -554,7 +555,7 @@ body.boot .wrap{visibility:hidden}
     <div class="tab" id="tab-conquistas">
       <button class="bd-back" id="bdBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Resumo</button>
       <header class="pg-h"><h1>Conquistas</h1></header>
-      <div class="bd-sum">
+      <div class="bd-sum" id="bdSum">
         <span>Desbloqueadas</span>
         <b id="bdTot">0</b>
         <div class="hbar"><i id="bdBar" style="width:0"></i></div>
@@ -564,15 +565,15 @@ body.boot .wrap{visibility:hidden}
 
     <!-- ABA: TREINOS (R4 #19) -->
     <div class="tab" id="tab-treinos">
-      <header class="pg-h">
+      <header class="pg-h" id="treinosH">
         <h1>Treinos</h1>
         <p id="homePhase"></p>
       </header>
       <div class="weekdone hidden" id="cycleDone">Ciclo completo: 3 de 3 treinos 🎉</div>
       <div class="wlist" id="wlist"></div>
-      <div class="card wk">
+      <div class="card wk" id="planCard">
         <div class="wk-h"><h2>Semana tipo</h2></div>
-        <div class="week" id="weekPlan" role="list" aria-label="Semana tipo"></div>
+        <div class="week" id="weekPlan"></div>
         <p class="meta" style="margin:12px 0 0;line-height:1.4">Bike nos dias livres · C na sexta deixa o corpo solto pro pedal longo.</p>
       </div>
     </div>
@@ -581,9 +582,11 @@ body.boot .wrap{visibility:hidden}
     <div class="tab" id="tab-historico">
       <header class="pg-h"><h1>Histórico</h1></header>
       <div class="hcard">
+        <div id="hEvo">
         <div class="hc-t"><span>Meta de treinos cumprida</span><b id="hPct">0%</b></div>
-        <div class="bars" id="hBars" role="img"></div>
+        <div class="bars" id="hBars"></div>
         <div class="leg"><span><i style="background:var(--a)"></i>A</span><span><i style="background:var(--b)"></i>B</span><span><i style="background:var(--c)"></i>C</span></div>
+        </div>
         <div class="per" role="group" aria-label="Período">
           <button type="button" data-p="sem">6 semanas</button><button type="button" data-p="mes">6 meses</button><button type="button" data-p="ano">1 ano</button>
         </div>
@@ -607,32 +610,33 @@ body.boot .wrap{visibility:hidden}
         </div>
       </div>
       <div class="blk">
-        <div class="blk-h"><span>SESSÕES</span></div>
+        <div class="blk-h" role="heading" aria-level="2" aria-label="Sessões"><span aria-hidden="true">SESSÕES</span></div>
         <ul class="slist" id="hist"></ul>
       </div>
     </div>
 
     <!-- ABA: AJUSTES (R9 #24) -->
     <div class="tab" id="tab-ajustes">
+      <button class="bd-back" id="ajBack" type="button" aria-label="Voltar para Resumo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span id="ajBackLbl">Resumo</span></button>
       <header class="pg-h"><h1>Ajustes</h1></header>
-      <div class="prof">
+      <div class="prof" id="prof">
         <span class="prof-av" id="profAv" aria-hidden="true">B</span>
         <b id="profName">Beto</b>
         <span id="profMail"></span>
       </div>
       <div class="blk">
-        <div class="blk-h"><span>CONTA</span></div>
+        <div class="blk-h" role="heading" aria-level="2" aria-label="Conta"><span aria-hidden="true">CONTA</span></div>
         <div class="opts">
           <label class="opt"><span>Nome</span><input id="setName" type="text" autocomplete="nickname" maxlength="30" enterkeyhint="done"></label>
-          <div class="opt"><span>E-mail</span><span class="opt-v" id="whoami"></span></div>
-          <button class="opt" type="button" disabled><span>Alterar senha</span><span class="soon">EM BREVE</span></button>
+          <div class="opt" id="optMail"><span>E-mail</span><span class="opt-v" id="whoami"></span></div>
+          <button class="opt" type="button" disabled aria-label="Alterar senha, em breve"><span>Alterar senha</span><span class="soon">EM BREVE</span></button>
         </div>
       </div>
       <div class="blk">
-        <div class="blk-h"><span>TREINO</span></div>
+        <div class="blk-h" role="heading" aria-level="2" aria-label="Treino"><span aria-hidden="true">TREINO</span></div>
         <div class="opts">
-          <div class="opt"><span>Semana do programa</span><span class="opt-v hl" id="setWeek">1</span></div>
-          <div class="opt"><span>Meta semanal</span><span class="opt-v">3 treinos</span></div>
+          <div class="opt" id="optWeek"><span>Semana do programa</span><span class="opt-v hl" id="setWeek">1</span></div>
+          <div class="opt" role="text" aria-label="Meta semanal: 3 treinos"><span aria-hidden="true">Meta semanal</span><span class="opt-v" aria-hidden="true">3 treinos</span></div>
         </div>
       </div>
       <button class="outbtn" id="logout" type="button">Sair</button>
@@ -646,8 +650,7 @@ body.boot .wrap{visibility:hidden}
       <button class="back" id="back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span id="backLbl">Treinos</span></button>
       <label class="datechip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="dateLbl"></span><input type="date" id="date" aria-label="Data do treino"></label>
     </div>
-    <div class="hero">
-      <h1 class="vh" id="heroSr"></h1>
+    <div class="hero" id="hero" role="heading" aria-level="1">
       <div class="td-top" aria-hidden="true"><span id="tName"></span><span class="td-pill" id="phasePill"></span></div>
       <div class="td-mid" aria-hidden="true"><span class="td-l" id="tLetter"></span><div class="td-t"><b id="tShort"></b><span id="phaseTxt"></span></div></div>
       <div class="hbar" aria-hidden="true"><i id="prog" style="width:0"></i></div>
@@ -1003,10 +1006,17 @@ function showView(v){
 }
 /* ---------------- Abas (Resumo · Treinos · Histórico · Ajustes) ---------------- */
 const TABS = ["resumo","treinos","historico","ajustes","conquistas"]; // conquistas: sem botão na barra (abre pelo Resumo)
+const TAB_NAME = {resumo:"Resumo", treinos:"Treinos", historico:"Histórico", ajustes:"Ajustes", conquistas:"Conquistas"};
 let tab = "resumo";
+let ajFrom = "resumo"; // aba de onde o usuário abriu os Ajustes (destino do botão Voltar)
 try { const t = sessionStorage.getItem("mtb-tab"); if (TABS.includes(t)) tab = t; } catch(e){}
 function showTab(t){
   if (!TABS.includes(t)) return;
+  if (t === "ajustes" && tab !== "ajustes"){
+    ajFrom = tab;
+    $("ajBackLbl").textContent = TAB_NAME[ajFrom];
+    $("ajBack").setAttribute("aria-label", `Voltar para ${TAB_NAME[ajFrom]}`);
+  }
   tab = t;
   TABS.forEach(k => $("tab-"+k).classList.toggle("on", k === t));
   document.querySelectorAll("#tabbar button").forEach(b => {
@@ -1070,8 +1080,10 @@ function renderAjustes(){
   const l = (userName.trim()[0] || "B").toUpperCase();
   $("profAv").textContent = l; $("avatar").textContent = l;
   $("profName").textContent = userName;
+  sayProf();
   if (document.activeElement !== $("setName")) $("setName").value = userName;
   $("setWeek").textContent = programWeek(iso(new Date()));
+  sayBlock($("optWeek"), `Semana do programa: ${$("setWeek").textContent}`);
 }
 async function saveName(){
   const v = $("setName").value.trim().slice(0, 30);
@@ -1092,12 +1104,24 @@ const DIA1 = ["S","T","Q","Q","S","S","D"];
 const DIA_NOME = ["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"]; // leitura do VoiceOver
 // dia da faixa de semana: visual escondido do VoiceOver + frase completa só para ele
 const dayCell = (cls, k, letra, frase) => `<div class="day ${cls}" role="listitem"><div class="w" aria-hidden="true" style="${k ? `background:${WCOLOR[k]}` : ""}">${k || ""}</div><span aria-hidden="true">${letra}</span><span class="vh">${frase}</span></div>`;
+// Regra de acessibilidade do app: cada bloco visual = uma parada do VoiceOver.
+// O rótulo vai no contêiner visível (o cursor envolve o bloco inteiro) e o que fica dentro some para o VoiceOver.
+// Exceção: blocos com mais de uma ação (ex.: linha do exercício com check + abrir) ficam separados.
+function sayBlock(el, frase, role = "text", level){
+  [...el.children].forEach(x => x.setAttribute("aria-hidden", "true"));
+  el.setAttribute("role", role);
+  if (level) el.setAttribute("aria-level", level); else el.removeAttribute("aria-level");
+  el.setAttribute("aria-label", frase);
+}
+// Ajustes: card do perfil (avatar + nome + e-mail) numa parada
+const sayProf = () => sayBlock($("prof"), `Perfil: ${$("profName").textContent}${$("profMail").textContent ? `, ${$("profMail").textContent}` : ""}`);
+// texto abreviado da tela → falado por extenso
+const falar = t => t.replace(/ · /g, ", ").replace(/~/g, "cerca de ").replace(/\breps\b/g, "repetições").replace(/(\d+) s\b/g, "$1 segundos").replace(/(\d+) min\b/g, "$1 minutos");
+const semEmoji = t => t.replace(/[\p{Extended_Pictographic}\u2713\uFE0F]/gu, "").replace(/ · /g, ", ").replace(/\s+/g, " ").trim();
 // cards de números: o VoiceOver lê uma frase só ("Corrida: 12 km em dezembro")
 function sayCard(valId, frase){
-  const c = $(valId).closest(".dcard");
-  let v = c.querySelector(":scope > .vh");
-  if (!v){ [...c.children].forEach(x => x.setAttribute("aria-hidden", "true")); v = document.createElement("span"); v.className = "vh"; c.appendChild(v); }
-  v.textContent = frase;
+  // o rótulo fica no próprio card (não num .vh de 1 px): o cursor do VoiceOver envolve o card inteiro
+  sayBlock($(valId).closest(".dcard"), frase);
 }
 const semTxt = n => `${n} ${n === 1 ? "semana" : "semanas"}`;
 const DIAS_EXT = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
@@ -1105,8 +1129,10 @@ const MESES_EXT = ["janeiro","fevereiro","março","abril","maio","junho","julho"
 function renderGreeting(){
   const d = new Date(), h = d.getHours();
   const g = h >= 5 && h < 12 ? "Bom dia" : h >= 12 && h < 18 ? "Boa tarde" : "Boa noite";
-  $("greet").innerHTML = `${esc(g)}, ${esc(userName)}<span class="vh">. Bora treinar? Hoje é ${DIAS_EXT[d.getDay()]}, ${d.getDate()} de ${MESES_EXT[d.getMonth()]}.</span>`;
+  $("greet").textContent = `${g}, ${userName}`;
   $("greetSub").textContent = `${DIAS_EXT[d.getDay()]}, ${d.getDate()} ${MES[d.getMonth()]}`;
+  // bloco inteiro (data + saudação + "Bora treinar?") numa parada, na ordem da tela
+  sayBlock($("helloBlk"), `${DIAS_EXT[d.getDay()][0].toUpperCase() + DIAS_EXT[d.getDay()].slice(1)}, ${d.getDate()} de ${MESES_EXT[d.getMonth()]}. ${g}, ${userName}. Bora treinar?`, "heading", 1);
 }
 function renderHome(){
   renderGreeting();
@@ -1123,6 +1149,7 @@ function renderTreinos(){
   const {m, closed, full} = cycle(), sug = suggestNext(), today = new Date(), mon = monday(today);
   const wk = programWeek(iso(today)), ph = phaseOf(wk);
   $("homePhase").textContent = `Semana ${wk} · ${ph.txt}`;
+  sayBlock($("treinosH"), `Treinos. Semana ${wk} do programa: ${falar(ph.txt)}`, "heading", 1);
   const dayLbl = d => { const x = parse(d); return x >= mon ? DIA[(x.getDay()+6)%7].toUpperCase() : `${x.getDate()} ${MES[x.getMonth()].toUpperCase()}`; };
   $("wlist").innerHTML = ["A","B","C"].map(k => {
     const d = m[k], inProg = cur.w === k && hasProgress(), req = reqIds(k).length;
@@ -1148,17 +1175,19 @@ function renderTreinos(){
   const showDone = closed && !Object.keys(m).length && parse(closed) >= mon;
   $("cycleDone").textContent = full ? "Ciclo completo: 3 de 3 treinos 🎉 · recomeça no A" : "Ciclo fechado no Treino C · recomeça no A";
   $("cycleDone").classList.toggle("hidden", !showDone);
+  $("cycleDone").setAttribute("role", "text"); $("cycleDone").setAttribute("aria-label", semEmoji($("cycleDone").textContent));
   // semana tipo
   $("weekPlan").innerHTML = DIA1.map((l, i) => {
     const k = Object.keys(PLAN_DAY).find(x => PLAN_DAY[x] === i);
-    return dayCell("", k, l, `${DIA_NOME[i]}: ${k ? PLAN[k].name : "livre"}`);
+    return dayCell("", k, l, "");
   }).join("");
+  const planSr = DIA1.map((l, i) => { const k = Object.keys(PLAN_DAY).find(x => PLAN_DAY[x] === i); return k ? `${DIA_NOME[i]}: ${PLAN[k].name}.` : ""; }).filter(Boolean).join(" ");
+  sayBlock($("planCard"), `Semana tipo: ${planSr} Demais dias livres. ${$("planCard").querySelector(".meta").textContent.replace(/ · /g, ". ")}`, "heading", 2);
 }
 
 /* ---------------- Página do treino (R5 #20) ---------------- */
 const CHECK_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
 const CHEV_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`;
-const TAB_NAME = {resumo:"Resumo", treinos:"Treinos", historico:"Histórico", ajustes:"Ajustes"};
 // "Mobilidade (10 min)" → {label:"MOBILIDADE", time:"10 min"} · "Cardio (opcional)" → {label:"CARDIO"}
 function blockHead(title){
   const m = title.match(/\(([^)]*)\)/);
@@ -1182,7 +1211,7 @@ function renderTreino(){
     const {label, time} = blockHead(title);
     const right = time || (isGroup(title) ? `descanso ${Math.max(...list.map(e => setInfo(cur.w, title, e, wk).rest))} s` : "");
     const nome = title.replace(/\s*\([^)]*\)/, ""), fala = right.replace(/(\d+) min\b/, "$1 minutos").replace(/(\d+) s$/, "$1 segundos");
-    html += `<div class="blk"><div class="blk-h" role="heading" aria-level="2"><span aria-hidden="true">${esc(label)}</span>${right ? `<small aria-hidden="true">${right}</small>` : ""}<span class="vh">${esc(nome)}${fala ? `: ${fala}` : ""}</span></div><div class="blk-c">`;
+    html += `<div class="blk"><div class="blk-h" role="heading" aria-level="2" aria-label="${esc(nome)}${fala ? `: ${fala}` : ""}"><span aria-hidden="true">${esc(label)}</span>${right ? `<small aria-hidden="true">${right}</small>` : ""}</div><div class="blk-c">`;
     for (const e of list){
       const [id,name,rx,obs,q,hasKg,fromWeek] = e;
       const info = setInfo(cur.w, title, e, wk), nd = setsDone(id, info.n), on = !!cur.done[id] || nd >= info.n;
@@ -1221,8 +1250,8 @@ function updateProgress(){
   $("prog").style.width = (100*n/ids.length) + "%";
   $("progTxt").innerHTML = `<b>${n}</b> de ${ids.length} exercícios`;
   $("optTxt").textContent = optAll.length ? `opcional ${optDone}/${optAll.length}` : "";
-  const sp = t => t.replace(/ · /g, ", ");
-  $("heroSr").textContent = `${PLAN[cur.w].name}, ${sp(PLAN[cur.w].short)}. Semana ${curWk()}, ${sp($("phaseTxt").textContent)}. ${n} de ${ids.length} exercícios feitos${optAll.length ? `, opcional ${optDone} de ${optAll.length}` : ""}.`;
+  const sp = falar;
+  $("hero").setAttribute("aria-label", `${PLAN[cur.w].name}, ${sp(PLAN[cur.w].short)}. Semana ${curWk()}, ${sp($("phaseTxt").textContent)}. ${n} de ${ids.length} exercícios feitos${optAll.length ? `, opcional ${optDone} de ${optAll.length}` : ""}.`);
   const anySet = Object.values(cur.sets).some(a => a.some(Boolean));
   $("finish").disabled = done.length === 0 && !anySet;
 }
@@ -1615,7 +1644,7 @@ function histPeriods(){
   const today = new Date(), mon = monday(today), out = [];
   const count = (from, to) => { const c = {A:0, B:0, C:0}; sessions.forEach(s => { const x = parse(s.date); if (x >= from && x < to) c[s.w]++; }); return c; };
   if (histP === "sem"){
-    for (let i = 5; i >= 0; i--){ const a = addDays(mon, -7*i); out.push({l:`${a.getDate()}/${a.getMonth()+1}`, c:count(a, addDays(a, 7)), goal:3, cur:i === 0, tip:`semana de ${a.getDate()} ${MES[a.getMonth()]}`}); }
+    for (let i = 5; i >= 0; i--){ const a = addDays(mon, -7*i); out.push({l:`${a.getDate()}/${a.getMonth()+1}`, c:count(a, addDays(a, 7)), goal:3, cur:i === 0, tip:`semana de ${a.getDate()} ${MES[a.getMonth()]}`, sr:`semana de ${a.getDate()} de ${MESES_EXT[a.getMonth()]}`}); }
   } else {
     const n = histP === "mes" ? 6 : 12;
     for (let i = n - 1; i >= 0; i--){
@@ -1638,7 +1667,10 @@ function renderEvo(){
   }).join("");
   const pct = goal ? Math.round(100 * got / goal) : 0;
   $("hPct").textContent = `${pct}%`;
-  $("hBars").setAttribute("aria-label", `Meta cumprida: ${pct}%. ` + per.map(p => `${p.tip}: A ${p.c.A}, B ${p.c.B}, C ${p.c.C}`).join("; "));
+  const perTxt = {sem:"nas últimas 6 semanas", mes:"nos últimos 6 meses", ano:"nos últimos 12 meses"}[histP];
+  const fala = p => { const t = p.c.A + p.c.B + p.c.C, l = ["A","B","C"].filter(w => p.c[w]), nome = p.sr || p.tip;
+    return `${nome[0].toUpperCase() + nome.slice(1)}: ${t ? `${t} ${t === 1 ? "treino" : "treinos"} (${l.join(", ")})` : "nenhum treino"}`; };
+  sayBlock($("hEvo"), `Meta de treinos cumprida ${perTxt}: ${pct}%. ${per.map(fala).join(". ")}.`, "heading", 2);
   document.querySelectorAll(".per button").forEach(b => { const on = b.dataset.p === histP; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
   // cards
   $("hBest").innerHTML = `${bestStreak()}<small> sem</small>`;
@@ -1659,18 +1691,18 @@ document.querySelectorAll(".per button").forEach(b => b.onclick = () => { histP 
 function renderHist(){
   const list = [...sessions].sort(byTime).reverse();
   const el = $("hist");
-  if (!list.length){ el.innerHTML = `<li class="empty">Nenhum treino salvo ainda. Bora começar! 🚵</li>`; return; }
+  if (!list.length){ el.innerHTML = `<li class="empty">Nenhum treino salvo ainda. Bora começar! <span aria-hidden="true">🚵</span></li>`; return; }
   el.innerHTML = list.map(s => {
     const L = s.loads || {}, req = s.done.filter(i => !OPT.has(i)).length;
     const tot = (() => { const r = reqIds(s.w).length; return s.total === exIds(s.w).length && r < s.total ? r : s.total; })();
     // resumo de uma linha: a primeira carga + a corrida, se houver
     const firstKg = exIds(s.w).find(id => id !== "run" && L[id] != null);
-    const bits = [fmt(s.date)];
-    if (firstKg) bits.push(`${shortName(firstKg)} ${fmtKm(+L[firstKg])} kg`);
-    else if (s.w === "C") bits.push("mobilidade");
-    if (+L.run > 0) bits.push(`+ corrida ${fmtKm(+L.run)} km`);
+    const bits = [fmt(s.date)], dSr = parse(s.date), sr = [`${DIAS_EXT[dSr.getDay()]}, ${dSr.getDate()} de ${MESES_EXT[dSr.getMonth()]}`];
+    if (firstKg){ bits.push(`${shortName(firstKg)} ${fmtKm(+L[firstKg])} kg`); sr.push(`${shortName(firstKg)} ${fmtKm(+L[firstKg])} quilos`); }
+    else if (s.w === "C"){ bits.push("mobilidade"); sr.push("mobilidade"); }
+    if (+L.run > 0){ bits.push(`+ corrida ${fmtKm(+L.run)} km`); sr.push(`mais corrida de ${fmtKm(+L.run)} quilômetros`); }
     const loads = Object.entries(L).map(([k,v]) => `${esc(EXNAME[k]||k)}: <b>${fmtKm(+v)} ${loadUnit(k)}</b>${s.sets && s.sets[k] ? ` · ${s.sets[k]} séries` : ""}`).join("<br>");
-    return `<li data-id="${s.id}"><button class="s-top" type="button" aria-expanded="false">
+    return `<li data-id="${s.id}"><button class="s-top" type="button" aria-expanded="false" aria-label="${PLAN[s.w].name}, ${esc(sr.join(", "))}. ${req} de ${tot} exercícios">
         <span class="s-l" style="background:${WCOLOR[s.w]}">${s.w}</span>
         <span class="s-t"><b>${PLAN[s.w].name}</b><span>${esc(bits.join(" · "))}</span></span>
         <span class="s-n">${req}/${tot}</span></button>
@@ -1763,8 +1795,9 @@ function renderBadges(){
   // tela
   $("bdTot").innerHTML = `${n}<small>de ${N}</small>`;
   $("bdBar").style.width = `${Math.round(100 * n / N)}%`;
+  sayBlock($("bdSum"), `Desbloqueadas: ${n} de ${N} conquistas`);
   $("bdGroups").innerHTML = BGROUPS.map(([g, t]) => `
-    <div class="blk"><div class="blk-h"><span>${t}</span></div><div class="bd-grid">
+    <div class="blk"><div class="blk-h" role="heading" aria-level="2" aria-label="${t[0] + t.slice(1).toLowerCase()}"><span aria-hidden="true">${t}</span></div><div class="bd-grid">
       ${BADGES.filter(b => b.g === g).map(b => { const s = st[b.id];
         return `<button class="bd ${s.at ? "" : "off"}" type="button" data-bd="${b.id}" aria-label="${esc(b.nome)}: ${s.at ? "desbloqueada em " + fmtLong(s.at) : "bloqueada, " + bdProg(b, s.v)}">
           <img src="${badgeImg(b.id)}" alt="" loading="lazy"><b>${esc(b.nome)}</b><span>${s.at ? fmtShort(s.at) : bdProg(b, s.v)}</span></button>`; }).join("")}
@@ -1797,6 +1830,7 @@ $("bdBg").onclick = closeBadge;
 syncInert(); // painéis fechados ficam fora do alcance do VoiceOver
 $("bdCard").onclick = () => showTab("conquistas");
 $("bdBack").onclick = () => showTab("resumo");
+$("ajBack").onclick = () => showTab(ajFrom);
 // aviso depois de salvar um treino: quais badges novas apareceram
 function newBadges(before){
   const after = badgeState();
@@ -1811,8 +1845,7 @@ function toast(msg, err){
   t.textContent = "";
   t._w = setTimeout(() => {
     // emojis e ✓ só na tela; o VoiceOver lê a frase sem eles
-    const falado = msg.replace(/[\p{Extended_Pictographic}\u2713\uFE0F]/gu, "").replace(/ · /g, ", ").replace(/\s+/g, " ").trim();
-    t.innerHTML = `<span aria-hidden="true">${esc(msg)}</span><span class="vh">${esc(falado)}</span>`;
+    t.innerHTML = `<span aria-hidden="true">${esc(msg)}</span><span class="vh">${esc(semEmoji(msg))}</span>`;
     t.style.background = err ? "var(--danger)" : "var(--ok)";
     t.style.color = err ? "#fff" : "var(--on-hl)";
     t.style.opacity = 1;
@@ -1948,7 +1981,9 @@ function boot(){ if (booted) return; booted = true; renderAll(); initialRoute();
 function enter(user){
   uid = user.id;
   $("whoami").textContent = user.email || "";
+  sayBlock($("optMail"), `E-mail: ${user.email || "não informado"}`);
   $("profMail").textContent = user.email || "";
+  sayProf();
   const nm = user.user_metadata && user.user_metadata.name;
   if (nm && nm !== userName){ userName = nm; lsSet("mtb-name", nm); }
   showLogin(false); boot();
