@@ -316,6 +316,7 @@ body.intreino .tabbar,body.auth .tabbar,body.boot .tabbar{display:none}
 .notecard{display:block;width:100%;min-height:92px;background:var(--card);border:0;border-radius:24px;padding:16px 18px;font:inherit;font-size:15px;color:var(--ink);resize:vertical}
 .notecard::placeholder{color:var(--muted)}
 .wbtn{height:56px;border-radius:28px;background:var(--w);color:#000;font-size:17px;margin-top:28px}
+.fin-hint{margin:10px 0 0;text-align:center;font-size:14px;color:var(--ink2)} /* #66 */
 .linkbtn{display:block;width:100%;height:48px;margin-top:6px;background:none;border:0;color:var(--ink2);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
 .restbar{height:64px;border-radius:32px;padding:0 10px 0 20px;gap:12px;background:rgba(44,44,46,.96)}
 .restbar > svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--w);stroke-width:2;stroke-linecap:round}
@@ -662,6 +663,7 @@ body.boot .wrap{visibility:hidden}
       <textarea id="note" class="notecard" placeholder="Como se sentiu, dores, ajustes de carga…"></textarea>
     </div>
     <button class="btn wbtn" id="finish" type="button">Concluir treino</button>
+    <p class="fin-hint hidden" id="finHint" aria-hidden="true">Marque pelo menos um exercício para ativar</p>
     <button class="linkbtn" id="clear" type="button">Limpar marcações</button>
   </section>
 </div>
@@ -1116,7 +1118,13 @@ function sayBlock(el, frase, role = "text", level){
 // Ajustes: card do perfil (avatar + nome + e-mail) numa parada
 const sayProf = () => sayBlock($("prof"), `Perfil: ${$("profName").textContent}${$("profMail").textContent ? `, ${$("profMail").textContent}` : ""}`);
 // texto abreviado da tela → falado por extenso
-const falar = t => t.replace(/ · /g, ", ").replace(/~/g, "cerca de ").replace(/\breps\b/g, "repetições").replace(/(\d+) s\b/g, "$1 segundos").replace(/(\d+) min\b/g, "$1 minutos");
+const falar = t => String(t)
+  .replace(/(\d+)–(\d+)/g, "$1 a $2")                                          // 10–12 → 10 a 12
+  .replace(/(\d+(?: a \d+)?)\s*×\s*/g, (m, n) => `${n} ${n === "1" ? "série" : "séries"} de `) // 3 × 10 → 3 séries de 10 (#65)
+  .replace(/\/lado\b/g, " por lado")
+  .replace(/ · /g, ", ").replace(/~/g, "cerca de ").replace(/\breps\b/g, "repetições")
+  .replace(/(\d+) s(?![\wÀ-ÿ])/g, "$1 segundos").replace(/(\d+) min\b/g, "$1 minutos").replace(/(\d+) m(?![\wÀ-ÿ])/g, "$1 metros")
+  .replace(/\bcore\b/gi, c => c[0] === "C" ? "Cór" : "cór");                                              // VoiceOver lia "côr" (#67)
 const semEmoji = t => t.replace(/[\p{Extended_Pictographic}\u2713\uFE0F]/gu, "").replace(/ · /g, ", ").replace(/\s+/g, " ").trim();
 // cards de números: o VoiceOver lê uma frase só ("Corrida: 12 km em dezembro")
 function sayCard(valId, frase){
@@ -1164,7 +1172,7 @@ function renderTreinos(){
     } else if (d){ tag = `✓ FEITO ${dayLbl(d)}`; tagStyle = `color:${WCOLOR[k]}`; sayTag = `feito ${parse(d) >= mon ? "na " + DIA_NOME[(parse(d).getDay()+6)%7].toLowerCase() : "em " + parse(d).getDate() + " de " + MESES_EXT[parse(d).getMonth()]}`; }
     else if (k === sug){ tag = "PRÓXIMO"; tagStyle = "color:#fff"; sayTag = "próximo"; }
     else { tag = DIA_EXT_UP[PLAN_DAY[k]]; sayTag = `dia: ${DIA_NOME[PLAN_DAY[k]].toLowerCase()}`; }
-    return `<button class="wcard ${d && !inProg ? "did" : ""}" data-w="${k}" type="button" aria-label="${PLAN[k].name}, ${esc(PLAN[k].short.replace(/ · /g, ", "))}. ${sayTag[0].toUpperCase() + sayTag.slice(1)}. ${say}. ${esc(PLAN[k].focus)}. Abrir">
+    return `<button class="wcard ${d && !inProg ? "did" : ""}" data-w="${k}" type="button" aria-label="${PLAN[k].name}, ${esc(falar(PLAN[k].short))}. ${sayTag[0].toUpperCase() + sayTag.slice(1)}. ${say}. ${esc(falar(PLAN[k].focus))}. Abrir">
       <div class="wc-top"><span class="wc-tag" style="${tagStyle}">${tag}</span><span class="wc-meta">${meta}</span></div>
       <div class="wc-mid"><span class="wc-l" style="color:${WCOLOR[k]}">${k}</span>
         <div class="wc-t"><b>${esc(PLAN[k].short)}</b><span>${esc(PLAN[k].focus)}</span></div>
@@ -1210,7 +1218,7 @@ function renderTreino(){
   for (const [title, list] of PLAN[cur.w].blocks){
     const {label, time} = blockHead(title);
     const right = time || (isGroup(title) ? `descanso ${Math.max(...list.map(e => setInfo(cur.w, title, e, wk).rest))} s` : "");
-    const nome = title.replace(/\s*\([^)]*\)/, ""), fala = right.replace(/(\d+) min\b/, "$1 minutos").replace(/(\d+) s$/, "$1 segundos");
+    const nome = falar(title.replace(/\s*\([^)]*\)/, "")), fala = falar(right);
     html += `<div class="blk"><div class="blk-h" role="heading" aria-level="2" aria-label="${esc(nome)}${fala ? `: ${fala}` : ""}"><span aria-hidden="true">${esc(label)}</span>${right ? `<small aria-hidden="true">${right}</small>` : ""}</div><div class="blk-c">`;
     for (const e of list){
       const [id,name,rx,obs,q,hasKg,fromWeek] = e;
@@ -1219,10 +1227,14 @@ function renderTreino(){
       const kg = cur.loads[id], ll = hasKg ? lastLoad(id) : null;
       let kgTxt = hasKg ? (kg ? ` · <b>${esc(kg)} kg</b>` : ll != null ? ` · última ${ll} kg` : "") : "";
       if (id === "run"){ const lr = lastLoad("run"); kgTxt = kg ? ` · <b>${esc(kg)} km</b>` : lr != null ? ` · última ${fmtKm(+lr)} km` : ""; }
+      // fala da linha (#65): séries por extenso, carga e observação
+      const kgFala = hasKg ? (kg ? `, ${kg} quilos` : ll != null ? `, última ${ll} quilos` : "") : "";
+      const runFala = id === "run" ? (kg ? `, ${fmtKm(+kg)} quilômetros` : lastLoad("run") != null ? `, última ${fmtKm(+lastLoad("run"))} quilômetros` : "") : null;
+      const exFala = `${name}${OPT.has(id) ? ", opcional" : ""}. ${falar(rx === P ? ph.rx : rx)}${runFala != null ? runFala : kgFala}.${info.n > 1 ? ` ${nd} de ${info.n} ${info.label.toLowerCase()}s feitas.` : ""}${locked ? ` Libera na semana ${fromWeek}.` : ""}${obs ? ` ${falar(obs)}.` : ""}`;
       const dots = info.n > 1 ? `<div class="dots">${Array.from({length:info.n}, (_,i) => `<i class="${setsOf(id)[i]?"on":""}"></i>`).join("")}<span>${nd}/${info.n} ${info.label.toLowerCase()}s</span></div>` : "";
       html += `<div class="ex ${on?"done":""}" data-ex="${id}" style="${locked?"opacity:.5":""}">
         <button class="chk ${on?"on":""}" data-id="${id}" type="button" aria-pressed="${on}" aria-label="Concluir ${esc(name)}">${on ? CHECK_SVG : ""}</button>
-                <button class="ex-open" type="button"><div class="ex-b"><div class="ex-n">${esc(name)}${OPT.has(id) ? `<span class="optb">OPCIONAL</span>` : ""}</div>
+                <button class="ex-open" type="button" aria-label="${esc(exFala)}"><div class="ex-b" aria-hidden="true"><div class="ex-n">${esc(name)}${OPT.has(id) ? `<span class="optb">OPCIONAL</span>` : ""}</div>
           <div class="ex-p">${esc(rx === P ? ph.rx : rx)}${kgTxt}</div>${dots}
           ${obs||locked?`<div class="ex-o">${locked?"Libera na semana "+fromWeek+". ":""}${esc(obs)}</div>`:""}</div>
                 ${CHEV_SVG}</button>
@@ -1253,7 +1265,11 @@ function updateProgress(){
   const sp = falar;
   $("hero").setAttribute("aria-label", `${PLAN[cur.w].name}, ${sp(PLAN[cur.w].short)}. Semana ${curWk()}, ${sp($("phaseTxt").textContent)}. ${n} de ${ids.length} exercícios feitos${optAll.length ? `, opcional ${optDone} de ${optAll.length}` : ""}.`);
   const anySet = Object.values(cur.sets).some(a => a.some(Boolean));
-  $("finish").disabled = done.length === 0 && !anySet;
+  const off = done.length === 0 && !anySet;
+  $("finish").disabled = off;
+  $("finHint").classList.toggle("hidden", !off); // linha visível para todos (#66)
+  if (off) $("finish").setAttribute("aria-label", "Concluir treino. Marque pelo menos um exercício para ativar");
+  else $("finish").removeAttribute("aria-label");
 }
 
 $("exList").addEventListener("click", ev => {
@@ -1386,9 +1402,9 @@ function renderSheet(){
   const ll = hasLoad ? lastLoad(id) : null, locked = fromWeek && wk < fromWeek;
   const cv = cur.loads[id];
   let h = `<div class="grab" id="grab"></div>
-    <div class="sh-top"><span class="sh-k">${esc(blockHead(f.title).label)}${group ? ` · ${f.i+1} DE ${f.list.length}` : ""}</span><button class="x" id="shX" type="button" aria-label="Fechar">${X_SVG}</button></div>
+    <div class="sh-top"><span class="sh-k" role="text" aria-label="${esc(falar(blockHead(f.title).label))}${group ? `, ${f.i+1} de ${f.list.length}` : ""}">${esc(blockHead(f.title).label)}${group ? ` · ${f.i+1} DE ${f.list.length}` : ""}</span><button class="x" id="shX" type="button" aria-label="Fechar">${X_SVG}</button></div>
     <div class="sh-name"><h2 id="shTitle" tabindex="-1">${esc(name)}</h2>${!vidOf(cur.w, id) && q ? playBtn(q, name, true) : ""}</div>
-    <div class="sh-rx">${esc(rx === P ? phaseOf(wk).rx : rx)}${info.n > 1 ? ` · descanso ${info.rest} s` : ""}</div>
+    <div class="sh-rx" role="text" aria-label="${esc(falar(rx === P ? phaseOf(wk).rx : rx))}${info.n > 1 ? `, descanso ${info.rest} segundos` : ""}">${esc(rx === P ? phaseOf(wk).rx : rx)}${info.n > 1 ? ` · descanso ${info.rest} s` : ""}</div>
     ${obs||locked ? `<div class="sh-obs">${locked ? "⚠️ Libera na semana "+fromWeek+". " : ""}${esc(obs)}</div>` : ""}`;
   $("shHead").innerHTML = h; h = "";
   renderMedia(cur.w, id, name);
@@ -1400,7 +1416,7 @@ function renderSheet(){
   h += `<div id="shRest"></div>`;
   for (let k = 0; k < info.n; k++){
     const on = !!s[k];
-    h += `<button class="set ${on?"on":""}" data-k="${k}" type="button" aria-pressed="${on}"><span class="sn">${info.n > 1 ? `${lbl} ${k+1}` : "Feito"}</span><span class="sr">${esc(info.reps)}</span><span class="sc">${on ? SC_SVG : ""}</span></button>`;
+    h += `<button class="set ${on?"on":""}" data-k="${k}" type="button" aria-pressed="${on}" aria-label="${info.n > 1 ? `${lbl} ${k+1}` : "Feito"}, ${esc(falar(info.reps))}"><span class="sn">${info.n > 1 ? `${lbl} ${k+1}` : "Feito"}</span><span class="sr">${esc(info.reps)}</span><span class="sc">${on ? SC_SVG : ""}</span></button>`;
   }
     let nx = cur.next, nxTxt = "";
   if (nx && nx.id !== id){
@@ -1592,7 +1608,7 @@ function renderResumo(){
       <div class="td-t"><b>${esc(PLAN[w].short)}</b><span>${sub}</span></div></div>
     <div class="td-bot"><div class="cyc">${cyc}</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div>`;
   const cycTxt = ["A","B","C"].map(k => `${k} ${m[k] ? "feito" : k === w ? "próximo" : "pendente"}`).join(", ");
-  $("today").setAttribute("aria-label", `Treino do dia: ${PLAN[w].name}, ${PLAN[w].short.replace(/ · /g, ", ")}. ${sub.replace(/ · /g, ", ")}. Semana ${programWeek(iso(today))}. Ciclo: ${cycTxt}. Abrir`);
+  $("today").setAttribute("aria-label", `Treino do dia: ${PLAN[w].name}, ${falar(PLAN[w].short)}. ${falar(sub)}. Semana ${programWeek(iso(today))}. Ciclo: ${cycTxt}. Abrir`);
   $("today").dataset.w = w;
   // Esta semana: um quadradinho por dia, na cor do treino feito
   const byDate = {}; [...sessions].sort(byTime).forEach(s => byDate[s.date] = s.w);
