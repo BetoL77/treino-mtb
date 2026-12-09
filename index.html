@@ -527,9 +527,9 @@ body.boot .wrap{visibility:hidden}
 
       <button class="tdcard" id="today" type="button"></button>
 
-      <div class="card wk">
-        <div class="wk-h"><h2>Esta semana<span class="vh" id="tWeekSr"></span></h2><span class="wk-n" id="tWeek" aria-hidden="true"></span></div>
-        <div class="week" id="week" role="list" aria-label="Treinos desta semana"></div>
+      <div class="card wk" id="weekCard" role="heading" aria-level="2" aria-label="Esta semana">
+        <div class="wk-h" aria-hidden="true"><h2>Esta semana</h2><span class="wk-n" id="tWeek"></span></div>
+        <div class="week" id="week" aria-hidden="true"></div>
       </div>
 
       <div class="dgrid">
@@ -1576,8 +1576,13 @@ function renderResumo(){
   }
   $("week").innerHTML = wk;
   $("tWeek").innerHTML = `${nWeek}<small>/3 treinos</small>`;
-  const feitos = [...new Set(sessions.filter(s => parse(s.date) >= mon).sort(byTime).map(s => s.w))];
-  $("tWeekSr").textContent = `: ${nWeek} de 3 treinos${feitos.length ? ` (${feitos.join(" e ")})` : ""}`;
+  // VoiceOver: o card inteiro numa leitura só (a faixa de dias fica escondida dele)
+  const diasSr = [];
+  for (let i = 0; i < 7; i++){
+    const t = byDate[iso(addDays(mon, i))];
+    if (t) diasSr.push(`${DIA_NOME[i]}: ${PLAN[t].name}.`);
+  }
+  $("weekCard").setAttribute("aria-label", `${nWeek} de 3 treinos feitos esta semana. ${diasSr.join(" ")}`.trim());
   // Cards de dados
   const mKey = `${today.getFullYear()}-${pad(today.getMonth()+1)}`, inMonth = sessions.filter(s => s.date.startsWith(mKey));
   const km = inMonth.reduce((a, s) => a + (s.loads && +s.loads.run > 0 ? +s.loads.run : 0), 0);
@@ -1805,7 +1810,9 @@ function toast(msg, err){
   t.setAttribute("aria-live", err ? "assertive" : "polite");
   t.textContent = "";
   t._w = setTimeout(() => {
-    t.textContent = msg;
+    // emojis e ✓ só na tela; o VoiceOver lê a frase sem eles
+    const falado = msg.replace(/[\p{Extended_Pictographic}\u2713\uFE0F]/gu, "").replace(/ · /g, ", ").replace(/\s+/g, " ").trim();
+    t.innerHTML = `<span aria-hidden="true">${esc(msg)}</span><span class="vh">${esc(falado)}</span>`;
     t.style.background = err ? "var(--danger)" : "var(--ok)";
     t.style.color = err ? "#fff" : "var(--on-hl)";
     t.style.opacity = 1;
@@ -2018,6 +2025,7 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
 </script>
 </body>
 </html>
+
 
 
 
