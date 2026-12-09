@@ -518,9 +518,9 @@ body.boot .wrap{visibility:hidden}
     <div class="tab on" id="tab-resumo">
       <header class="hello">
         <div>
-          <p class="hello-date" id="greetSub"></p>
+          <p class="hello-date" id="greetSub" aria-hidden="true"></p>
           <h1 id="greet">Olá, Beto</h1>
-          <p class="hello-sub">Bora treinar?</p>
+          <p class="hello-sub" aria-hidden="true">Bora treinar?</p>
         </div>
         <button class="avatar" id="avatar" type="button" aria-label="Abrir ajustes">B</button>
       </header>
@@ -528,7 +528,7 @@ body.boot .wrap{visibility:hidden}
       <button class="tdcard" id="today" type="button"></button>
 
       <div class="card wk">
-        <div class="wk-h"><h2>Esta semana</h2><span class="wk-n" id="tWeek"></span></div>
+        <div class="wk-h"><h2>Esta semana<span class="vh" id="tWeekSr"></span></h2><span class="wk-n" id="tWeek" aria-hidden="true"></span></div>
         <div class="week" id="week" role="list" aria-label="Treinos desta semana"></div>
       </div>
 
@@ -647,10 +647,11 @@ body.boot .wrap{visibility:hidden}
       <label class="datechip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="dateLbl"></span><input type="date" id="date" aria-label="Data do treino"></label>
     </div>
     <div class="hero">
-      <div class="td-top"><span id="tName"></span><span class="td-pill" id="phasePill"></span></div>
-      <div class="td-mid"><span class="td-l" id="tLetter"></span><div class="td-t"><b id="tShort"></b><span id="phaseTxt"></span></div></div>
-      <div class="hbar"><i id="prog" style="width:0"></i></div>
-      <div class="hrow"><span id="progTxt"></span><span id="optTxt"></span></div>
+      <h1 class="vh" id="heroSr"></h1>
+      <div class="td-top" aria-hidden="true"><span id="tName"></span><span class="td-pill" id="phasePill"></span></div>
+      <div class="td-mid" aria-hidden="true"><span class="td-l" id="tLetter"></span><div class="td-t"><b id="tShort"></b><span id="phaseTxt"></span></div></div>
+      <div class="hbar" aria-hidden="true"><i id="prog" style="width:0"></i></div>
+      <div class="hrow" aria-hidden="true"><span id="progTxt"></span><span id="optTxt"></span></div>
     </div>
     <div id="exList"></div>
     <div class="blk">
@@ -1104,7 +1105,7 @@ const MESES_EXT = ["janeiro","fevereiro","março","abril","maio","junho","julho"
 function renderGreeting(){
   const d = new Date(), h = d.getHours();
   const g = h >= 5 && h < 12 ? "Bom dia" : h >= 12 && h < 18 ? "Boa tarde" : "Boa noite";
-  $("greet").textContent = `${g}, ${userName}`;
+  $("greet").innerHTML = `${esc(g)}, ${esc(userName)}<span class="vh">. Bora treinar? Hoje é ${DIAS_EXT[d.getDay()]}, ${d.getDate()} de ${MESES_EXT[d.getMonth()]}.</span>`;
   $("greetSub").textContent = `${DIAS_EXT[d.getDay()]}, ${d.getDate()} ${MES[d.getMonth()]}`;
 }
 function renderHome(){
@@ -1127,14 +1128,16 @@ function renderTreinos(){
     const d = m[k], inProg = cur.w === k && hasProgress(), req = reqIds(k).length;
     // estados: em andamento · feito no ciclo · próximo · não iniciado
     let tag, tagStyle = "", meta = `${req} exerc. · ~${PLAN[k].min} min`, bar = "";
+    let say = `${req} exercícios, cerca de ${PLAN[k].min} minutos`, sayTag;
     if (inProg){
       const n = doneIds().filter(i => !OPT.has(i)).length;
       tag = "EM ANDAMENTO"; tagStyle = `background:${WCOLOR[k]};color:#000`; meta = `${n}/${req} feitos`;
+      sayTag = "em andamento"; say = `${n} de ${req} feitos`;
       bar = `<i class="wc-bar" style="width:${Math.round(100*n/req)}%;background:${WCOLOR[k]}"></i>`;
-    } else if (d){ tag = `✓ FEITO ${dayLbl(d)}`; tagStyle = `color:${WCOLOR[k]}`; }
-    else if (k === sug){ tag = "PRÓXIMO"; tagStyle = "color:#fff"; }
-    else tag = DIA_EXT_UP[PLAN_DAY[k]];
-    return `<button class="wcard ${d && !inProg ? "did" : ""}" data-w="${k}" type="button" aria-label="Abrir ${PLAN[k].name}">
+    } else if (d){ tag = `✓ FEITO ${dayLbl(d)}`; tagStyle = `color:${WCOLOR[k]}`; sayTag = `feito ${parse(d) >= mon ? "na " + DIA_NOME[(parse(d).getDay()+6)%7].toLowerCase() : "em " + parse(d).getDate() + " de " + MESES_EXT[parse(d).getMonth()]}`; }
+    else if (k === sug){ tag = "PRÓXIMO"; tagStyle = "color:#fff"; sayTag = "próximo"; }
+    else { tag = DIA_EXT_UP[PLAN_DAY[k]]; sayTag = `dia: ${DIA_NOME[PLAN_DAY[k]].toLowerCase()}`; }
+    return `<button class="wcard ${d && !inProg ? "did" : ""}" data-w="${k}" type="button" aria-label="${PLAN[k].name}, ${esc(PLAN[k].short.replace(/ · /g, ", "))}. ${sayTag[0].toUpperCase() + sayTag.slice(1)}. ${say}. ${esc(PLAN[k].focus)}. Abrir">
       <div class="wc-top"><span class="wc-tag" style="${tagStyle}">${tag}</span><span class="wc-meta">${meta}</span></div>
       <div class="wc-mid"><span class="wc-l" style="color:${WCOLOR[k]}">${k}</span>
         <div class="wc-t"><b>${esc(PLAN[k].short)}</b><span>${esc(PLAN[k].focus)}</span></div>
@@ -1178,7 +1181,8 @@ function renderTreino(){
   for (const [title, list] of PLAN[cur.w].blocks){
     const {label, time} = blockHead(title);
     const right = time || (isGroup(title) ? `descanso ${Math.max(...list.map(e => setInfo(cur.w, title, e, wk).rest))} s` : "");
-    html += `<div class="blk"><div class="blk-h"><span>${esc(label)}</span>${right ? `<small>${right}</small>` : ""}</div><div class="blk-c">`;
+    const nome = title.replace(/\s*\([^)]*\)/, ""), fala = right.replace(/(\d+) min\b/, "$1 minutos").replace(/(\d+) s$/, "$1 segundos");
+    html += `<div class="blk"><div class="blk-h" role="heading" aria-level="2"><span aria-hidden="true">${esc(label)}</span>${right ? `<small aria-hidden="true">${right}</small>` : ""}<span class="vh">${esc(nome)}${fala ? `: ${fala}` : ""}</span></div><div class="blk-c">`;
     for (const e of list){
       const [id,name,rx,obs,q,hasKg,fromWeek] = e;
       const info = setInfo(cur.w, title, e, wk), nd = setsDone(id, info.n), on = !!cur.done[id] || nd >= info.n;
@@ -1217,6 +1221,8 @@ function updateProgress(){
   $("prog").style.width = (100*n/ids.length) + "%";
   $("progTxt").innerHTML = `<b>${n}</b> de ${ids.length} exercícios`;
   $("optTxt").textContent = optAll.length ? `opcional ${optDone}/${optAll.length}` : "";
+  const sp = t => t.replace(/ · /g, ", ");
+  $("heroSr").textContent = `${PLAN[cur.w].name}, ${sp(PLAN[cur.w].short)}. Semana ${curWk()}, ${sp($("phaseTxt").textContent)}. ${n} de ${ids.length} exercícios feitos${optAll.length ? `, opcional ${optDone} de ${optAll.length}` : ""}.`;
   const anySet = Object.values(cur.sets).some(a => a.some(Boolean));
   $("finish").disabled = done.length === 0 && !anySet;
 }
@@ -1570,6 +1576,8 @@ function renderResumo(){
   }
   $("week").innerHTML = wk;
   $("tWeek").innerHTML = `${nWeek}<small>/3 treinos</small>`;
+  const feitos = [...new Set(sessions.filter(s => parse(s.date) >= mon).sort(byTime).map(s => s.w))];
+  $("tWeekSr").textContent = `: ${nWeek} de 3 treinos${feitos.length ? ` (${feitos.join(" e ")})` : ""}`;
   // Cards de dados
   const mKey = `${today.getFullYear()}-${pad(today.getMonth()+1)}`, inMonth = sessions.filter(s => s.date.startsWith(mKey));
   const km = inMonth.reduce((a, s) => a + (s.loads && +s.loads.run > 0 ? +s.loads.run : 0), 0);
