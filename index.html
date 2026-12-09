@@ -617,6 +617,7 @@ body.boot .wrap{visibility:hidden}
 
     <!-- ABA: AJUSTES (R9 #24) -->
     <div class="tab" id="tab-ajustes">
+      <button class="bd-back" id="ajBack" type="button" aria-label="Voltar para Resumo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span id="ajBackLbl">Resumo</span></button>
       <header class="pg-h"><h1>Ajustes</h1></header>
       <div class="prof" id="prof">
         <span class="prof-av" id="profAv" aria-hidden="true">B</span>
@@ -1005,10 +1006,17 @@ function showView(v){
 }
 /* ---------------- Abas (Resumo · Treinos · Histórico · Ajustes) ---------------- */
 const TABS = ["resumo","treinos","historico","ajustes","conquistas"]; // conquistas: sem botão na barra (abre pelo Resumo)
+const TAB_NAME = {resumo:"Resumo", treinos:"Treinos", historico:"Histórico", ajustes:"Ajustes", conquistas:"Conquistas"};
 let tab = "resumo";
+let ajFrom = "resumo"; // aba de onde o usuário abriu os Ajustes (destino do botão Voltar)
 try { const t = sessionStorage.getItem("mtb-tab"); if (TABS.includes(t)) tab = t; } catch(e){}
 function showTab(t){
   if (!TABS.includes(t)) return;
+  if (t === "ajustes" && tab !== "ajustes"){
+    ajFrom = tab;
+    $("ajBackLbl").textContent = TAB_NAME[ajFrom];
+    $("ajBack").setAttribute("aria-label", `Voltar para ${TAB_NAME[ajFrom]}`);
+  }
   tab = t;
   TABS.forEach(k => $("tab-"+k).classList.toggle("on", k === t));
   document.querySelectorAll("#tabbar button").forEach(b => {
@@ -1180,7 +1188,6 @@ function renderTreinos(){
 /* ---------------- Página do treino (R5 #20) ---------------- */
 const CHECK_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
 const CHEV_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>`;
-const TAB_NAME = {resumo:"Resumo", treinos:"Treinos", historico:"Histórico", ajustes:"Ajustes"};
 // "Mobilidade (10 min)" → {label:"MOBILIDADE", time:"10 min"} · "Cardio (opcional)" → {label:"CARDIO"}
 function blockHead(title){
   const m = title.match(/\(([^)]*)\)/);
@@ -1823,6 +1830,7 @@ $("bdBg").onclick = closeBadge;
 syncInert(); // painéis fechados ficam fora do alcance do VoiceOver
 $("bdCard").onclick = () => showTab("conquistas");
 $("bdBack").onclick = () => showTab("resumo");
+$("ajBack").onclick = () => showTab(ajFrom);
 // aviso depois de salvar um treino: quais badges novas apareceram
 function newBadges(before){
   const after = badgeState();

@@ -5,6 +5,9 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+### Adicionado
+- Botão "Voltar" no topo da tela Ajustes: volta para a aba de onde você veio (Resumo, Treinos ou Histórico), sem precisar ir até a barra de abas. Bom para o VoiceOver e para quem abre os Ajustes pelo botão "B" do Resumo.
+
 ## [4.0.2] - 2026-12-08
 
 ### Corrigido
