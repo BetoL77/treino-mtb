@@ -125,9 +125,8 @@ button.dcard:active{transform:scale(.98)}
 .wlist{display:flex;flex-direction:column;gap:14px;margin-top:14px}
 .wcard{position:relative;display:flex;flex-direction:column;gap:12px;width:100%;padding:20px;border:0;border-radius:28px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer;overflow:hidden;transition:opacity .2s}
 .wcard:active{transform:scale(.99)}
-.wc-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.wc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px} /* #68: letra à esquerda, tag à direita */
 .wc-tag{font-size:12px;font-weight:600;letter-spacing:.06em;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.1);text-transform:uppercase}
-.wc-meta{font-size:14px;font-weight:600;color:var(--ink2)}
 .wc-mid{display:flex;align-items:center;gap:16px}
 .wc-l{font-size:80px;line-height:.85;font-weight:300;letter-spacing:-.04em;min-width:58px}
 .wc-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
@@ -555,7 +554,6 @@ body.boot .wrap{visibility:hidden}
 
     <!-- TELA: CONQUISTAS (#45) — abre pelo card do Resumo, sem botão na barra de abas -->
     <div class="tab" id="tab-conquistas">
-      <button class="bd-back" id="bdBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Resumo</button>
       <header class="pg-h"><h1>Conquistas</h1></header>
       <div class="bd-sum" id="bdSum">
         <span>Desbloqueadas</span>
@@ -619,7 +617,7 @@ body.boot .wrap{visibility:hidden}
 
     <!-- ABA: AJUSTES (R9 #24) -->
     <div class="tab" id="tab-ajustes">
-      <button class="bd-back" id="ajBack" type="button" aria-label="Voltar para Resumo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span id="ajBackLbl">Resumo</span></button>
+      <button class="bd-back" id="ajBack" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Voltar</button>
       <header class="pg-h"><h1>Ajustes</h1></header>
       <div class="prof" id="prof">
         <span class="prof-av" id="profAv" aria-hidden="true">B</span>
@@ -649,7 +647,7 @@ body.boot .wrap{visibility:hidden}
   <!-- PÁGINA DO TREINO (R5 #20) -->
   <section id="v-treino" class="hidden">
     <div class="topbar">
-      <button class="back" id="back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span id="backLbl">Treinos</span></button>
+      <button class="back" id="back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span id="backLbl">Voltar</span></button>
       <div class="datechip" id="dateChip" role="text"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="dateLbl" aria-hidden="true"></span></div>
       <input type="hidden" id="date"> <!-- data do treino = dia de hoje; só aparece, sem seletor (#69) -->
     </div>
@@ -674,7 +672,7 @@ body.boot .wrap{visibility:hidden}
   <button type="button" data-tab="resumo" class="on" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Resumo</button>
   <button type="button" data-tab="treinos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>Treinos</button>
   <button type="button" data-tab="historico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9"/></svg>Histórico</button>
-  <button type="button" data-tab="ajustes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
+  <button type="button" data-tab="conquistas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l2.5 6M16 3l-2.5 6"/><circle cx="12" cy="15" r="6"/><path d="M12 12.2l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 14.3l2-.3z"/></svg>Conquistas</button>
 </div></nav>
 
 <div class="restbar" id="restBar" role="timer" aria-live="off">
@@ -1008,23 +1006,19 @@ function showView(v){
   $("v-treino").classList.toggle("hidden", v !== "treino");
   window.scrollTo(0,0);
 }
-/* ---------------- Abas (Resumo · Treinos · Histórico · Ajustes) ---------------- */
-const TABS = ["resumo","treinos","historico","ajustes","conquistas"]; // conquistas: sem botão na barra (abre pelo Resumo)
+/* ---------------- Abas (Resumo · Treinos · Histórico · Conquistas) ---------------- */
+const TABS = ["resumo","treinos","historico","conquistas","ajustes"]; // ajustes: sem botão na barra, abre pelo avatar do Resumo (#70)
 const TAB_NAME = {resumo:"Resumo", treinos:"Treinos", historico:"Histórico", ajustes:"Ajustes", conquistas:"Conquistas"};
 let tab = "resumo";
 let ajFrom = "resumo"; // aba de onde o usuário abriu os Ajustes (destino do botão Voltar)
 try { const t = sessionStorage.getItem("mtb-tab"); if (TABS.includes(t)) tab = t; } catch(e){}
 function showTab(t){
   if (!TABS.includes(t)) return;
-  if (t === "ajustes" && tab !== "ajustes"){
-    ajFrom = tab;
-    $("ajBackLbl").textContent = TAB_NAME[ajFrom];
-    $("ajBack").setAttribute("aria-label", `Voltar para ${TAB_NAME[ajFrom]}`);
-  }
+  if (t === "ajustes" && tab !== "ajustes") ajFrom = tab; // "Voltar" leva de volta para onde estava (#70)
   tab = t;
   TABS.forEach(k => $("tab-"+k).classList.toggle("on", k === t));
   document.querySelectorAll("#tabbar button").forEach(b => {
-    const on = b.dataset.tab === (t === "conquistas" ? "resumo" : t);
+    const on = b.dataset.tab === (t === "ajustes" ? ajFrom : t);
     b.classList.toggle("on", on);
     if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   });
@@ -1164,20 +1158,20 @@ function renderTreinos(){
   $("wlist").innerHTML = ["A","B","C"].map(k => {
     const d = m[k], inProg = cur.w === k && hasProgress(), req = reqIds(k).length;
     // estados: em andamento · feito no ciclo · próximo · não iniciado
-    let tag, tagStyle = "", meta = `${req} exerc. · ~${PLAN[k].min} min`, bar = "";
-    let say = `${req} exercícios, cerca de ${PLAN[k].min} minutos`, sayTag;
+    let tag, tagStyle = "", meta = `${req} exercícios`, bar = ""; // #68: sem o tempo
+    let say = `${req} exercícios`, sayTag;
     if (inProg){
       const n = doneIds().filter(i => !OPT.has(i)).length;
-      tag = "EM ANDAMENTO"; tagStyle = `background:${WCOLOR[k]};color:#000`; meta = `${n}/${req} feitos`;
-      sayTag = "em andamento"; say = `${n} de ${req} feitos`;
+      tag = "EM ANDAMENTO"; tagStyle = `background:${WCOLOR[k]};color:#000`;
+      sayTag = "em andamento"; meta = `${n} de ${req} feitos`; say = meta;
       bar = `<i class="wc-bar" style="width:${Math.round(100*n/req)}%;background:${WCOLOR[k]}"></i>`;
     } else if (d){ tag = `✓ FEITO ${dayLbl(d)}`; tagStyle = `color:${WCOLOR[k]}`; sayTag = `feito ${parse(d) >= mon ? "na " + DIA_NOME[(parse(d).getDay()+6)%7].toLowerCase() : "em " + parse(d).getDate() + " de " + MESES_EXT[parse(d).getMonth()]}`; }
     else if (k === sug){ tag = "PRÓXIMO"; tagStyle = "color:#fff"; sayTag = "próximo"; }
     else { tag = DIA_EXT_UP[PLAN_DAY[k]]; sayTag = `dia: ${DIA_NOME[PLAN_DAY[k]].toLowerCase()}`; }
-    return `<button class="wcard ${d && !inProg ? "did" : ""}" data-w="${k}" type="button" aria-label="${PLAN[k].name}, ${esc(falar(PLAN[k].short))}. ${sayTag[0].toUpperCase() + sayTag.slice(1)}. ${say}. ${esc(falar(PLAN[k].focus))}. Abrir">
-      <div class="wc-top"><span class="wc-tag" style="${tagStyle}">${tag}</span><span class="wc-meta">${meta}</span></div>
-      <div class="wc-mid"><span class="wc-l" style="color:${WCOLOR[k]}">${k}</span>
-        <div class="wc-t"><b>${esc(PLAN[k].short)}</b><span>${esc(PLAN[k].focus)}</span></div>
+    return `<button class="wcard ${d && !inProg ? "did" : ""}" data-w="${k}" type="button" aria-label="${PLAN[k].name}, ${esc(falar(PLAN[k].short))}. ${sayTag[0].toUpperCase() + sayTag.slice(1)}. ${say}. Abrir">
+      <div class="wc-top" aria-hidden="true"><span class="wc-l" style="color:${WCOLOR[k]}">${k}</span><span class="wc-tag" style="${tagStyle}">${tag}</span></div>
+      <div class="wc-mid" aria-hidden="true">
+        <div class="wc-t"><b>${esc(PLAN[k].short)}</b><span>${meta}</span></div>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div>${bar}</button>`;
   }).join("");
   $("wlist").querySelectorAll(".wcard").forEach(b => b.onclick = () => { unlockAudio(); openTreino(b.dataset.w); });
@@ -1207,8 +1201,6 @@ function renderTreino(){
   if (!cur.w || !PLAN[cur.w]) return;
   const wk = curWk(), ph = phaseOf(wk);
   document.body.style.setProperty("--w", WCOLOR[cur.w]);
-  $("backLbl").textContent = TAB_NAME[tab] || "Voltar";
-  $("back").setAttribute("aria-label", `Voltar para ${TAB_NAME[tab] || "o início"}`);
   $("dateLbl").textContent = fmt(dateVal());
   { const d = parse(dateVal()); $("dateChip").setAttribute("aria-label", `Data do treino: ${DIAS_EXT[d.getDay()]}, ${d.getDate()} de ${MESES_EXT[d.getMonth()]}`); }
   $("tLetter").textContent = cur.w;
@@ -1847,7 +1839,6 @@ function closeBadge(){
 $("bdBg").onclick = closeBadge;
 syncInert(); // painéis fechados ficam fora do alcance do VoiceOver
 $("bdCard").onclick = () => showTab("conquistas");
-$("bdBack").onclick = () => showTab("resumo");
 $("ajBack").onclick = () => showTab(ajFrom);
 // aviso depois de salvar um treino: quais badges novas apareceram
 function newBadges(before){
