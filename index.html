@@ -674,7 +674,7 @@ body.boot .wrap{visibility:hidden}
 <div class="sheet-bg" id="bdBg"></div>
 <div class="sheet" id="bdSheet" role="dialog" aria-modal="true" aria-label="Conquista"></div>
 
-<div class="toast" id="toast"></div>
+<<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <div class="modal" id="modal"><div class="card">
   <h2 id="mTitle">Excluir treino?</h2>
   <p class="meta" id="mText"></p>
@@ -1693,8 +1693,22 @@ function newBadges(before){
 }
 
 /* ---------------- Geral ---------------- */
-function toast(msg, err){ const t = $("toast"); t.textContent = msg; t.style.background = err ? "var(--danger)" : "var(--ok)"; t.style.color = err ? "#fff" : "var(--on-hl)"; t.style.opacity = 1; clearTimeout(t._h); t._h = setTimeout(() => t.style.opacity = 0, 2400); }
-function renderAll(){ renderHome(); renderTreino(); renderEvo(); renderHist(); }
+function toast(msg, err){
+  const t = $("toast");
+  clearTimeout(t._w); clearTimeout(t._h); clearTimeout(t._c);
+  t.setAttribute("aria-live", err ? "assertive" : "polite");
+  t.textContent = "";
+  t._w = setTimeout(() => {
+    t.textContent = msg;
+    t.style.background = err ? "var(--danger)" : "var(--ok)";
+    t.style.color = err ? "#fff" : "var(--on-hl)";
+    t.style.opacity = 1;
+    t._h = setTimeout(() => {
+      t.style.opacity = 0;
+      t._c = setTimeout(() => t.textContent = "", 250);
+    }, 2400);
+  }, 100);
+}function renderAll(){ renderHome(); renderTreino(); renderEvo(); renderHist(); }
 $("finish").onclick = () => finish(false);
 $("clear").onclick = () => {
   if (!hasProgress()) return;
