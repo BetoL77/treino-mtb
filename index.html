@@ -208,6 +208,7 @@ body.lock{position:fixed;left:0;right:0;overflow:hidden}
 .sheet-bg.on{opacity:1;pointer-events:auto}
 .sheet{position:fixed;left:0;right:0;bottom:0;max-width:720px;margin:0 auto;background:var(--card);border-radius:20px 20px 0 0;transform:translateY(105%);transition:transform .26s cubic-bezier(.2,.8,.2,1);z-index:21;max-height:min(90vh, calc(100vh - 24px - env(safe-area-inset-top)));overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 16px calc(22px + env(safe-area-inset-bottom))}
 .sheet.on{transform:none}
+.sheet h2[tabindex]:focus{outline:none}
 .grab{width:42px;height:5px;border-radius:9px;background:var(--gray3);opacity:.5;margin:6px auto 10px}
 .sh-top{display:flex;justify-content:space-between;align-items:center}
 .x{background:var(--card2);border:0;border-radius:50%;width:32px;height:32px;font-size:15px;color:var(--ink2);cursor:pointer}
@@ -675,8 +676,8 @@ body.boot .wrap{visibility:hidden}
 <div class="sheet-bg" id="bdBg"></div>
 <div class="sheet" id="bdSheet" role="dialog" aria-modal="true" aria-label="Conquista"></div>
 
-<<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
-<div class="modal" id="modal"><div class="card">
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="modal" id="modal"><div class="card" role="alertdialog" aria-modal="true" aria-labelledby="mTitle" aria-describedby="mText">
   <h2 id="mTitle">Excluir treino?</h2>
   <p class="meta" id="mText"></p>
   <div class="row" style="flex-wrap:nowrap"><button class="btn sec" id="mNo">Cancelar</button><button class="btn" id="mYes">Excluir</button></div>
@@ -1214,12 +1215,55 @@ $("exList").addEventListener("click", ev => {
   if (r) openSheet(r.dataset.ex);
 });
 
+/* ---------------- Foco: painéis e modal (VoiceOver) ---------------- */
+// Ao abrir: guarda quem abriu, esconde o resto da página (inert) e põe o foco dentro.
+// Ao fechar: tira o inert e devolve o foco para o "volta" (se existir) ou para quem abriu.
+const layers = [];   // camadas abertas; a última é a de cima
+function syncInert(){
+  const top = layers.length ? layers[layers.length - 1].el : null;
+  [$("sheet"), $("bdSheet")].forEach(x => { x.inert = x !== top; });
+  [document.querySelector(".wrap"), $("tabbar"), $("restBar")].forEach(x => { x.inert = !!top; });
+}
+function canFocus(el){ return !!el && el.isConnected && !el.closest("[inert]") && el.getClientRects().length > 0; }
+function layerOpen(el, first){
+  if (!layers.some(l => l.el === el)) layers.push({el, back: document.activeElement});
+  syncInert();
+  setTimeout(() => { try { (first || el).focus({preventScroll: true}); } catch(e){} }, 60);
+}
+function layerClose(el, volta){
+  const i = layers.findIndex(l => l.el === el); if (i < 0) return;
+  const back = layers.splice(i, 1)[0].back;
+  syncInert();
+  const alvo = canFocus(volta) ? volta : canFocus(back) ? back : null;
+  if (alvo) try { alvo.focus({preventScroll: true}); } catch(e){}
+}
+// O painel é redesenhado a cada toque (séries, descanso): lembra qual botão estava focado e devolve o foco ao novo.
+function focusKey(box){
+  const a = document.activeElement; if (!a || !box.contains(a)) return null;
+  if (a.id) return "#" + a.id;
+  if (a.dataset.k != null) return `[data-k="${a.dataset.k}"]`;
+  if (a.dataset.r != null) return `[data-r="${a.dataset.r}"]`;
+  return null;
+}
+function refocus(box, key){
+  if (!key) return;
+  const n = box.querySelector(key);
+  if (n && n !== document.activeElement) try { n.focus({preventScroll: true}); } catch(e){}
+}
+// Esc fecha a camada de cima (teclado)
+document.addEventListener("keydown", ev => {
+  if (ev.key !== "Escape" || !layers.length) return;
+  const top = layers[layers.length - 1].el;
+  if (top === $("modal")) $("mNo").click(); else if (top === $("sheet")) closeSheet(); else closeBadge();
+});
+
 /* ---------------- Bottom sheet ---------------- */
 function openSheet(id){
   unlockAudio();
   sheetId = id; renderSheet();
   $("sheet").classList.add("on"); $("sheetBg").classList.add("on");
   lockBody(); $("sheet").scrollTop = 0;
+  layerOpen($("sheet"), $("shTitle"));
 }
 let lockY = null;
 function lockBody(){ if (lockY !== null) return; lockY = window.scrollY || 0; document.body.style.top = (-lockY) + "px"; document.body.classList.add("lock"); }
@@ -1245,11 +1289,12 @@ function renderMedia(w, id, name){
 }
 function stopMedia(){ const m = $("shMedia"); m.innerHTML = ""; m.dataset.key = ""; }
 function closeSheet(){
+  const id = sheetId;
   sheetId = null;
   stopMedia();
   $("sheet").classList.remove("on"); $("sheetBg").classList.remove("on"); $("sheet").style.transform = "";
-  try { const a = document.activeElement; if (a && a.blur && $("sheet").contains(a)) a.blur(); } catch(e){}
   unlockBody(); tick();
+  layerClose($("sheet"), id && document.querySelector(`#exList .ex[data-ex="${id}"] .ex-open`));
 }
 const X_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>`;
 const SC_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
@@ -1283,6 +1328,7 @@ function stepLoad(id, delta){
 }
 function renderSheet(){
   if (!sheetId) return;
+  const keep = focusKey($("sheet"));
   const f = findEx(cur.w, sheetId); if (!f){ closeSheet(); return; }
   const [id,name,rx,obs,q,hasKg,fromWeek] = f.e;
   const wk = curWk(), info = setInfo(cur.w, f.title, f.e, wk), s = setsOf(id), nd = setsDone(id, info.n);
@@ -1292,7 +1338,7 @@ function renderSheet(){
   const cv = cur.loads[id];
   let h = `<div class="grab" id="grab"></div>
     <div class="sh-top"><span class="sh-k">${esc(blockHead(f.title).label)}${group ? ` · ${f.i+1} DE ${f.list.length}` : ""}</span><button class="x" id="shX" type="button" aria-label="Fechar">${X_SVG}</button></div>
-    <div class="sh-name"><h2>${esc(name)}</h2>${!vidOf(cur.w, id) && q ? playBtn(q, name, true) : ""}</div>
+    <div class="sh-name"><h2 id="shTitle" tabindex="-1">${esc(name)}</h2>${!vidOf(cur.w, id) && q ? playBtn(q, name, true) : ""}</div>
     <div class="sh-rx">${esc(rx === P ? phaseOf(wk).rx : rx)}${info.n > 1 ? ` · descanso ${info.rest} s` : ""}</div>
     ${obs||locked ? `<div class="sh-obs">${locked ? "⚠️ Libera na semana "+fromWeek+". " : ""}${esc(obs)}</div>` : ""}`;
   $("shHead").innerHTML = h; h = "";
@@ -1338,6 +1384,7 @@ function renderSheet(){
   };
   if ($("shUndo")) $("shUndo").onclick = () => setDone(id, false);
   tick();
+  refocus($("sheet"), keep);
 }
 $("sheetBg").onclick = closeSheet;
 // arrastar pra baixo fecha
@@ -1598,8 +1645,9 @@ function renderHist(){
 function confirmBox(title, text, yesLabel, onYes, onNo){
   $("mTitle").textContent = title; $("mText").textContent = text; $("mYes").textContent = yesLabel;
   const m = $("modal"); m.classList.add("on");
-  $("mNo").onclick = () => { m.classList.remove("on"); onNo && onNo(); };
-  $("mYes").onclick = () => { m.classList.remove("on"); onYes(); };
+  layerOpen(m, $("mNo"));
+  $("mNo").onclick = () => { m.classList.remove("on"); layerClose(m); onNo && onNo(); };
+  $("mYes").onclick = () => { m.classList.remove("on"); layerClose(m); onYes(); };
 }
 function askDelete(id){
   const s = sessions.find(x => x.id === id); if (!s) return;
@@ -1693,17 +1741,23 @@ function openBadge(id){
     <div class="grab"></div>
     <div class="sh-top"><button class="x" id="bdX" type="button" aria-label="Fechar">${X_SVG}</button></div>
     <img class="bd-big ${s.at ? "" : "off"}" src="${badgeImg(b.id)}" alt="">
-    <h2>${esc(b.nome)}</h2>
+    <h2 id="bdTitle" tabindex="-1">${esc(b.nome)}</h2>
     <p class="bd-how">${esc(b.como)}</p>
     <div class="bd-st">${s.at
       ? `<span>Desbloqueada em <b>${fmtLong(s.at)}</b></span>`
       : `<span>Progresso: <b>${bdProg(b, s.v)}</b></span><div class="hbar"><i style="width:${pct}%"></i></div>`}</div>`;
   $("bdSheet").setAttribute("aria-label", b.nome);
   $("bdX").onclick = closeBadge;
+  $("bdSheet").dataset.id = id;
   $("bdSheet").classList.add("on"); $("bdBg").classList.add("on"); lockBody();
+  layerOpen($("bdSheet"), $("bdTitle"));
 }
-function closeBadge(){ $("bdSheet").classList.remove("on"); $("bdBg").classList.remove("on"); unlockBody(); }
+function closeBadge(){
+  $("bdSheet").classList.remove("on"); $("bdBg").classList.remove("on"); unlockBody();
+  layerClose($("bdSheet"), document.querySelector(`#bdGroups [data-bd="${$("bdSheet").dataset.id}"]`));
+}
 $("bdBg").onclick = closeBadge;
+syncInert(); // painéis fechados ficam fora do alcance do VoiceOver
 $("bdCard").onclick = () => showTab("conquistas");
 $("bdBack").onclick = () => showTab("resumo");
 // aviso depois de salvar um treino: quais badges novas apareceram
@@ -1932,4 +1986,5 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
 </script>
 </body>
 </html>
+
 
