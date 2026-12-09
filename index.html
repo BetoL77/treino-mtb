@@ -397,7 +397,10 @@ body.intreino .tabbar,body.auth .tabbar,body.boot .tabbar{display:none}
 .opt{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:52px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:16px;padding:0;text-align:left}
 .opt:first-child{border-top:0}
 .opt input{flex:1;min-width:0;background:transparent;border:0;color:var(--ink2);font:inherit;font-size:16px;text-align:right;padding:8px 0}
-.opt input:focus{outline:none;color:var(--ink)}
+.opt input:focus{outline:none;color:var(--ink);box-shadow:inset 0 -2px 0 var(--hl)}
+/* Acessibilidade (#53): texto só para o VoiceOver e foco visível no teclado */
+.vh{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
 .opt-v{color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .opt-v.hl{color:var(--hl);font-weight:600}
 .opt:disabled{opacity:1;cursor:default}
@@ -526,7 +529,7 @@ body.boot .wrap{visibility:hidden}
 
       <div class="card wk">
         <div class="wk-h"><h2>Esta semana</h2><span class="wk-n" id="tWeek"></span></div>
-        <div class="week" id="week"></div>
+        <div class="week" id="week" role="list" aria-label="Treinos desta semana"></div>
       </div>
 
       <div class="dgrid">
@@ -569,7 +572,7 @@ body.boot .wrap{visibility:hidden}
       <div class="wlist" id="wlist"></div>
       <div class="card wk">
         <div class="wk-h"><h2>Semana tipo</h2></div>
-        <div class="week" id="weekPlan"></div>
+        <div class="week" id="weekPlan" role="list" aria-label="Semana tipo"></div>
         <p class="meta" style="margin:12px 0 0;line-height:1.4">Bike nos dias livres · C na sexta deixa o corpo solto pro pedal longo.</p>
       </div>
     </div>
@@ -1085,6 +1088,17 @@ $("setName").onchange = saveName;
 $("setName").onkeydown = ev => { if (ev.key === "Enter") ev.target.blur(); };
 const WCOLOR = {A:"var(--a)", B:"var(--b)", C:"var(--c)"}; // cor de cada treino
 const DIA1 = ["S","T","Q","Q","S","S","D"];
+const DIA_NOME = ["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"]; // leitura do VoiceOver
+// dia da faixa de semana: visual escondido do VoiceOver + frase completa só para ele
+const dayCell = (cls, k, letra, frase) => `<div class="day ${cls}" role="listitem"><div class="w" aria-hidden="true" style="${k ? `background:${WCOLOR[k]}` : ""}">${k || ""}</div><span aria-hidden="true">${letra}</span><span class="vh">${frase}</span></div>`;
+// cards de números: o VoiceOver lê uma frase só ("Corrida: 12 km em dezembro")
+function sayCard(valId, frase){
+  const c = $(valId).closest(".dcard");
+  let v = c.querySelector(":scope > .vh");
+  if (!v){ [...c.children].forEach(x => x.setAttribute("aria-hidden", "true")); v = document.createElement("span"); v.className = "vh"; c.appendChild(v); }
+  v.textContent = frase;
+}
+const semTxt = n => `${n} ${n === 1 ? "semana" : "semanas"}`;
 const DIAS_EXT = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
 const MESES_EXT = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
 function renderGreeting(){
@@ -1134,7 +1148,7 @@ function renderTreinos(){
   // semana tipo
   $("weekPlan").innerHTML = DIA1.map((l, i) => {
     const k = Object.keys(PLAN_DAY).find(x => PLAN_DAY[x] === i);
-    return `<div class="day"><div class="w" style="${k ? `background:${WCOLOR[k]}` : ""}">${k || ""}</div><span>${l}</span></div>`;
+    return dayCell("", k, l, `${DIA_NOME[i]}: ${k ? PLAN[k].name : "livre"}`);
   }).join("");
 }
 
@@ -1542,7 +1556,8 @@ function renderResumo(){
     <div class="td-mid"><span class="td-l" style="color:${WCOLOR[w]}">${w}</span>
       <div class="td-t"><b>${esc(PLAN[w].short)}</b><span>${sub}</span></div></div>
     <div class="td-bot"><div class="cyc">${cyc}</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div>`;
-  $("today").setAttribute("aria-label", `Abrir ${PLAN[w].name}`);
+  const cycTxt = ["A","B","C"].map(k => `${k} ${m[k] ? "feito" : k === w ? "próximo" : "pendente"}`).join(", ");
+  $("today").setAttribute("aria-label", `Treino do dia: ${PLAN[w].name}, ${PLAN[w].short.replace(/ · /g, ", ")}. ${sub.replace(/ · /g, ", ")}. Semana ${programWeek(iso(today))}. Ciclo: ${cycTxt}. Abrir`);
   $("today").dataset.w = w;
   // Esta semana: um quadradinho por dia, na cor do treino feito
   const byDate = {}; [...sessions].sort(byTime).forEach(s => byDate[s.date] = s.w);
@@ -1550,7 +1565,8 @@ function renderResumo(){
   for (let i = 0; i < 7; i++){
     const k = iso(addDays(mon, i)), t = byDate[k];
     nWeek += sessions.filter(s => s.date === k).length;
-    wk += `<div class="day ${k === iso(today) ? "today" : ""}"><div class="w" style="${t ? `background:${WCOLOR[t]}` : ""}">${t || ""}</div><span>${DIA1[i]}</span></div>`;
+    const hoje = k === iso(today);
+    wk += dayCell(hoje ? "today" : "", t, DIA1[i], `${DIA_NOME[i]}${hoje ? ", hoje" : ""}: ${t ? PLAN[t].name + " feito" : "sem treino"}`);
   }
   $("week").innerHTML = wk;
   $("tWeek").innerHTML = `${nWeek}<small>/3 treinos</small>`;
@@ -1563,6 +1579,10 @@ function renderResumo(){
   $("tStreak").innerHTML = `${st}<small> sem</small>`;
   $("tMonth").innerHTML = `${inMonth.length}<small>/13</small>`;
   $("tMonthL").textContent = `em ${MESES_EXT[today.getMonth()]}`;
+  const mes = MESES_EXT[today.getMonth()];
+  sayCard("tRun", `Corrida: ${fmtKm(km)} km em ${mes}`);
+  sayCard("tStreak", `Sequência: ${semTxt(st)} seguidas com 3 treinos`);
+  sayCard("tMonth", `Treinos: ${inMonth.length} de 13 em ${mes}`);
 }
 $("today").onclick = () => { unlockAudio(); openTreino($("today").dataset.w); };
 $("avatar").onclick = () => showTab("ajustes");
@@ -1617,6 +1637,10 @@ function renderEvo(){
   const km = sessions.filter(s => s.date.startsWith(mKey)).reduce((a, s) => a + (s.loads && +s.loads.run > 0 ? +s.loads.run : 0), 0);
   $("hRun").innerHTML = `${fmtKm(km)}<small> km</small>`;
   $("hRunL").textContent = `em ${MESES_EXT[today.getMonth()]}`;
+  sayCard("hBest", `Melhor sequência: ${semTxt(bestStreak())}`);
+  sayCard("hTotal", `Treinos: ${sessions.length} no total`);
+  sayCard("hMax", ids.length ? `Carga máxima, ${$("hMaxN").textContent}: ${fmtKm(Math.max(...ids[0][1].map(p => p.v)))} kg` : "Carga máxima: sem registro ainda");
+  sayCard("hRun", `Corrida: ${fmtKm(km)} km em ${MESES_EXT[today.getMonth()]}`);
 }
 document.querySelectorAll(".per button").forEach(b => b.onclick = () => { histP = b.dataset.p; renderEvo(); });
 function renderHist(){
@@ -1722,7 +1746,7 @@ function renderBadges(){
   $("bdCard").innerHTML = `
     <div class="dc-h"><span>Conquistas</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l2.5 6M16 3l-2.5 6"/><circle cx="12" cy="15" r="6"/><path d="M12 12.2l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 14.3l2-.3z"/></svg></div>
     <div><div class="dc-v">${n}</div><div class="dc-l">no geral</div></div>`;
-  $("bdCard").setAttribute("aria-label", `Conquistas: ${n} de ${N}. Abrir`);
+  $("bdCard").setAttribute("aria-label", `Conquistas: ${n} de ${N} desbloqueadas. Abrir`);
   // tela
   $("bdTot").innerHTML = `${n}<small>de ${N}</small>`;
   $("bdBar").style.width = `${Math.round(100 * n / N)}%`;
@@ -1986,5 +2010,6 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
 </script>
 </body>
 </html>
+
 
 
