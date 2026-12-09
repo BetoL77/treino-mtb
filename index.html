@@ -284,7 +284,8 @@ body.intreino .tabbar,body.auth .tabbar,body.boot .tabbar{display:none}
 #v-treino .topbar{position:sticky;top:0;z-index:4;display:flex;justify-content:space-between;align-items:center;background:var(--bg);margin:calc(-16px - env(safe-area-inset-top)) -14px 0;padding:calc(10px + env(safe-area-inset-top)) 14px 8px}
 #v-treino .back{color:var(--ink);font-size:17px;font-weight:500;padding:6px 8px 6px 0;margin-left:-6px;gap:2px}
 #v-treino .back svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-#hero .td-top{justify-content:flex-end} /* #69: tag do treino à direita */
+#hero .td-t{align-self:stretch} /* tag no alto da coluna da direita, sem linha própria em cima da letra */
+#hero .td-t .td-pill{margin-bottom:auto;font-size:12px;font-weight:600;color:var(--ink)}
 .datechip{position:relative;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;background:var(--card);padding:8px 12px;border-radius:999px}
 .datechip svg{width:14px;height:14px;fill:none;stroke:var(--ink2);stroke-width:2;stroke-linecap:round}
 .datechip input{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;border:0;cursor:pointer}
@@ -652,8 +653,7 @@ body.boot .wrap{visibility:hidden}
       <input type="hidden" id="date"> <!-- data do treino = dia de hoje; só aparece, sem seletor (#69) -->
     </div>
     <div class="hero" id="hero" role="heading" aria-level="1">
-      <div class="td-top" aria-hidden="true"><span class="td-pill" id="phasePill"></span></div>
-      <div class="td-mid" aria-hidden="true"><span class="td-l" id="tLetter"></span><div class="td-t"><b id="tShort"></b><span id="phaseTxt"></span></div></div>
+      <div class="td-mid" aria-hidden="true"><span class="td-l" id="tLetter"></span><div class="td-t"><span class="td-pill" id="phasePill"></span><b id="tShort"></b><span id="phaseTxt"></span></div></div>
       <div class="hbar" aria-hidden="true"><i id="prog" style="width:0"></i></div>
       <div class="hrow" aria-hidden="true"><span id="progTxt"></span><span id="optTxt"></span></div>
     </div>
