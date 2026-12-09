@@ -285,7 +285,8 @@ body.intreino .tabbar,body.auth .tabbar,body.boot .tabbar{display:none}
 #v-treino .topbar{position:sticky;top:0;z-index:4;display:flex;justify-content:space-between;align-items:center;background:var(--bg);margin:calc(-16px - env(safe-area-inset-top)) -14px 0;padding:calc(10px + env(safe-area-inset-top)) 14px 8px}
 #v-treino .back{color:var(--ink);font-size:17px;font-weight:500;padding:6px 8px 6px 0;margin-left:-6px;gap:2px}
 #v-treino .back svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.datechip{position:relative;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;background:var(--card);padding:8px 12px;border-radius:999px;cursor:pointer}
+#hero .td-top{justify-content:flex-end} /* #69: tag do treino à direita */
+.datechip{position:relative;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;background:var(--card);padding:8px 12px;border-radius:999px}
 .datechip svg{width:14px;height:14px;fill:none;stroke:var(--ink2);stroke-width:2;stroke-linecap:round}
 .datechip input{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;border:0;cursor:pointer}
 .hero{background:var(--card);border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:16px;margin-top:8px}
@@ -649,10 +650,11 @@ body.boot .wrap{visibility:hidden}
   <section id="v-treino" class="hidden">
     <div class="topbar">
       <button class="back" id="back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span id="backLbl">Treinos</span></button>
-      <label class="datechip"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="dateLbl" aria-hidden="true"></span><input type="date" id="date" aria-label="Data do treino"></label>
+      <div class="datechip" id="dateChip" role="text"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span id="dateLbl" aria-hidden="true"></span></div>
+      <input type="hidden" id="date"> <!-- data do treino = dia de hoje; só aparece, sem seletor (#69) -->
     </div>
     <div class="hero" id="hero" role="heading" aria-level="1">
-      <div class="td-top" aria-hidden="true"><span id="tName"></span><span class="td-pill" id="phasePill"></span></div>
+      <div class="td-top" aria-hidden="true"><span class="td-pill" id="phasePill"></span></div>
       <div class="td-mid" aria-hidden="true"><span class="td-l" id="tLetter"></span><div class="td-t"><b id="tShort"></b><span id="phaseTxt"></span></div></div>
       <div class="hbar" aria-hidden="true"><i id="prog" style="width:0"></i></div>
       <div class="hrow" aria-hidden="true"><span id="progTxt"></span><span id="optTxt"></span></div>
@@ -1208,11 +1210,11 @@ function renderTreino(){
   $("backLbl").textContent = TAB_NAME[tab] || "Voltar";
   $("back").setAttribute("aria-label", `Voltar para ${TAB_NAME[tab] || "o início"}`);
   $("dateLbl").textContent = fmt(dateVal());
-  $("tName").textContent = PLAN[cur.w].name;
+  { const d = parse(dateVal()); $("dateChip").setAttribute("aria-label", `Data do treino: ${DIAS_EXT[d.getDay()]}, ${d.getDate()} de ${MESES_EXT[d.getMonth()]}`); }
   $("tLetter").textContent = cur.w;
   $("tLetter").style.color = WCOLOR[cur.w];
   $("tShort").textContent = PLAN[cur.w].short;
-  $("phasePill").textContent = `SEMANA ${wk}`;
+  $("phasePill").textContent = PLAN[cur.w].name.toUpperCase(); // #69: no lugar de "SEMANA N"
   $("phaseTxt").textContent = cur.w === "C" ? "Sem carga · respiração lenta" : ph.txt.split(" · ").slice(0, 2).join(" · ");
   let html = "";
   for (const [title, list] of PLAN[cur.w].blocks){
@@ -1263,7 +1265,7 @@ function updateProgress(){
   $("progTxt").innerHTML = `<b>${n}</b> de ${ids.length} exercícios`;
   $("optTxt").textContent = optAll.length ? `opcional ${optDone}/${optAll.length}` : "";
   const sp = falar;
-  $("hero").setAttribute("aria-label", `${PLAN[cur.w].name}, ${sp(PLAN[cur.w].short)}. Semana ${curWk()}, ${sp($("phaseTxt").textContent)}. ${n} de ${ids.length} exercícios feitos${optAll.length ? `, opcional ${optDone} de ${optAll.length}` : ""}.`);
+  $("hero").setAttribute("aria-label", `${PLAN[cur.w].name}, ${sp(PLAN[cur.w].short)}. ${sp($("phaseTxt").textContent)}. ${n} de ${ids.length} exercícios feitos${optAll.length ? `, opcional ${optDone} de ${optAll.length}` : ""}.`);
   const anySet = Object.values(cur.sets).some(a => a.some(Boolean));
   const off = done.length === 0 && !anySet;
   $("finish").disabled = off;
@@ -1880,7 +1882,6 @@ $("clear").onclick = () => {
 };
 $("note").oninput = saveDraft;
 $("date").value = iso(new Date());
-$("date").onchange = () => { saveDraft(); renderTreino(); };
 
 // rota inicial: #A/#B/#C abre o treino; sem hash, volta direto ao treino se houver um em andamento
 function initialRoute(){
