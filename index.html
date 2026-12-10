@@ -968,9 +968,15 @@ function adjustRest(d){
   else { const now = Date.now(); cur.rest.end = Math.max(now, cur.rest.end + d*1000); cur.rest.total = Math.max(1, cur.rest.total + d); cur.rest.fired = cur.rest.end <= now; }
   saveDraft(); tick();
 }
+// "ambient": o som do app toca junto com outros apps (Spotify não para).
+// "transient": só durante o bip — abaixa a música por um instante e depois ela volta.
+let audioRestoreT = null;
+function setAudioSession(type){
+  try { if (navigator.audioSession && navigator.audioSession.type !== type) navigator.audioSession.type = type; } catch(e){}
+}
 function unlockAudio(){
   try {
-    if (navigator.audioSession && navigator.audioSession.type !== "playback") navigator.audioSession.type = "playback"; // iOS 17+: toca mesmo no modo silencioso
+    setAudioSession("ambient"); // iOS 17+: mistura com o Spotify em vez de pausar a música (#77)
     if (!actx){ const AC = window.AudioContext || window.webkitAudioContext; if (AC) actx = new AC(); }
     if (actx && actx.state === "suspended") actx.resume();
   } catch(e){}
@@ -978,6 +984,10 @@ function unlockAudio(){
 function beep(){
   if (!actx) return;
   try {
+    setAudioSession("transient");
+    clearTimeout(audioRestoreT);
+    audioRestoreT = setTimeout(() => setAudioSession("ambient"), 1200);
+    if (actx.state === "suspended") actx.resume();
     const t = actx.currentTime;
     [0, .28, .56].forEach((d,i) => {
       const o = actx.createOscillator(), g = actx.createGain();
