@@ -790,7 +790,8 @@ const VID = { // vídeo de cada exercício (#22) · "s:ID" = Short (vertical) ·
   B:{mob8:"s:lPIrZ57hVUQ", mob9:"s:af3ZbwKN-H8", mob10:"s:tjA-4TUhGDw", mob11:"s:iG_lRdUy9-I", mob12:"s:13ybsiZdlCY", mob13:"s:13ybsiZdlCY",
      ter:"s:uOyawSiaPeA", pux:"s:fA_7vjzd_MQ", ppl:"s:X-1oSwpJxGg", tri:"s:vvyoDPWOw4Y", pld:"s:XLKqUOMk7-w",
      fle:"w:tGX0OO3hLm0", hlo:"w:kRws_E6AoSQ", pan:"s:Bvvdm9lIMGg", run:"s:10sfKL6X9WQ", ali:"s:ep0OHchhXkw", als:"s:aDgVW4_fqu0"},
-  C:{mob13:"s:13ybsiZdlCY"} // faltam c21 a c28
+  C:{c21:"w:S7vVFauEMPc", c22:"w:CyeXxR-0-gc", c23:"s:poN7V1hha10", c24:"s:P6Iu-9kljPs", c25:"s:N2Pru9KRuqg", c26:"w:bNVech3L5cE",
+     mob13:"s:13ybsiZdlCY", c27:"w:rQiACq7QVAA", c28:"s:PHCeei8MJ7c"}
 };
 const vidOf = (w, id) => { const v = VID[w] && VID[w][id]; return v ? {short: v[0] === "s", id: v.slice(2)} : null; };
 const ytWatch = v => v.short ? `https://www.youtube.com/shorts/${v.id}` : `https://www.youtube.com/watch?v=${v.id}`;
