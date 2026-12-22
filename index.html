@@ -784,9 +784,13 @@ const DIA = ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
 const fmt = s => { const d = parse(s); return `${DIA[(d.getDay()+6)%7]}, ${d.getDate()} ${MES[d.getMonth()]}`; };
 const yt = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
 const VID = { // vídeo de cada exercício (#22) · "s:ID" = Short (vertical) · "w:ID" = vídeo normal · sem linha aqui = sem vídeo no painel
-  A:{mob4:"s:4PmzfHwEFA8", mob2:"s:hFas2KDxO2w", mob3:"w:HQ3DsZk_2OU", mob5:"s:7_I2u1ZjTgI", cop:"s:kXTHTV6--Bo", run:"s:10sfKL6X9WQ"},
-  B:{pld:"s:XLKqUOMk7-w", run:"s:10sfKL6X9WQ"},
-  C:{}
+  A:{mob6:"s:HTJUYhc5gys", mob7:"s:a49KbQYmgmQ", mob4:"s:PKTOG6MIrP0", mob2:"s:GRZ_BZBCCws", mob3:"w:HQ3DsZk_2OU", mob5:"s:kwzGLJMO5_4",
+     bsq:"s:NORAM5Bp1yY", spl:"s:wAqSdzpj8QY", bul:"s:hFkVbRj-z50", rdu:"s:k1mIo-gvIAo", ser:"s:aeGNQhE_kqI", cop:"s:kXTHTV6--Bo",
+     elv:"s:sK9GuYzNktc", sht:"s:_M0dOngl6Kc", run:"s:10sfKL6X9WQ", ali:"s:ep0OHchhXkw", als:"s:aDgVW4_fqu0"},
+  B:{mob8:"s:lPIrZ57hVUQ", mob9:"s:af3ZbwKN-H8", mob10:"s:tjA-4TUhGDw", mob11:"s:iG_lRdUy9-I", mob12:"s:13ybsiZdlCY", mob13:"s:13ybsiZdlCY",
+     ter:"s:uOyawSiaPeA", pux:"s:fA_7vjzd_MQ", ppl:"s:X-1oSwpJxGg", tri:"s:vvyoDPWOw4Y", pld:"s:XLKqUOMk7-w",
+     fle:"w:tGX0OO3hLm0", hlo:"w:kRws_E6AoSQ", pan:"s:Bvvdm9lIMGg", run:"s:10sfKL6X9WQ", ali:"s:ep0OHchhXkw", als:"s:aDgVW4_fqu0"},
+  C:{mob13:"s:13ybsiZdlCY"} // faltam c21 a c28
 };
 const vidOf = (w, id) => { const v = VID[w] && VID[w][id]; return v ? {short: v[0] === "s", id: v.slice(2)} : null; };
 const ytWatch = v => v.short ? `https://www.youtube.com/shorts/${v.id}` : `https://www.youtube.com/watch?v=${v.id}`;

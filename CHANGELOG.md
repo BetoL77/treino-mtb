@@ -6,6 +6,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 ## [Não lançado]
 
 ### Adicionado
+- Vídeos dos exercícios dos Treinos A e B, tocando dentro do painel. Ainda sem vídeo: 8 exercícios do C.
 - Botão "Voltar" no topo da tela Ajustes: volta para a aba de onde você veio (Resumo, Treinos ou Histórico), sem precisar ir até a barra de abas. Bom para o VoiceOver e para quem abre os Ajustes pelo botão "B" do Resumo.
 
 ### Alterado
@@ -13,7 +14,6 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Séries, reps e descansos agora são fixos, como o personal passou (antes mudavam conforme a semana). O topo do treino mostra o esforço indicado (8–9 de 10).
 - As cargas dos exercícios antigos continuam no histórico. Os exercícios trocados começam com registro novo.
 - Conquistas "Agachamento 25" e "Supino 16" valem para os exercícios antigos e para os novos.
-- Os exercícios novos entram sem vídeo por enquanto; os que continuam no plano mantêm o vídeo.
 
 ### Corrigido
 - Abrir o app não pausa mais o Spotify (nem outra música): o som do app agora toca junto. No bip do fim do descanso a música só abaixa por um instante e volta sozinha (#77).
