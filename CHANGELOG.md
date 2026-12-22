@@ -8,6 +8,13 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 ### Adicionado
 - Botão "Voltar" no topo da tela Ajustes: volta para a aba de onde você veio (Resumo, Treinos ou Histórico), sem precisar ir até a barra de abas. Bom para o VoiceOver e para quem abre os Ajustes pelo botão "B" do Resumo.
 
+### Alterado
+- Treinos A, B e C trocados pelos do personal. A e B: força full body, com 6 exercícios de mobilidade, 8 de força e core e 2 alongamentos cada. C: 9 exercícios de mobilidade em 3 tri-sets.
+- Séries, reps e descansos agora são fixos, como o personal passou (antes mudavam conforme a semana). O topo do treino mostra o esforço indicado (8–9 de 10).
+- As cargas dos exercícios antigos continuam no histórico. Os exercícios trocados começam com registro novo.
+- Conquistas "Agachamento 25" e "Supino 16" valem para os exercícios antigos e para os novos.
+- Os exercícios novos entram sem vídeo por enquanto; os que continuam no plano mantêm o vídeo.
+
 ### Corrigido
 - Abrir o app não pausa mais o Spotify (nem outra música): o som do app agora toca junto. No bip do fim do descanso a música só abaixa por um instante e volta sozinha (#77).
 
@@ -53,7 +60,6 @@ Redesign dark inspirado no app Fitness do iPhone (épico #15).
 - Fonte Google Sans Flex (reserva: Inter), com números em peso leve (300) e títulos menos pesados.
 - Checks redondos e títulos de bloco em cinza na página do treino.
 
-### Removido
 - Gráficos antigos de treinos por semana/mês, tabelas e o seletor "Evolução de carga" do Histórico; a evolução agora fica no painel de cada exercício (#23).
 - Tema claro e o botão de trocar tema (#16).
 
@@ -65,7 +71,6 @@ Redesign dark inspirado no app Fitness do iPhone (épico #15).
 - Reserva no aparelho: sem internet, o app abre com a última cópia e o treino concluído fica guardado e é enviado quando a conexão voltar.
 - Código publicado no GitHub e no GitHub Pages.
 
-### Removido
 - Armazenamento do Claude (`claude.use("db")`): o app agora roda fora do Claude, no GitHub Pages.
 
 ## [2.8.0] - 2026-12-06
@@ -104,7 +109,6 @@ Redesign dark inspirado no app Fitness do iPhone (épico #15).
 - Página própria para cada treino, com botão "Voltar" e rota por hash (`#A`, `#B`, `#C`).
 - Card "em andamento" e confirmação antes de descartar um treino em andamento.
 
-### Removido
 - Navbar do rodapé.
 
 ## [2.2.0] – 2026-11-20

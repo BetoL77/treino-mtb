@@ -695,88 +695,82 @@ body.boot .wrap{visibility:hidden}
 
 <script>
 /* ---------------- Plano ---------------- */
-const P = "prog"; // marca exercícios cuja prescrição segue a progressão
-// [id, nome, prescrição, observação, busca YouTube, tem carga (1), libera na semana N]
+// Treinos do personal (dez/2026): séries, reps e descansos fixos, como ele passou.
+// [id, nome, prescrição, observação, busca YouTube, tem carga (1), descanso em s (padrão 60)]
+// Exercício trocado = id novo, para não misturar cargas. Ids aposentados ficam em LEGACY: não reutilizar.
 const PLAN = {
-  A:{name:"Treino A", short:"Força · pernas + empurrar", focus:"Front squat, supino na ponte, passada reversa, Copenhagen", min:60, blocks:[
-    ["Mobilidade (10 min)",[
-      ["mob1","Alongamento dinâmico unilateral joelho estendido","1 × 10","","alongamento dinâmico posterior perna estendida"],
-      ["mob2","Extensão de tronco no solo c/ braços","1 × 10","","extensão de tronco no solo cobra mobilidade"],
-      ["mob3","Escorpião no chão","1 × 10","","escorpião no chão mobilidade scorpion"],
-      ["mob4","\"S\" deitado","1 × 10","","S deitado mobilidade"],
-      ["mob5","Mobilidade quadril / cotovelo no tornozelo","1 × 10","","mobilidade quadril cotovelo no tornozelo afundo"]]],
-    ["Bi-set",[
-      ["fsq","Front squat (sem. 1–2: goblet squat)",P,"Descida controlada em 3 s","front squat barra execução",1],
-      ["sup","Supino c/ halteres na ponte",P,"Glúteo contraído o tempo todo","supino com halteres na ponte de glúteo",1]]],
+  A:{name:"Treino A", short:"Força · full body", tip:"Esforço 8–9 de 10 · sobrando 1–2 reps", blocks:[
+    ["Super-set · mobilidade",[
+      ["mob6","Alongamento dinâmico alternado, joelhos esticados","1 × 10","",""],
+      ["mob7","Mobilidade toracolombar / caída de perna","1 × 5","",""],
+      ["mob4","\"S\" deitado","1 × 10","",""],
+      ["mob2","Extensão de tronco no solo c/ braços","1 × 5","",""],
+      ["mob3","Escorpião no chão","1 × 5","",""],
+      ["mob5","Mobilidade quadril / cotovelo no tornozelo","1 × 5","",""]]],
+    ["Força",[
+      ["bsq","Back squat parcial","4 × 4–6","Primeiro bloco: usar a faixa menor de reps","",1,90]]],
+    ["Bi-set 1",[
+      ["spl","Supino plano c/ halteres tradicional","3 × 6–8","","",1],
+      ["bul","Búlgaro força máxima","3 × 6–8","","",1]]],
     ["Tri-set",[
-      ["pas","Passada reversa – duplo halteres",P,"","passada reversa com halteres execução",1],
-      ["rmu","Remada unilateral c/ halter no banco",P,"","remada unilateral com halter no banco",1],
-      ["pal","Pallof press (elástico/cabo)","3 × 10/lado","Anti-rotação – trilha técnica","pallof press execução",1]]],
-    ["Potência",[
-      ["plio","Fase excêntrica unipodal + salto reativo","3–4 × 6/lado","Só a partir da semana 3","agachamento excêntrico unipodal salto reativo",0,3]]],
-    ["Core",[
-      ["cop","Prancha Copenhagen isométrica","3 × 20 s/lado","Adutores + estabilidade de quadril","prancha copenhagen exercício"]]],
+      ["rdu","Romanian DL SL – carga unilateral","3 × 6–8","","",1],
+      ["ser","Serrote base alternada (halter)","3 × 6–8","","",1],
+      ["cop","Prancha Copenhagen isométrica longa / dois apoios","3 × 30 s","",""]]],
+    ["Bi-set 2",[
+      ["elv","Elevação lateral c/ halteres","3 × 8–10","","",1],
+      ["sht","Shoulder taps","3 × 8–10","",""]]],
     ["Cardio (opcional)",[
       ["run","Corrida leve na esteira","20 min (~3 km)","Ritmo de conversa · pode pular",""]]],
-    ["Alongamento (5–7 min)",[
-      ["alo","Alongamento pós-treino MMII e MMSS","12 respirações/posição","",""]]]
+    ["Alongamento",[
+      ["ali","Alongamento pós-treino MMII","1 × 10 s","",""],
+      ["als","Alongamento pós-treino MMSS","1 × 10 s","",""]]]
   ]},
-  B:{name:"Treino B", short:"Força · posterior + puxar", focus:"RDL unilateral, remada curvada, leg press, hip thrust, KB swing", min:60, blocks:[
-    ["Mobilidade (10 min)",[
-      ["mob1","Alongamento dinâmico unilateral joelho estendido","1 × 10","","alongamento dinâmico posterior perna estendida"],
-      ["mob2","Extensão de tronco no solo c/ braços","1 × 10","","extensão de tronco no solo cobra mobilidade"],
-      ["mob3","Escorpião no chão","1 × 10","","escorpião no chão mobilidade scorpion"],
-      ["mob4","\"S\" deitado","1 × 10","","S deitado mobilidade"],
-      ["mob5","Mobilidade quadril / cotovelo no tornozelo","1 × 10","","mobilidade quadril cotovelo no tornozelo afundo"]]],
-    ["Bi-set",[
-      ["rdl","Romanian DL unilateral – carga bilateral",P,"Quadril nivelado, coluna neutra","stiff unilateral romanian deadlift single leg",1],
-      ["rcb","Remada curvada pegada pronada (barra)",P,"","remada curvada pegada pronada barra",1]]],
-    ["Acessório",[
-      ["lpu","Leg press unilateral","3 × 10–12/lado","Joelho alinhado com o pé, não travar no topo; quadril colado no banco","leg press unilateral execução",1]]],
+  B:{name:"Treino B", short:"Força · full body", tip:"Esforço 8–9 de 10 · sobrando 1–2 reps", blocks:[
+    ["Super-set · mobilidade",[
+      ["mob8","Alongamento dinâmico / extensão de joelho ativa","1 × 10","",""],
+      ["mob9","Rotação interna de quadril sentado","1 × 10","",""],
+      ["mob10","Alongamento dinâmico de quadril 90º","1 × 10","",""],
+      ["mob11","Posição de prancha: alongamento de quadril c/ mobilidade torácica","1 × 10","",""],
+      ["mob12","Mobilidade torácica cócoras","1 × 10","",""],
+      ["mob13","Mobilidade quadril cócoras + extensão joelhos, alongamento dos ísquios","1 × 10","",""]]],
+    ["Força",[
+      ["ter","Deadlift (terra)","4 × 4–6","Primeiro bloco: usar a faixa menor de reps","",1,60],
+      ["pux","Puxada pronada / sentada","3 × 6–8","","",1]]],
     ["Tri-set",[
-      ["hip","Hip thrust / elevação pélvica c/ barra",P,"Pausa de 1 s no topo","hip thrust barra execução",1],
-      ["flx","Flexão de braço (inclinada no início)",P,"","flexão de braço execução correta"],
-      ["pld","Prancha lateral dinâmica c/ rotação de tórax","3 × 8–10/lado","","prancha lateral com rotação de tronco"]]],
-    ["Potência",[
-      ["kbs","Kettlebell swing","3 × 12–15","Quadril explosivo, carga moderada","kettlebell swing execução correta",1]]],
-    ["Core",[
-      ["far","Farmer walk / suitcase carry","3 × 30 m","Pegada forte = controle do guidão","farmer walk suitcase carry",1]]],
+      ["ppl","Passada peso lateral","3 × 6–8","","",1],
+      ["tri","Tríceps testa halter","3 × 6–8","","",1],
+      ["pld","Prancha lateral dinâmica longa c/ rotação de tórax","3 × 6–8","",""]]],
+    ["Acessórios",[
+      ["fle","Cadeira flexora – máquina articulada","3 × 6–8","","",1,60],
+      ["hlo","Hiperextensão lombar – aparelho","3 × 6–8","","",1,60],
+      ["pan","Panturrilhas bilateral – barra livre","3 × 6–8","","",1,60]]],
     ["Cardio (opcional)",[
       ["run","Corrida leve na esteira","20 min (~3 km)","Ritmo de conversa · pode pular",""]]],
-    ["Alongamento (5–7 min)",[
-      ["alo","Alongamento pós-treino MMII e MMSS","12 respirações/posição","",""]]]
+    ["Alongamento",[
+      ["ali","Alongamento pós-treino MMII","1 × 10 s","",""],
+      ["als","Alongamento pós-treino MMSS","1 × 10 s","",""]]]
   ]},
-  C:{name:"Treino C", short:"Mobilidade · core · alongamento", focus:"Coluna, circuito de core, pombo e alongamento", min:45, blocks:[
-    ["Soltar (5 min)",[
-      ["c2","Gato-camelo","10","","gato camelo mobilidade coluna"],
-      ["c3","Cachorro olhando pra baixo \"pedalando\"","10","","cachorro olhando para baixo pedalando"]]],
-    ["Coluna (7 min)",[
-      ["c4","Livro aberto (deitado de lado)","8/lado","Olhar acompanha a mão","open book mobilidade torácica livro aberto"],
-      ["c5","Agulha (thread the needle)","8/lado","","thread the needle mobilidade torácica"],
-      ["c7","\"S\" deitado","10","","S deitado mobilidade"]]],
-    ["Core (15 min) – circuito",[
-      ["c8","Dead bug","8/lado","2 voltas (sem. 1–2), 3 voltas (sem. 3+)","dead bug exercício execução"],
-      ["c9","Bird dog","8/lado","","bird dog exercício execução"],
-      ["c10","Prancha X antebraços no solo","8–10","","prancha X antebraços"],
-      ["c11","Hollow hold (canoinha)","20–30 s","","hollow hold canoinha"],
-      ["c12","Prancha lateral isométrica","20–30 s/lado","","prancha lateral isométrica"]]],
-    ["Quadril (8 min)",[
-      ["c13","World's greatest stretch","5/lado","","world's greatest stretch"],
-      ["c16","Pombo","2 × 45 s/lado","Prioridade p/ ciclista","alongamento pombo pigeon stretch"]]],
-    ["Pernas (3 min)",[
-      ["c18","Posterior de coxa c/ elástico, deitado","2 × 45 s/lado","","alongamento posterior de coxa com elástico deitado"]]],
-    ["Fechar (5 min)",[
-      ["c19","Postura da criança c/ braços pros lados","1 min","","postura da criança alongamento"],
-      ["c20","Peitoral na parede","45 s/lado","","alongamento peitoral na parede"]]]
+  C:{name:"Treino C", short:"Mobilidade", tip:"Sem carga · respiração lenta", blocks:[
+    ["Tri-set 1",[
+      ["c21","Mobilidade torácica – posição do gato","2 × 10","","",0,45],
+      ["c22","Mobilidade torácica no solo – deitado com rotação do tronco","2 × 10","","",0,45],
+      ["c23","Apoio GFM","2 × 10","","",0,45]]],
+    ["Tri-set 2",[
+      ["c24","Mobilidade / rotação torácica + alongamento de cintura escapular","2 × 10","","",0,45],
+      ["c25","GFM – ponte bilateral","2 × 10","","",0,45],
+      ["c26","Mobilidade de quadril – projeção à frente","2 × 10","","",0,45]]],
+    ["Tri-set 3",[
+      ["mob13","Mobilidade quadril cócoras + extensão joelhos, alongamento dos ísquios","2 × 10","","",0,45],
+      ["c27","Mobilidade de ombro – cruzado no solo","2 × 10","","",0,45],
+      ["c28","Mob quadril 90/90 + alongamento","2 × 10","","",0,45]]]
   ]}
 };
-const EXNAME = {}; const LOADEX = [];
+// Exercícios com carga do plano antigo (até dez/2026): só para o histórico continuar mostrando o nome certo.
+const LEGACY = {fsq:"Front squat", sup:"Supino c/ halteres na ponte", pas:"Passada reversa – duplo halteres", rmu:"Remada unilateral c/ halter no banco", pal:"Pallof press", rdl:"Romanian DL unilateral – carga bilateral", rcb:"Remada curvada pegada pronada (barra)", lpu:"Leg press unilateral", hip:"Hip thrust c/ barra", kbs:"Kettlebell swing", far:"Farmer walk / suitcase carry"};
+const OLD_TOTAL = {A:14, B:15}; // sessões antigas que contavam a corrida opcional no total
+const EXNAME = {...LEGACY}; const LOADEX = []; // LOADEX: só os exercícios do plano atual
 const OPT = new Set(); // exercícios de blocos "(opcional)": não contam como pendentes nem no total
 for (const k in PLAN) for (const [title, list] of PLAN[k].blocks) for (const e of list){ EXNAME[e[0]] = e[1]; if (e[5] && !LOADEX.includes(e[0])) LOADEX.push(e[0]); if (/opcional/i.test(title)) OPT.add(e[0]); }
-const PHASES = [
-  {to:2,   rx:"2–3 × 10–12", reps:"10–12 reps", rest:60, txt:"Readaptação · leve, sobrando ~4 reps · 60 s"},
-  {to:4,   rx:"3 × 8–10",    reps:"8–10 reps",  rest:75, txt:"Moderado · sobrando 2–3 reps · 60–90 s"},
-  {to:1e9, rx:"4 × 6–8",     reps:"6–8 reps",   rest:90, txt:"Forte · sobrando 1–2 reps · 90 s"}];
 
 /* ---------------- Utilidades ---------------- */
 const $ = id => document.getElementById(id);
@@ -789,10 +783,10 @@ const MES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","
 const DIA = ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
 const fmt = s => { const d = parse(s); return `${DIA[(d.getDay()+6)%7]}, ${d.getDate()} ${MES[d.getMonth()]}`; };
 const yt = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
-const VID = { // vídeo de cada exercício (#22) · s: = Short (vertical) · w: = vídeo normal
-  A:{mob1:"w:dSnYxA5szmo", mob2:"s:hFas2KDxO2w", mob3:"w:HQ3DsZk_2OU", mob4:"s:4PmzfHwEFA8", mob5:"s:7_I2u1ZjTgI", fsq:"s:hdOXDTmaAxQ", sup:"s:SYRjrO1-qvk", pas:"s:Fpky7Hwy6Yw", rmu:"s:RmowAgP6vsk", pal:"s:vgkJb94lK10", plio:"s:FVXojtVvu-0", cop:"s:kXTHTV6--Bo", run:"s:10sfKL6X9WQ", alo:"s:qDoihsLgIXY"},
-  B:{mob1:"w:dSnYxA5szmo", mob2:"s:s_1fZ7P4-4Y", mob3:"s:BypLu95HPS8", mob4:"s:cMIhC0sCczE", mob5:"w:8es_cAPOun8", rdl:"w:uqRNBJBS5mQ", rcb:"s:cMQpvkZGQrE", lpu:"s:kLFKhGI8IBg", hip:"w:WA2Q1auA1zY", flx:"s:TfzlcE4293c", pld:"s:XLKqUOMk7-w", kbs:"s:SR_4kUbkEaw", far:"w:8OtwXwrJizk", run:"s:10sfKL6X9WQ", alo:"s:qDoihsLgIXY"},
-  C:{c2:"s:g5r6WGVasCw", c3:"s:gpixCKSqROg", c4:"s:SKapoHxQxuk", c5:"s:h6_v-dZGLjY", c7:"s:Iy7Li5VnT44", c8:"s:9hvQ2idQP-w", c9:"s:ieaIrJeRnZE", c10:"s:hq1X-5RPPgY", c11:"w:9ryjFfS1WDA", c12:"s:pWGhRO5grqs", c13:"s:7XheaZERvBQ", c16:"s:BHaxKdDXYEY", c18:"s:JBTjqXO2kwU", c19:"s:eUvSwavMQJM", c20:"s:2alyz_gw3Go"}
+const VID = { // vídeo de cada exercício (#22) · "s:ID" = Short (vertical) · "w:ID" = vídeo normal · sem linha aqui = sem vídeo no painel
+  A:{mob4:"s:4PmzfHwEFA8", mob2:"s:hFas2KDxO2w", mob3:"w:HQ3DsZk_2OU", mob5:"s:7_I2u1ZjTgI", cop:"s:kXTHTV6--Bo", run:"s:10sfKL6X9WQ"},
+  B:{pld:"s:XLKqUOMk7-w", run:"s:10sfKL6X9WQ"},
+  C:{}
 };
 const vidOf = (w, id) => { const v = VID[w] && VID[w][id]; return v ? {short: v[0] === "s", id: v.slice(2)} : null; };
 const ytWatch = v => v.short ? `https://www.youtube.com/shorts/${v.id}` : `https://www.youtube.com/watch?v=${v.id}`;
@@ -820,8 +814,6 @@ function programWeek(dateStr){
   const diff = Math.floor((monday(parse(dateStr)) - monday(parse(first))) / (7*864e5));
   return Math.max(1, diff + 1);
 }
-const phaseOf = wk => PHASES.find(p => wk <= p.to);
-const curWk = () => programWeek(dateVal());
 const byTime = (a,b) => (a.date+a.ts) < (b.date+b.ts) ? -1 : 1;
 
 function suggestNext(){
@@ -849,26 +841,21 @@ function cycle(){
 const hasProgress = () => !!cur.w && (Object.keys(cur.done).length > 0 || Object.values(cur.sets).some(a => a && a.some(Boolean)) || Object.keys(cur.loads).length > 0 || !!$("note").value.trim());
 
 /* ---------------- Séries ---------------- */
-const isGroup = t => /^(Bi-set|Tri-set)/.test(t) || /circuito/i.test(t);
-const isCircuit = t => /circuito/i.test(t);
+const isGroup = t => /^(Bi-set|Tri-set)/.test(t);
 function findEx(w, id){
   if (!w || !PLAN[w]) return null;
   for (const [title, list] of PLAN[w].blocks){ const i = list.findIndex(e => e[0] === id); if (i >= 0) return {title, list, i, e:list[i]}; }
   return null;
 }
 // quantas séries, reps por série e descanso (s)
-function setInfo(w, title, e, wk){
-  const rx = e[2], ph = phaseOf(wk);
-  if (rx === P) return {n: wk <= 4 ? 3 : 4, reps: ph.reps, rest: ph.rest, label:"Série"};
-  if (isCircuit(title)) return {n: wk <= 2 ? 2 : 3, reps: rx, rest: 30, label:"Volta"};
-  const m = rx.match(/^(\d+)(?:–(\d+))?\s*×\s*(.+)$/);
-  const rest = w === "C" ? 20 : 60;
-  if (m) return {n: +(m[2] || m[1]), reps: m[3], rest, label:"Série"};
-  return {n:1, reps: rx, rest, label:"Série"};
+function setInfo(e){
+  const m = e[2].match(/^(\d+)\s*×\s*(.+)$/), rest = e[6] || 60;
+  if (!m) return {n:1, reps:e[2], rest, label:"Série"};
+  return {n:+m[1], reps: /^[\d–]+$/.test(m[2]) ? m[2] + " reps" : m[2], rest, label:"Série"};
 }
 const setsOf = id => cur.sets[id] || [];
 const setsDone = (id, n) => { const s = setsOf(id); let c = 0; for (let i = 0; i < n; i++) if (s[i]) c++; return c; };
-const infoOf = id => { const f = findEx(cur.w, id); return f ? setInfo(cur.w, f.title, f.e, curWk()) : {n:1}; };
+const infoOf = id => { const f = findEx(cur.w, id); return f ? setInfo(f.e) : {n:1}; };
 // feito = check manual OU todas as séries marcadas
 const isDone = id => { const n = infoOf(id).n; return !!cur.done[id] || setsDone(id, n) >= n; };
 // marcar/desmarcar o exercício inteiro (mantém check e séries sincronizados)
@@ -897,7 +884,7 @@ function toggleSet(id, k){
 function doneToast(id){
   const f = findEx(cur.w, id); if (!f) return;
   const blockDone = isGroup(f.title) && f.list.every(e => isDone(e[0]));
-  const nome = isCircuit(f.title) ? "Circuito" : f.title.replace(/\s*\(.*$/, "");
+  const nome = f.title.replace(/\s*\(.*$/, "");
   toast(blockDone ? `${nome} concluído 💪` : "Exercício concluído ✓");
 }
 // próximo exercício ainda pendente depois deste (para quem faz o bi/tri-set separado)
@@ -907,20 +894,19 @@ function nextPending(id){
 }
 // decide o que vem depois de uma série: próximo exercício do bi/tri-set ou descanso
 function afterSet(id, k){
-  const wk = curWk(), f = findEx(cur.w, id), info = setInfo(cur.w, f.title, f.e, wk);
-  const pending = (e, kk) => { const inf = setInfo(cur.w, f.title, e, wk); return kk < inf.n && !setsOf(e[0])[kk] && !cur.done[e[0]]; };
+  const f = findEx(cur.w, id), info = setInfo(f.e);
+  const pending = (e, kk) => { const inf = setInfo(e); return kk < inf.n && !setsOf(e[0])[kk] && !cur.done[e[0]]; };
   if (isGroup(f.title)){
     const L = f.list;
     for (let j = f.i + 1; j < L.length; j++) if (pending(L[j], k)){
       cur.next = {id:L[j][0], k};
-      if (isCircuit(f.title)) startRest(30, L[j][0]);
       return;
     }
     // rodada fechada: descanso e volta para o primeiro do bloco
-    const rest = Math.max(...L.map(e => setInfo(cur.w, f.title, e, wk).rest));
+    const rest = Math.max(...L.map(e => setInfo(e).rest));
     for (let j = 0; j < L.length; j++) if (pending(L[j], k+1)){
       cur.next = {id:L[j][0], k:k+1};
-      startRest(isCircuit(f.title) ? 60 : rest, L[j][0]);
+      startRest(rest, L[j][0]);
       return;
     }
     return;
@@ -949,7 +935,7 @@ function tick(){
   bar.classList.toggle("on", !sheetId);
   $("rbT").textContent = txt; $("rbB").style.width = (frac*100) + "%";
   const nf = cur.next && findEx(cur.w, cur.next.id);
-  $("rbL").textContent = nf ? `Próximo: ${nf.e[1]} · ${setInfo(cur.w, nf.title, nf.e, curWk()).label.toLowerCase()} ${cur.next.k+1}` : "Descanso";
+  $("rbL").textContent = nf ? `Próximo: ${nf.e[1]} · ${setInfo(nf.e).label.toLowerCase()} ${cur.next.k+1}` : "Descanso";
   // painel dentro do sheet
   const el = $("shRest");
   if (el){
@@ -1162,9 +1148,9 @@ const PLAN_DAY = {A:0, B:2, C:4}; // semana tipo: A segunda, B quarta, C sexta
 const DIA_EXT_UP = ["SEGUNDA","TERÇA","QUARTA","QUINTA","SEXTA","SÁBADO","DOMINGO"];
 function renderTreinos(){
   const {m, closed, full} = cycle(), sug = suggestNext(), today = new Date(), mon = monday(today);
-  const wk = programWeek(iso(today)), ph = phaseOf(wk);
-  $("homePhase").textContent = `Semana ${wk} · ${ph.txt}`;
-  sayBlock($("treinosH"), `Treinos. Semana ${wk} do programa: ${falar(ph.txt)}`, "heading", 1);
+  const wk = programWeek(iso(today)), tip = PLAN.A.tip.split(" · ")[0];
+  $("homePhase").textContent = `Semana ${wk} · ${tip} nas cargas`;
+  sayBlock($("treinosH"), `Treinos. Semana ${wk} do programa: ${falar(tip)} nas cargas`, "heading", 1);
   const dayLbl = d => { const x = parse(d); return x >= mon ? DIA[(x.getDay()+6)%7].toUpperCase() : `${x.getDate()} ${MES[x.getMonth()].toUpperCase()}`; };
   $("wlist").innerHTML = ["A","B","C"].map(k => {
     const d = m[k], inProg = cur.w === k && hasProgress(), req = reqIds(k).length;
@@ -1210,7 +1196,6 @@ function blockHead(title){
 }
 function renderTreino(){
   if (!cur.w || !PLAN[cur.w]) return;
-  const wk = curWk(), ph = phaseOf(wk);
   document.body.style.setProperty("--w", WCOLOR[cur.w]);
   $("dateLbl").textContent = fmt(dateVal());
   { const d = parse(dateVal()); $("dateChip").setAttribute("aria-label", `Data do treino: ${DIAS_EXT[d.getDay()]}, ${d.getDate()} de ${MESES_EXT[d.getMonth()]}`); }
@@ -1218,30 +1203,29 @@ function renderTreino(){
   $("tLetter").style.color = WCOLOR[cur.w];
   $("tShort").textContent = PLAN[cur.w].short;
   $("phasePill").textContent = PLAN[cur.w].name.toUpperCase(); // #69: no lugar de "SEMANA N"
-  $("phaseTxt").textContent = cur.w === "C" ? "Sem carga · respiração lenta" : ph.txt.split(" · ").slice(0, 2).join(" · ");
+  $("phaseTxt").textContent = PLAN[cur.w].tip;
   let html = "";
   for (const [title, list] of PLAN[cur.w].blocks){
     const {label, time} = blockHead(title);
-    const right = time || (isGroup(title) ? `descanso ${Math.max(...list.map(e => setInfo(cur.w, title, e, wk).rest))} s` : "");
+    const right = time || (isGroup(title) ? `descanso ${Math.max(...list.map(e => setInfo(e).rest))} s` : "");
     const nome = falar(title.replace(/\s*\([^)]*\)/, "")), fala = falar(right);
     html += `<div class="blk"><div class="blk-h" role="heading" aria-level="2" aria-label="${esc(nome)}${fala ? `: ${fala}` : ""}"><span aria-hidden="true">${esc(label)}</span>${right ? `<small aria-hidden="true">${right}</small>` : ""}</div><div class="blk-c">`;
     for (const e of list){
-      const [id,name,rx,obs,q,hasKg,fromWeek] = e;
-      const info = setInfo(cur.w, title, e, wk), nd = setsDone(id, info.n), on = !!cur.done[id] || nd >= info.n;
-      const locked = fromWeek && wk < fromWeek;
+      const [id,name,rx,obs,q,hasKg] = e;
+      const info = setInfo(e), nd = setsDone(id, info.n), on = !!cur.done[id] || nd >= info.n;
       const kg = cur.loads[id], ll = hasKg ? lastLoad(id) : null;
       let kgTxt = hasKg ? (kg ? ` · <b>${esc(kg)} kg</b>` : ll != null ? ` · última ${ll} kg` : "") : "";
       if (id === "run"){ const lr = lastLoad("run"); kgTxt = kg ? ` · <b>${esc(kg)} km</b>` : lr != null ? ` · última ${fmtKm(+lr)} km` : ""; }
       // fala da linha (#65): séries por extenso, carga e observação
       const kgFala = hasKg ? (kg ? `, ${kg} quilos` : ll != null ? `, última ${ll} quilos` : "") : "";
       const runFala = id === "run" ? (kg ? `, ${fmtKm(+kg)} quilômetros` : lastLoad("run") != null ? `, última ${fmtKm(+lastLoad("run"))} quilômetros` : "") : null;
-      const exFala = `${name}${OPT.has(id) ? ", opcional" : ""}. ${falar(rx === P ? ph.rx : rx)}${runFala != null ? runFala : kgFala}.${info.n > 1 ? ` ${nd} de ${info.n} ${info.label.toLowerCase()}s feitas.` : ""}${locked ? ` Libera na semana ${fromWeek}.` : ""}${obs ? ` ${falar(obs)}.` : ""}`;
+      const exFala = `${name}${OPT.has(id) ? ", opcional" : ""}. ${falar(rx)}${runFala != null ? runFala : kgFala}.${info.n > 1 ? ` ${nd} de ${info.n} ${info.label.toLowerCase()}s feitas.` : ""}${obs ? ` ${falar(obs)}.` : ""}`;
       const dots = info.n > 1 ? `<div class="dots">${Array.from({length:info.n}, (_,i) => `<i class="${setsOf(id)[i]?"on":""}"></i>`).join("")}<span>${nd}/${info.n} ${info.label.toLowerCase()}s</span></div>` : "";
-      html += `<div class="ex ${on?"done":""}" data-ex="${id}" style="${locked?"opacity:.5":""}">
+      html += `<div class="ex ${on?"done":""}" data-ex="${id}">
         <button class="chk ${on?"on":""}" data-id="${id}" type="button" aria-pressed="${on}" aria-label="Concluir ${esc(name)}">${on ? CHECK_SVG : ""}</button>
                 <button class="ex-open" type="button" aria-label="${esc(exFala)}"><div class="ex-b" aria-hidden="true"><div class="ex-n">${esc(name)}${OPT.has(id) ? `<span class="optb">OPCIONAL</span>` : ""}</div>
-          <div class="ex-p">${esc(rx === P ? ph.rx : rx)}${kgTxt}</div>${dots}
-          ${obs||locked?`<div class="ex-o">${locked?"Libera na semana "+fromWeek+". ":""}${esc(obs)}</div>`:""}</div>
+          <div class="ex-p">${esc(rx)}${kgTxt}</div>${dots}
+          ${obs?`<div class="ex-o">${esc(obs)}</div>`:""}</div>
                 ${CHEV_SVG}</button>
       </div>`;
     }
@@ -1254,9 +1238,9 @@ function exIds(w){ return PLAN[w].blocks.flatMap(b => b[1].map(e => e[0])); }
 const reqIds = w => exIds(w).filter(i => !OPT.has(i)); // só os obrigatórios
 // exercício conta como feito se teve o check final OU todas as séries marcadas
 function doneIds(){
-  const wk = curWk(), out = [];
+  const out = [];
   for (const [title, list] of PLAN[cur.w].blocks) for (const e of list){
-    const info = setInfo(cur.w, title, e, wk);
+    const info = setInfo(e);
     if (cur.done[e[0]] || setsDone(e[0], info.n) >= info.n) out.push(e[0]);
   }
   return out;
@@ -1400,17 +1384,17 @@ function renderSheet(){
   if (!sheetId) return;
   const keep = focusKey($("sheet"));
   const f = findEx(cur.w, sheetId); if (!f){ closeSheet(); return; }
-  const [id,name,rx,obs,q,hasKg,fromWeek] = f.e;
-  const wk = curWk(), info = setInfo(cur.w, f.title, f.e, wk), s = setsOf(id), nd = setsDone(id, info.n);
+  const [id,name,rx,obs,q] = f.e;
+  const info = setInfo(f.e), s = setsOf(id), nd = setsDone(id, info.n);
   const lbl = info.label, all = nd >= info.n, done = !!cur.done[id] || all, group = isGroup(f.title);
   const isRun = id === "run", hasLoad = hasLoadEx(f.e), u = loadUnit(id), step = isRun ? 0.5 : 1;
-  const ll = hasLoad ? lastLoad(id) : null, locked = fromWeek && wk < fromWeek;
+  const ll = hasLoad ? lastLoad(id) : null;
   const cv = cur.loads[id];
   let h = `<div class="grab" id="grab"></div>
     <div class="sh-top"><span class="sh-k" role="text" aria-label="${esc(falar(blockHead(f.title).label))}${group ? `, ${f.i+1} de ${f.list.length}` : ""}">${esc(blockHead(f.title).label)}${group ? ` · ${f.i+1} DE ${f.list.length}` : ""}</span><button class="x" id="shX" type="button" aria-label="Fechar">${X_SVG}</button></div>
     <div class="sh-name"><h2 id="shTitle" tabindex="-1">${esc(name)}</h2>${!vidOf(cur.w, id) && q ? playBtn(q, name, true) : ""}</div>
-    <div class="sh-rx" role="text" aria-label="${esc(falar(rx === P ? phaseOf(wk).rx : rx))}${info.n > 1 ? `, descanso ${info.rest} segundos` : ""}">${esc(rx === P ? phaseOf(wk).rx : rx)}${info.n > 1 ? ` · descanso ${info.rest} s` : ""}</div>
-    ${obs||locked ? `<div class="sh-obs">${locked ? "⚠️ Libera na semana "+fromWeek+". " : ""}${esc(obs)}</div>` : ""}`;
+    <div class="sh-rx" role="text" aria-label="${esc(falar(rx))}${info.n > 1 ? `, descanso ${info.rest} segundos` : ""}">${esc(rx)}${info.n > 1 ? ` · descanso ${info.rest} s` : ""}</div>
+    ${obs ? `<div class="sh-obs">${esc(obs)}</div>` : ""}`;
   $("shHead").innerHTML = h; h = "";
   renderMedia(cur.w, id, name);
   if (hasLoad) h += `<div class="ld">
@@ -1508,8 +1492,8 @@ async function finish(force){
     confirmBox(`Concluir com ${miss.length} pendente${miss.length > 1 ? "s" : ""}?`, `Ainda falta: ${miss.join(", ")}. Se concluir agora, o treino é salvo assim e a página zera.`, "Concluir", () => finish(true));
     return;
   }
-  const wk = curWk(), sets = {};
-  for (const [title, list] of PLAN[cur.w].blocks) for (const e of list){ const n = setsDone(e[0], setInfo(cur.w, title, e, wk).n); if (n) sets[e[0]] = n; }
+  const sets = {};
+  for (const [title, list] of PLAN[cur.w].blocks) for (const e of list){ const n = setsDone(e[0], setInfo(e).n); if (n) sets[e[0]] = n; }
   if (!done.length && !Object.keys(sets).length) return;
   const loads = {};
   for (const [k,v] of Object.entries(cur.loads)){ const n = parseFloat(v); if (!isNaN(n)) loads[k] = n; }
@@ -1696,7 +1680,8 @@ function renderEvo(){
   // cards
   $("hBest").innerHTML = `${bestStreak()}<small> sem</small>`;
   $("hTotal").textContent = sessions.length;
-  const ids = LOADEX.map(id => [id, loadHistory(id)]).filter(([, h]) => h.length).sort((a, b) => b[1].length - a[1].length);
+  const comCarga = l => l.map(id => [id, loadHistory(id)]).filter(([, h]) => h.length).sort((a, b) => b[1].length - a[1].length);
+  const atuais = comCarga(LOADEX), ids = atuais.length ? atuais : comCarga(Object.keys(LEGACY)); // enquanto não há carga no plano novo, mostra o antigo
   if (ids.length){ const [id, h] = ids[0]; $("hMaxN").textContent = shortName(id); $("hMax").innerHTML = `${fmtKm(Math.max(...h.map(p => p.v)))}<small> kg</small>`; }
   else { $("hMaxN").textContent = "Carga"; $("hMax").textContent = "—"; }
   const today = new Date(), mKey = `${today.getFullYear()}-${pad(today.getMonth()+1)}`;
@@ -1715,9 +1700,9 @@ function renderHist(){
   if (!list.length){ el.innerHTML = `<li class="empty">Nenhum treino salvo ainda. Bora começar! <span aria-hidden="true">🚵</span></li>`; return; }
   el.innerHTML = list.map(s => {
     const L = s.loads || {}, req = s.done.filter(i => !OPT.has(i)).length;
-    const tot = (() => { const r = reqIds(s.w).length; return s.total === exIds(s.w).length && r < s.total ? r : s.total; })();
+    const tot = s.total === OLD_TOTAL[s.w] ? s.total - 1 : s.total;
     // resumo de uma linha: a primeira carga + a corrida, se houver
-    const firstKg = exIds(s.w).find(id => id !== "run" && L[id] != null);
+    const firstKg = [...exIds(s.w), ...Object.keys(LEGACY)].find(id => id !== "run" && L[id] != null);
     const bits = [fmt(s.date)], dSr = parse(s.date), sr = [`${DIAS_EXT[dSr.getDay()]}, ${dSr.getDate()} de ${MESES_EXT[dSr.getMonth()]}`];
     if (firstKg){ bits.push(`${shortName(firstKg)} ${fmtKm(+L[firstKg])} kg`); sr.push(`${shortName(firstKg)} ${fmtKm(+L[firstKg])} quilos`); }
     else if (s.w === "C"){ bits.push("mobilidade"); sr.push("mobilidade"); }
@@ -1764,8 +1749,8 @@ const BADGES = [
   {id:"k5",    g:"K", nome:"Primeiros 5 km",     tipo:"km",      meta:5,   un:"km",      como:"Somar 5 km de corrida"},
   {id:"k21",   g:"K", nome:"Meia maratona",      tipo:"km",      meta:21,  un:"km",      como:"Somar 21 km de corrida"},
   {id:"k42",   g:"K", nome:"Maratona acumulada", tipo:"km",      meta:42,  un:"km",      como:"Somar 42 km de corrida"},
-  {id:"fsq25", g:"G", nome:"Agachamento 25",     tipo:"carga", ex:"fsq", meta:25, un:"kg", como:"Front squat com 25 kg ou mais"},
-  {id:"sup16", g:"G", nome:"Supino 16",          tipo:"carga", ex:"sup", meta:16, un:"kg", como:"Supino com 16 kg ou mais (por halter)"}
+  {id:"fsq25", g:"G", nome:"Agachamento 25",     tipo:"carga", ex:["fsq","bsq"], meta:25, un:"kg", como:"Agachamento com 25 kg ou mais"},
+  {id:"sup16", g:"G", nome:"Supino 16",          tipo:"carga", ex:["sup","spl"], meta:16, un:"kg", como:"Supino com 16 kg ou mais (por halter)"}
 ];
 const BGROUPS = [["T","TREINOS"],["C","CICLOS"],["S","SEQUÊNCIA"],["K","CORRIDA"],["G","CARGAS"]];
 const badgeImg = id => `icons/badges/${id}.png`;
@@ -1776,7 +1761,7 @@ function badgeState(list = sessions){
   let m = {};
   const check = date => BADGES.forEach(b => {
     if (out[b.id]) return;
-    const v = b.tipo === "carga" ? (best[b.ex] || 0) : val[b.tipo];
+    const v = b.tipo === "carga" ? Math.max(0, ...b.ex.map(x => best[x] || 0)) : val[b.tipo];
     if (v >= b.meta) out[b.id] = date;
   });
   for (const s of [...list].sort(byTime)){
@@ -1794,11 +1779,11 @@ function badgeState(list = sessions){
     }
     const L = s.loads || {};
     if (+L.run > 0) val.km += +L.run;
-    for (const id of ["fsq","sup"]) if (+L[id] > 0) best[id] = Math.max(best[id] || 0, +L[id]);
+    for (const id of ["fsq","bsq","sup","spl"]) if (+L[id] > 0) best[id] = Math.max(best[id] || 0, +L[id]);
     check(s.date);
   }
   const res = {};
-  BADGES.forEach(b => res[b.id] = {v: b.tipo === "carga" ? (best[b.ex] || 0) : val[b.tipo], at: out[b.id] || null});
+  BADGES.forEach(b => res[b.id] = {v: b.tipo === "carga" ? Math.max(0, ...b.ex.map(x => best[x] || 0)) : val[b.tipo], at: out[b.id] || null});
   return res;
 }
 const fmtLong = s => { const d = parse(s); return `${d.getDate()} de ${MESES_EXT[d.getMonth()]} de ${d.getFullYear()}`; };

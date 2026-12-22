@@ -6,9 +6,9 @@ App pessoal de treino com foco em mountain bike: força, mobilidade e core, 3 ve
 
 | Treino | Foco |
 |---|---|
-| **A** | Força: pernas (quadríceps) + empurrar + potência |
-| **B** | Força: cadeia posterior + puxar |
-| **C** | Mobilidade + core + alongamento (sem carga) |
+| **A** | Força full body: back squat, supino, búlgaro, Romanian unilateral, serrote |
+| **B** | Força full body: terra, puxada, passada, flexora, lombar, panturrilhas |
+| **C** | Mobilidade em 3 tri-sets (sem carga) |
 
 Semana tipo: Seg A · Ter bike · Qua B · Qui bike · Sex C · Sáb bike longo · Dom descanso.
 
@@ -16,7 +16,7 @@ Semana tipo: Seg A · Ter bike · Qua B · Qui bike · Sex C · Sáb bike longo 
 
 - Home com os 3 treinos, o próximo sugerido e o ciclo A/B/C
 - Página de cada treino com checks, séries, carga e vídeo de referência no YouTube
-- Timer de descanso, com bi-set, tri-set e circuito guiados
+- Timer de descanso, com bi-set e tri-set guiados
 - Resultados: semana atual, treinos por semana e por mês, evolução de carga e histórico
 
 ## Como rodar
