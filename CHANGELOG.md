@@ -16,6 +16,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 - Conquistas "Agachamento 25" e "Supino 16" valem para os exercícios antigos e para os novos.
 
 ### Corrigido
+- Observações do treino: o teclado do iPhone não cobre mais a caixa de texto. O bloco sobe com o teclado, a caixa cresce com o texto e a linha que está sendo escrita fica sempre visível (#82).
 - Abrir o app não pausa mais o Spotify (nem outra música): o som do app agora toca junto. No bip do fim do descanso a música só abaixa por um instante e volta sozinha (#77).
 
 ## [4.0.2] - 2026-12-08
