@@ -315,7 +315,7 @@ body.intreino .tabbar,body.auth .tabbar,body.boot .tabbar{display:none}
 #exList .dots span{font-size:12px;color:var(--ink2);margin-left:6px}
 #exList .ex-open{flex:1;min-width:0;display:flex;align-items:center;gap:14px;padding:0;margin:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 #exList .ex-open > svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--muted);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.optb{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--ink2);background:var(--card2);padding:3px 7px;border-radius:999px;margin-left:8px;vertical-align:2px}
-.notecard{display:block;width:100%;min-height:92px;background:var(--card);border:0;border-radius:24px;padding:16px 18px;font:inherit;font-size:15px;color:var(--ink);resize:vertical}
+.notecard{display:block;width:100%;min-height:92px;background:var(--card);border:0;border-radius:24px;padding:16px 18px;font:inherit;font-size:16px;color:var(--ink);resize:none;overflow:hidden} /* 16px: abaixo disso o iPhone dá zoom ao tocar (#82) */
 .notecard::placeholder{color:var(--muted)}
 .wbtn{height:56px;border-radius:28px;background:var(--w);color:#000;font-size:17px;margin-top:28px}
 .fin-hint{margin:10px 0 0;text-align:center;font-size:14px;color:var(--ink2)} /* #66 */
@@ -477,6 +477,9 @@ body.intreino .tabbar,body.auth .tabbar,body.boot .tabbar{display:none}
 .bd-st{margin:20px 0 4px;background:var(--card);border-radius:20px;padding:16px 18px;text-align:left;display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--ink2)}
 .bd-st b{color:var(--ink);font-weight:500}
 .bd-st .hbar i{background:var(--hl)}
+/* escrevendo a observação (#82): --kb = altura do teclado; o espaço extra deixa a página subir */
+body.notando #v-treino{padding-bottom:var(--kb,0px)}
+body.notando .restbar{opacity:0;pointer-events:none}
 body:not(.intreino) .restbar{bottom:calc(66px + env(safe-area-inset-bottom))}
 body.auth #v-home,body.auth #v-treino{display:none}
 body:not(.auth) #v-login{display:none}
@@ -790,7 +793,8 @@ const VID = { // vídeo de cada exercício (#22) · "s:ID" = Short (vertical) ·
   B:{mob8:"s:lPIrZ57hVUQ", mob9:"s:af3ZbwKN-H8", mob10:"s:tjA-4TUhGDw", mob11:"s:iG_lRdUy9-I", mob12:"s:13ybsiZdlCY", mob13:"s:13ybsiZdlCY",
      ter:"s:uOyawSiaPeA", pux:"s:fA_7vjzd_MQ", ppl:"s:X-1oSwpJxGg", tri:"s:vvyoDPWOw4Y", pld:"s:XLKqUOMk7-w",
      fle:"w:tGX0OO3hLm0", hlo:"w:kRws_E6AoSQ", pan:"s:Bvvdm9lIMGg", run:"s:10sfKL6X9WQ", ali:"s:ep0OHchhXkw", als:"s:aDgVW4_fqu0"},
-  C:{mob13:"s:13ybsiZdlCY"} // faltam c21 a c28
+  C:{c21:"w:S7vVFauEMPc", c22:"w:CyeXxR-0-gc", c23:"s:poN7V1hha10", c24:"s:P6Iu-9kljPs", c25:"s:N2Pru9KRuqg", c26:"w:bNVech3L5cE",
+     mob13:"s:13ybsiZdlCY", c27:"w:rQiACq7QVAA", c28:"s:PHCeei8MJ7c"}
 };
 const vidOf = (w, id) => { const v = VID[w] && VID[w][id]; return v ? {short: v[0] === "s", id: v.slice(2)} : null; };
 const ytWatch = v => v.short ? `https://www.youtube.com/shorts/${v.id}` : `https://www.youtube.com/watch?v=${v.id}`;
@@ -1042,7 +1046,7 @@ function openTreino(w, fromNav){
   }
   if (cur.w !== w) startFresh(w);
   showView("treino");
-  renderTreino(); tick();
+  renderTreino(); noteSize(); tick();
   if (!fromNav) setHash(w);
 }
 function startFresh(w){
@@ -1863,7 +1867,7 @@ function toast(msg, err){
       t._c = setTimeout(() => t.textContent = "", 250);
     }, 2400);
   }, 100);
-}function renderAll(){ renderHome(); renderTreino(); renderEvo(); renderHist(); }
+}function renderAll(){ renderHome(); renderTreino(); noteSize(); renderEvo(); renderHist(); }
 $("finish").onclick = () => finish(false);
 $("clear").onclick = () => {
   if (!hasProgress()) return;
@@ -1871,7 +1875,55 @@ $("clear").onclick = () => {
     cur = {...blank(), w:cur.w}; saveDraft(); renderTreino(); tick();
   });
 };
-$("note").oninput = saveDraft;
+/* ---------------- Observações: o bloco sobe com o teclado (#82) ----------------
+   No iPhone o teclado abre por cima da página, sem avisar o layout. O visualViewport
+   diz quanto da tela sobrou visível: a diferença é a altura do teclado. */
+const vv = window.visualViewport;
+let noteOff = null;
+const noting = () => document.body.classList.contains("notando");
+// a caixa cresce com o texto (sem rolagem interna)
+function noteSize(){
+  const n = $("note"), y = window.scrollY;
+  n.style.height = "auto";
+  if (n.scrollHeight) n.style.height = n.scrollHeight + "px";
+  if (window.scrollY !== y) window.scrollTo(0, y);
+}
+// onde termina a linha do cursor, medido numa cópia invisível da caixa
+function caretBottom(){
+  const n = $("note"), cs = getComputedStyle(n), m = document.createElement("div"), c = document.createElement("span");
+  m.style.cssText = `position:absolute;visibility:hidden;top:0;left:0;white-space:pre-wrap;overflow-wrap:break-word;box-sizing:border-box;width:${n.offsetWidth}px;padding:${cs.padding};font:${cs.font};line-height:${cs.lineHeight};letter-spacing:${cs.letterSpacing}`;
+  m.textContent = n.value.slice(0, n.selectionEnd);
+  c.textContent = "\u200b"; m.appendChild(c); document.body.appendChild(m);
+  const b = c.offsetTop + c.offsetHeight; m.remove();
+  return n.getBoundingClientRect().top + b;
+}
+function noteReveal(){
+  if (!noting() || document.activeElement !== $("note")) return;
+  const kb = vv ? Math.max(0, document.documentElement.clientHeight - vv.height * vv.scale) : 0;
+  document.body.style.setProperty("--kb", kb + "px");
+  const n = $("note"), gap = 16;
+  const bar = document.querySelector("#v-treino .topbar").getBoundingClientRect().bottom; // a barra "Voltar" fica fixa no topo
+  const top = Math.max(vv ? vv.offsetTop : 0, bar) + gap, bottom = (vv ? vv.offsetTop + vv.height : window.innerHeight) - gap;
+  const head = n.parentNode.getBoundingClientRect().top, end = n.getBoundingClientRect().bottom;
+  let d = 0;
+  if (end - head <= bottom - top){ // o bloco cabe: mostra inteiro, com o título
+    if (end > bottom) d = end - bottom; else if (head < top) d = head - top;
+  } else { // texto longo: garante a linha que está sendo escrita
+    const c = caretBottom();
+    if (c + gap > bottom) d = c + gap - bottom; else if (c - 48 < top) d = c - 48 - top;
+  }
+  if (Math.abs(d) > 1) window.scrollBy(0, d);
+}
+$("note").oninput = () => { saveDraft(); noteSize(); noteReveal(); };
+$("note").onfocus = () => {
+  clearTimeout(noteOff);
+  document.body.classList.add("notando");
+  noteReveal(); setTimeout(noteReveal, 400); // reforço para depois da animação do teclado
+};
+// espera um pouco para tirar o espaço: assim um toque em "Concluir treino" não erra o botão
+$("note").onblur = () => { clearTimeout(noteOff); noteOff = setTimeout(() => { document.body.classList.remove("notando"); document.body.style.removeProperty("--kb"); }, 300); };
+if (vv) vv.addEventListener("resize", noteReveal);
+window.addEventListener("resize", () => { if (view === "treino") noteSize(); });
 $("date").value = iso(new Date());
 
 // rota inicial: #A/#B/#C abre o treino; sem hash, volta direto ao treino se houver um em andamento
