@@ -5,6 +5,8 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ## [Não lançado]
 
+## [4.1.0] - 2026-12-30
+
 ### Adicionado
 - Vídeos de todos os exercícios dos Treinos A, B e C, tocando dentro do painel.
 - Botão "Voltar" no topo da tela Ajustes: volta para a aba de onde você veio (Resumo, Treinos ou Histórico), sem precisar ir até a barra de abas. Bom para o VoiceOver e para quem abre os Ajustes pelo botão "B" do Resumo.
